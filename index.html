@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>wishwork</title>
+<meta name="claude:search" content="wishwork is a luxury wishlist and vision board where every wish is earned. Pin pieces you want with a photo, price, brand and collection, then unlock each one by saving through earning tasks, by hitting a goal such as grades or a habit, or both. Photos start in black and white and fill with color as you log the work, with hours of work left, cooling-off days, streaks and weekly momentum, in porcelain, blush and champagne with a rounded typeface. Similar to Listful, a savings goal tracker or a reward chart.">
+<meta name="description" content="A vision board you earn. Pin what you want, then unlock it with work, a goal, or both, and watch each photo fill with color.">
+<meta name="theme-color" content="#fdfbf8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="wishwork">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website">
+<meta property="og:title" content="wishwork">
+<meta property="og:description" content="A vision board you earn. Pin what you want, then unlock it with work, a goal, or both.">
+<meta property="og:url" content="https://devnmoor.github.io/wishwork/">
+<meta property="og:image" content="https://devnmoor.github.io/wishwork/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdfbf8,#141010);--card:light-dark(#fff,#1b1615);--ink:light-dark(#3a2b2b,#f1e8e2);--mute:light-dark(#76635c,#b5a59d);--line:light-dark(#ece2dc,#332a28);--soft:light-dark(#f5ebe7,#1f1817);--soft2:light-dark(#faf5f1,#181312);--gold:light-dark(#8f6f3d,#d4b77e);--hair:light-dark(rgba(143,111,61,.35),rgba(212,183,126,.3));--btn:light-dark(#3a2b2b,#d4b77e);--onbtn:light-dark(#fdf8f3,#1a1312);--track:light-dark(#ebe0d9,#372d2b);--mbar:light-dark(#9a7b6c,#c9ab9c);--head:Nunito,'Varela Round','Arial Rounded MT Bold',ui-rounded,system-ui,sans-serif;--body:Nunito,ui-rounded,system-ui,-apple-system,'Segoe UI',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.55 var(--body);overflow-x:clip;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.scr,.nm{font-family:var(--head);font-weight:800;letter-spacing:-.015em;line-height:1.12;margin:0}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(28px,4vw,60px)}
+.wrap{max-width:1240px;margin-inline:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri{background:var(--btn);color:var(--onbtn);border-color:transparent}
+.bar{height:4px;border-radius:99px;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;border-radius:inherit}
+[hidden]{display:none!important}
+@keyframes glow{30%{box-shadow:0 0 0 12px rgba(212,183,126,.35)}100%{box-shadow:0 0 0 26px rgba(212,183,126,0)}}.glow{animation:glow 1.4s ease-out}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.top .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-family:var(--head);font-weight:900;font-size:30px;letter-spacing:-.035em;line-height:1;color:var(--ink);margin-right:auto;padding-top:4px}
+.brand .bw{color:var(--gold)}
+.idot{position:relative;display:inline-block}.idot::before{content:'';position:absolute;left:50%;top:-.03em;width:.2em;height:.2em;background:var(--gold);transform:translateX(-50%) rotate(45deg);border-radius:1px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#q{flex:1 1 220px;max-width:340px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--soft2);padding:0 18px;font-size:16px}
+.ico{width:44px;padding:0}.btn svg{width:19px;height:19px;flex:none}
+@media(max-width:640px){#q{order:9;flex-basis:100%;max-width:none}}
+@media(max-width:420px){.nw span{display:none}.nw{width:44px;padding:0}}
+</style>
+<header class="top gut"><div class="wrap">
+<span class="brand"><span class="sr">wishwork</span><span aria-hidden="true">w<span class="idot">ı</span>sh<span class="bw">work</span></span></span>
+<input id="q" type="search" placeholder="Search wishes, brands, collections" aria-label="Search wishes" autocomplete="off">
+<button class="btn ico" id="copyBtn" type="button" aria-label="Copy your list to share" title="Copy your list to share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+<button class="btn ico" id="setBtn" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+<button class="btn pri nw" id="newBtn" type="button" aria-label="New wish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>New wish</span></button>
+</div></header>
+
+<style>
+.hero{background:var(--soft)}
+.hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.ph{position:relative;overflow:hidden;background:var(--fb);color:var(--fc)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .mono{position:absolute;inset:0;display:grid;place-items:center}
+.ph.has .mono{display:none}.ph.noimg img{display:none}.ph.noimg .mono{display:grid}
+.hph .ph{aspect-ratio:4/5;border-radius:24px;max-height:min(74vh,640px);width:100%;margin-inline:auto;box-shadow:0 34px 60px -44px rgba(58,43,43,.7)}
+.addph{display:grid;justify-items:center;gap:8px;color:var(--gold);font-weight:700;font-size:14px;text-align:center;padding:0 10px}
+.addph svg{width:42px;height:42px}
+.hph .addph{font-size:17px}.hph .addph svg{width:68px;height:68px}
+.dhero .addph svg{width:50px;height:50px}
+.ph.nop{background:transparent;border:1.5px dashed var(--hair);border-radius:inherit}
+.hph .ph.nop{border-radius:24px;box-shadow:none}.dhero .ph.nop{border-radius:14px}
+button.ph{display:block;width:100%;padding:0;font:inherit;cursor:pointer}
+button.ph:hover{border-color:var(--gold)}
+.ph.empty{display:block;border:1.5px dashed var(--hair);background:transparent;padding:0;color:var(--gold);--fr:var(--gold);box-shadow:none!important}
+.kick{color:var(--gold);font-size:14px;font-weight:700}
+.hero h1{font-size:clamp(32px,4.4vw,48px);margin:6px 0 0}
+.brandline{color:var(--mute);margin-top:6px}
+.huge{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin:22px 0 8px}
+.huge b{font-family:var(--head);font-weight:800;font-size:clamp(56px,8vw,96px);line-height:.95;letter-spacing:-.035em}
+.huge span{font-size:clamp(17px,1.8vw,20px);font-weight:800;color:var(--gold);line-height:1.2}
+.hero .bar{margin-top:6px}.hero .bar i{background:var(--gold)}
+.blabel{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-top:12px;color:var(--mute)}
+.meta{margin:14px 0 0;max-width:56ch}
+.today{display:flex;gap:10px;align-items:center;margin:18px 0 0;font-weight:700;font-size:15px}
+.today::before{content:'';width:9px;height:9px;transform:rotate(45deg);background:var(--gold);flex:none}
+.ql{font-size:14px;font-weight:700;color:var(--mute);margin:18px 0 8px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qb{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid transparent;background:var(--btn);color:var(--onbtn);font-weight:700;font-size:15px;white-space:nowrap}
+.qb.ol{background:transparent;color:var(--ink);border-color:var(--hair)}
+.hstats{display:flex;flex-wrap:wrap;gap:10px 44px;margin-top:clamp(24px,4vw,44px);padding-top:18px;border-top:1px solid var(--hair);color:var(--mute);font-size:15px}
+.hstats b{font-family:var(--head);font-weight:800;font-size:24px;letter-spacing:-.02em;margin-right:8px;color:var(--ink)}
+.ways{list-style:none;margin:26px 0 0;padding:0;display:grid}
+.ways li{padding:12px 0;border-top:1px solid var(--hair)}
+.ways b{display:block;font-family:var(--head);font-weight:800;font-size:18px}
+.ways span{color:var(--mute);font-size:15px}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}.hph .ph{aspect-ratio:4/3;max-height:none}}
+</style>
+<section class="hero band gut"><div class="wrap" id="hero"><p>Opening your wishlist…</p></div></section>
+
+<style>
+.bh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.bh h2{font-size:clamp(26px,3vw,32px)}
+.ctl{display:grid;gap:8px;margin-bottom:24px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:3px;scrollbar-width:none}
+.tab{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:700;font-size:15px}
+.tab[aria-pressed=true]{background:var(--btn);color:var(--onbtn);border-color:transparent}
+.tab small{opacity:.7;margin-left:6px;font-size:13px;font-weight:600}
+.chips .tab{border-color:transparent;color:var(--mute);font-weight:600}
+.chips .tab[aria-pressed=true]{color:var(--ink);border-color:var(--hair);background:transparent}
+#sort{min-height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;padding:0 16px;font-size:16px}
+.samp{font-size:14px;color:var(--mute);display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.link{background:none;border:0;padding:0 4px;min-height:44px;color:var(--gold);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:20px}
+.card{position:relative;aspect-ratio:4/5;border:0;padding:0;border-radius:18px;overflow:hidden;text-align:start;background:var(--soft);color:var(--ink);transition:box-shadow .2s}
+.card:hover{box-shadow:0 26px 44px -30px rgba(58,43,43,.7)}
+.card .ph{position:absolute;inset:0}
+.card .ph .mono{inset:36px 0 30% 0}.card:not(.hp){background:var(--card)}.card:not(.hp) .cap{color:var(--ink)}.card:not(.hp) .cb2 i{background:var(--gold)}
+.cap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px;color:var(--fc)}
+.card.hp .cap{color:#fff;background:linear-gradient(to top,rgba(24,15,13,.84),rgba(24,15,13,.25) 42%,transparent 62%)}
+.tp{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.bdgs{display:flex;gap:6px;flex-wrap:wrap}
+.bdg{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.92);color:#3a2b2b}
+.bdg.gold{background:#d4b77e;color:#1a1312}
+.heat{display:inline-flex;gap:5px;flex:none;padding:6px 4px 0 0}.heat i{width:6px;height:6px;transform:rotate(45deg);border:1px solid currentColor}.heat i.on{background:currentColor}
+.bt{display:grid;gap:3px}
+.bt small{font-size:13px;font-weight:600;opacity:.85}
+.bt h3{font-size:19px;line-height:1.15;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bt p{margin:0;font-size:14px;font-weight:700}
+.cb2{display:grid;gap:4px;margin-top:8px}
+.cb2 span{display:block;height:3px;border-radius:9px;background:color-mix(in srgb,currentColor 25%,transparent);overflow:hidden}.cb2 i{display:block;height:100%;background:var(--fr)}
+.card.hp .cb2 i{background:#e6c98f}
+.card.add{display:grid;place-items:center;align-content:center;gap:12px;background:transparent;border:1.5px dashed var(--hair);color:var(--mute);font-weight:700}
+.card.add i{width:54px;height:54px;border-radius:50%;border:1px solid var(--hair);display:grid;place-items:center;font-style:normal;font-size:28px;color:var(--gold)}
+.none{padding:40px 0;color:var(--mute);text-align:center}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cap{padding:10px}.bt h3{font-size:15px}.bt p{font-size:13px}.bt small{display:none}.card{border-radius:14px}}
+</style>
+<main class="band gut"><div class="wrap">
+<div class="bh"><h2 class="nm">Your board</h2><select id="sort" aria-label="Sort wishes"><option value="close">Closest to unlocking</option><option value="want">Want it most</option><option value="due">Target date</option><option value="high">Price, high to low</option><option value="low">Price, low to high</option><option value="new">Newest</option></select></div>
+<div class="ctl">
+<div class="tabs" id="tabs" role="group" aria-label="Status"></div>
+<div class="tabs chips" id="chips" role="group" aria-label="Collections"></div>
+<div class="samp" id="samp" hidden>These are example wishes. <button class="link" id="clearSamples" type="button">Remove the examples</button></div>
+</div>
+<div id="list"></div>
+</div></main>
+
+<style>
+.mo{background:var(--soft2)}
+.mo .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.mo h2{font-size:clamp(24px,3vw,30px)}
+.mofig{font-family:var(--head);letter-spacing:-.02em;font-size:clamp(20px,2.4vw,24px);font-weight:700;margin:8px 0 0}
+.mo p{color:var(--mute);margin:2px 0 0;font-size:15px}
+.weeks{display:flex;align-items:flex-end;gap:6px;height:190px;margin-top:18px}
+.wk{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.wk i{display:block;width:100%;max-width:26px;border-radius:3px;background:var(--mbar);min-height:2px}
+.wk.now i{background:var(--gold)}
+.wk span{font-size:13px;color:var(--mute);white-space:nowrap}
+.wk b{font-size:13px;font-weight:600;white-space:nowrap}
+.feed{list-style:none;margin:12px 0 0;padding:0}
+.feed li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.feed .w{font-size:13px;color:var(--mute)}
+.feed .a{font-weight:700;color:var(--gold);text-align:end}
+.foot{font-size:14px;color:var(--mute)}
+@media(max-width:820px){.mo .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="mo band gut" id="mo" hidden><div class="wrap">
+<div><h2 class="scr">Momentum</h2><p class="mofig" id="moT"></p><p id="moS"></p><div class="weeks" id="weeks"></div></div>
+<div><h2 class="scr">Lately</h2><ul class="feed" id="feed"></ul></div>
+</div></section>
+<footer class="gut" style="padding-block:24px"><div class="wrap foot" id="store">Connecting…</div></footer>
+
+<style>
+dialog{border:0;border-radius:18px;padding:0;background:var(--card);color:var(--ink);width:min(600px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;box-shadow:0 30px 80px -30px rgba(40,25,20,.55)}
+dialog::backdrop{background:rgba(35,25,22,.45)}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:2}
+.dh h2{font-size:22px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:22px;line-height:1;flex:none;padding:0}
+.db{padding:18px 20px;display:grid;gap:18px}
+.df{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:14px 20px 18px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--card);z-index:2}
+.sec{display:grid;gap:10px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sec>h3{font-family:var(--head);font-weight:700;letter-spacing:-.02em;font-size:18px;margin:0;line-height:1.25}
+.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+.in{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;font-size:16px;font-weight:400;width:100%}
+textarea.in{min-height:76px;resize:vertical}
+.r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.seg button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:15px;padding:4px 8px;line-height:1.2}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--onbtn);border-color:transparent}
+.hint{font-size:14px;color:var(--mute);margin:0;font-weight:400}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw label{position:relative;cursor:pointer}
+.sw input{position:absolute;opacity:0;inset:0;margin:0}
+.sw span{display:block;width:42px;height:42px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--hair)}
+.sw input:checked+span{box-shadow:inset 0 0 0 1px var(--hair),0 0 0 3px var(--card),0 0 0 4px var(--gold)}
+.sw input:focus-visible+span{outline:2px solid var(--gold);outline-offset:6px}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) 110px 44px;gap:8px}
+.qrow.s{grid-template-columns:minmax(0,1fr) 44px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px}
+.sugg button{min-height:44px;padding:0 14px;border-radius:999px;border:1px dashed var(--hair);background:transparent;font-size:14px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}
+.chk input{width:22px;height:22px;accent-color:var(--btn)}
+.err{font-weight:600;margin:0;font-size:15px}
+.dhero .ph{aspect-ratio:16/10;border-radius:14px;max-height:340px;width:100%}
+
+.phw{display:flex;gap:14px;align-items:center}
+.pprev{width:96px;height:120px;border-radius:12px;overflow:hidden;flex:none;background:var(--soft);border:1px dashed var(--hair);display:grid;place-items:center;color:var(--mute);font-size:13px;font-weight:600;text-align:center}
+.pprev img{width:100%;height:100%;object-fit:cover}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pbtns .hint{flex-basis:100%}
+.dfig{font-family:var(--head);letter-spacing:-.02em;font-size:28px;font-weight:700;line-height:1.1;margin:0}.dfig small{font-family:var(--body);letter-spacing:0;font-size:14px;color:var(--mute);font-weight:400}
+.mute{color:var(--mute);font-size:15px;margin:0}.pace{margin:0}
+.dinfo .bar{margin-top:6px}
+.dinfo a{color:var(--gold);font-weight:700}
+.task{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.task div{display:grid}.task small{color:var(--mute);font-size:14px}
+.go{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--btn);color:var(--onbtn);font-weight:600;font-size:15px;white-space:nowrap}
+.step{display:flex;align-items:center;gap:12px;min-height:50px;padding:4px 0;width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:start}
+.step i{width:24px;height:24px;border-radius:50%;border:1px solid var(--gold);flex:none;display:grid;place-items:center}
+.step.on i{background:var(--gold)}.step.on i::after{content:'';width:9px;height:5px;border-left:1.5px solid var(--card);border-bottom:1.5px solid var(--card);transform:translateY(-1px) rotate(-45deg)}
+.step.on span{text-decoration:line-through;color:var(--mute)}
+.dots{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;max-width:420px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--track)}
+.dots i.on{background:var(--gold)}.dots i.t{box-shadow:0 0 0 1.5px var(--ink)}
+.money{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:8px}
+.lg{display:grid;grid-template-columns:62px minmax(0,1fr) auto 44px;gap:8px;align-items:center;font-size:15px;border-bottom:1px solid var(--line)}
+.lg .d{color:var(--mute);font-size:13px}.lg b{font-weight:700}
+.rm{width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:20px}
+#dd .df{position:static;justify-content:flex-start}
+#dw{width:min(520px,calc(100vw - 20px))}
+.wel{padding:30px 28px 28px;gap:14px}
+.brand.wb{font-size:34px;margin:0}
+.wel h2{font-size:28px}
+.wsteps{list-style:none;margin:4px 0 8px;padding:0;display:grid;gap:14px}
+.wsteps li{display:grid;grid-template-columns:14px minmax(0,1fr);column-gap:12px}
+.wsteps li::before{content:'';width:9px;height:9px;margin-top:7px;transform:rotate(45deg);background:var(--gold);grid-row:span 2}
+.wsteps b{font-family:var(--head);font-weight:800}
+.wsteps span{color:var(--mute);font-size:15px}
+.why{flex-basis:100%;font-size:14px;color:var(--mute);margin:0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);opacity:0;visibility:hidden;background:var(--ink);color:var(--bg);border-radius:999px;padding:6px 8px 6px 20px;display:flex;align-items:center;gap:12px;z-index:60;transition:opacity .2s,transform .2s;max-width:calc(100vw - 24px);min-height:52px;font-size:15px;box-shadow:0 12px 30px -12px rgba(0,0,0,.45)}
+#toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+#toast button{min-height:40px;border-radius:999px;border:0;background:#d4b77e;color:#1a1312;padding:0 16px;font-weight:600}
+@media(max-width:480px){.r2{grid-template-columns:minmax(0,1fr)}.qrow{grid-template-columns:minmax(0,1fr) 84px 44px}.dfig{font-size:22px}.money{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.money button{grid-column:1/-1}}
+</style>
+
+<dialog id="dd" aria-labelledby="dTitle">
+<div class="dh"><h2 class="nm" id="dTitle">Wish</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+<div class="db">
+<div id="dBody" class="sec" style="gap:20px"></div>
+<form id="dMoney" class="sec"><h3>Add money</h3><div class="money"><input class="in" id="mAmt" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Amount" aria-label="Amount"><input class="in" id="mNote" maxlength="80" placeholder="What for? Optional" aria-label="What it was for"><button class="btn pri" type="submit">Add</button></div></form>
+<div id="dLog"></div>
+</div>
+<div class="df" id="dAct"></div>
+</dialog>
+
+<dialog id="df" aria-labelledby="fT">
+<form id="fForm" novalidate>
+<div class="dh"><h2 class="scr" id="fT">New wish</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
+<div class="db">
+<label class="f">What do you want?<input class="in" id="fName" maxlength="120" placeholder="Quilted leather flap bag"></label>
+<div class="f"><span>Photo</span><div class="phw"><div class="pprev" id="fPrev">No photo</div><div class="pbtns"><button type="button" class="btn" id="fPhotoB">Add a photo</button><button type="button" class="btn" id="fPhotoX" hidden>Remove</button><input type="file" id="fPhoto" accept="image/*" hidden aria-label="Choose a photo"><p class="hint" id="fPhotoH"></p></div></div></div>
+<div class="r2"><label class="f">Brand<input class="in" id="fBrand" maxlength="60" placeholder="Optional"></label><label class="f">Collection<input class="in" id="fColl" list="collList" maxlength="40" placeholder="Bags, Jewelry, Travel"></label></div>
+<datalist id="collList"></datalist>
+<div class="f"><span>How will you unlock it?</span><div class="seg" id="fMode"><button type="button" data-m="earn">Earn it</button><button type="button" data-m="achieve">Achieve it</button><button type="button" data-m="both">Both</button></div><p class="hint" id="fModeH"></p></div>
+<div class="r2"><label class="f"><span id="fPriceL">Price</span><input class="in" id="fPrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></label><label class="f" id="fSavedL">Already saved toward it<input class="in" id="fSaved" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></label></div>
+<section class="sec" id="fMoneyS"><h3>How you’ll earn it</h3><p class="hint">Each task earns a set amount every time you log it. Tap a suggestion or write your own.</p><div id="fTasks" class="sec"></div><div class="sugg" id="fSugg"></div><div><button type="button" class="btn" id="fAddTask">Add a task</button></div></section>
+<section class="sec" id="fGoalS"><h3>The achievement</h3>
+<label class="f">Goal<input class="in" id="fGTitle" maxlength="90" placeholder="All A’s next semester"></label>
+<div class="seg" id="fGType"><button type="button" data-g="steps">Milestones</button><button type="button" data-g="count">Count it up</button></div>
+<div id="fStepsW" class="sec"><p class="hint">Check these off as you hit them. Every one has to be done.</p><div id="fSteps" class="sec"></div><div><button type="button" class="btn" id="fAddStep">Add a milestone</button></div></div>
+<div id="fCountW" class="sec"><p class="hint">For habits: check in each time you do it until you reach the target.</p><div class="r2"><label class="f">Target<input class="in" id="fTarget" type="number" inputmode="numeric" min="1" step="1" placeholder="30"></label><label class="f">Counted in<input class="in" id="fUnit" maxlength="20" placeholder="days"></label></div><label class="chk"><input type="checkbox" id="fDaily"> Only one check-in a day</label></div>
+</section>
+<div class="f"><span>How badly do you want it?</span><div class="seg" id="fWant"></div><p class="hint" id="fWantL"></p></div>
+<div class="f"><span>Finish</span><div class="sw" id="fColors"></div></div>
+<div class="r2"><label class="f">Target date<input class="in" id="fDue" type="date"></label><label class="f">Link<input class="in" id="fUrl" type="url" inputmode="url" placeholder="https://"></label></div>
+<label class="f">Notes<textarea class="in" id="fNote" maxlength="600" placeholder="Size, color, where you saw it"></textarea></label>
+<p class="err" id="fErr" role="alert"></p>
+</div>
+<div class="df"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn pri">Save wish</button></div>
+</form>
+</dialog>
+
+<dialog id="ds" aria-labelledby="sT">
+<form id="sForm" novalidate>
+<div class="dh"><h2 class="scr" id="sT">Settings</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
+<div class="db">
+<div class="f"><label class="f" for="sRate">What you earn per hour</label><input class="in" id="sRate" type="number" inputmode="decimal" min="0" step="0.01"><p class="hint">Shows every price as hours of your work. Set it to 0 to hide hours.</p></div>
+<div class="f"><label class="f" for="sCool">Cooling-off period, in days</label><input class="in" id="sCool" type="number" inputmode="numeric" min="0" max="90" step="1"><p class="hint">A new wish has to wait this long before you can treat yourself, so you only buy what you still want.</p></div>
+<div class="f" id="bkS" hidden><span>Backup</span><p class="hint">Your board is saved on this device. Download a backup to keep it safe or to move it to another phone or computer.</p><div class="quick"><button type="button" class="btn" id="bkDown">Download a backup</button><button type="button" class="btn" id="bkUp">Restore from a backup</button><input type="file" id="bkFile" accept="application/json,.json" hidden aria-label="Choose a backup file"></div><p class="hint" id="bkH" aria-live="polite"></p></div>
+<label class="f">Currency<select class="in" id="sCur"><option>$</option><option>€</option><option>£</option><option>¥</option><option>₹</option><option>₩</option><option>C$</option><option>A$</option></select></label>
+</div>
+<div class="df"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri" type="submit">Save</button></div>
+</form>
+</dialog>
+
+<dialog id="dq" aria-labelledby="qT">
+<div class="dh"><h2 class="scr" id="qT"></h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+<div class="db" id="qB"></div>
+<div class="df" id="qA"></div>
+</dialog>
+
+<dialog id="dw" aria-labelledby="wT">
+<div class="db wel">
+<div class="brand wb" aria-hidden="true">w<span class="idot">ı</span>sh<span class="bw">work</span></div>
+<h2 class="nm" id="wT">Welcome to wishwork</h2>
+<p class="mute">A vision board for the things you want most, and the work it takes to get them.</p>
+<ul class="wsteps">
+<li><b>Pin what you want</b><span>Add the pieces you’re dreaming of, each with a photo. Every photo starts in black and white.</span></li>
+<li><b>Decide what it takes</b><span>Earn the money through tasks you log, hit a goal like all A’s or a habit you keep, or both.</span></li>
+<li><b>Watch it fill with color</b><span>Every bit of work brings the photo to life. At 100% it unlocks and it’s yours.</span></li>
+</ul>
+<div class="quick"><button class="qb" type="button" id="wGo">Start my board</button><button class="qb ol" type="button" id="wEx">Show me examples</button></div>
+</div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const COLORS=[['#f0dfdb','Blush'],['#f4efe9','Porcelain'],['#ead9bc','Champagne'],['#e3c6c8','Rose'],['#d8cbc0','Taupe'],['#6b4f46','Mocha'],['#231c1c','Noir']];
+const OLDC={'#7a1530':'#e3c6c8','#c9a45c':'#ead9bc','#e9a3b4':'#f0dfdb','#2b2026':'#231c1c','#1f3f8a':'#d8cbc0','#8e5a7a':'#6b4f46','#d9d2cc':'#f4efe9'};
+const COLLS=['Bags','Fashion','Shoes','Jewelry','Watches','Beauty','Tech','Home','Travel','Experiences'];
+const CURS=['$','€','£','¥','₹','₩','C$','A$'];
+const WANT=['','Pretty, not essential','Would love it','Really want it','Dream piece','Obsessed'];
+const DAY=864e5;
+const S={assets:null,wishes:[],set:{rate:20,cool:7,cur:'$',focus:''},mode:'loading',ready:false,sure:false,note:''};
+const UI={tab:'active',coll:'all',sort:'close',q:'',detail:''};
+const F={id:'',mode:'earn',want:3,gType:'steps',photo:'',orig:'',fresh:[],saved:false,busy:false};
+let col=null,timer=0,downT=null,tt=0,bn=0;
+
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const r2=n=>Math.round(n*100)/100;
+const money=n=>{const r=r2(n);return(r<0?'-':'')+S.set.cur+Math.abs(r).toLocaleString(undefined,{minimumFractionDigits:Number.isInteger(r)?0:2,maximumFractionDigits:2})};
+const compact=n=>n>=1000?S.set.cur+(n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'')+'k':money(Math.round(n));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parseDay=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const hrs=n=>{const h=n/S.set.rate;return(h<10?Math.round(h*10)/10:Math.round(h)).toLocaleString()};
+const sd=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const fmtDate=s=>{const d=parseDay(s);return d.toLocaleDateString(undefined,d.getFullYear()===new Date().getFullYear()?{month:'short',day:'numeric'}:{month:'short',day:'numeric',year:'numeric'})};
+const rel=t=>{const s=(Date.now()-t)/1e3;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';if(s<604800)return Math.floor(s/86400)+'d ago';return sd(t)};
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const checkedToday=g=>{const t=ymd(new Date());return g.checks.some(x=>ymd(new Date(x))===t)};
+
+const normGoal=g=>{g=g&&typeof g==='object'?g:{};return{title:String(g.title||'').slice(0,90),type:g.type==='count'?'count':'steps',steps:Array.isArray(g.steps)?g.steps.slice(0,30).map(s=>({id:String(s.id||uid()),label:String(s.label||'Milestone').slice(0,80),done:num(s.done)})):[],target:Math.max(1,Math.round(num(g.target)||1)),unit:String(g.unit||'times').slice(0,20),daily:!!g.daily,checks:Array.isArray(g.checks)?g.checks.map(num).filter(Boolean).slice(-1000):[]}};
+const norm=v=>({id:String(v.id),name:String(v.name||'Untitled wish').slice(0,120),brand:String(v.brand||'').slice(0,60),price:Math.max(0,num(v.price)),url:/^https:\/\//i.test(v.url||'')?String(v.url).slice(0,500):'',coll:String(v.coll||'Other').slice(0,40),color:COLORS.some(c=>c[0]===v.color)?v.color:(OLDC[v.color]||COLORS[0][0]),want:Math.min(5,Math.max(1,Math.round(num(v.want)||3))),due:/^\d{4}-\d{2}-\d{2}$/.test(v.due||'')?v.due:'',note:String(v.note||'').slice(0,600),created:num(v.created)||Date.now(),status:['saving','bought','gifted','released'].includes(v.status)?v.status:'saving',doneAt:num(v.doneAt),mode:['earn','achieve','both'].includes(v.mode)?v.mode:'earn',tasks:Array.isArray(v.tasks)?v.tasks.slice(0,20).map(q=>({id:String(q.id||uid()),label:String(q.label||'Task').slice(0,60),value:Math.max(0,num(q.value))})):[],log:Array.isArray(v.log)?v.log.slice(-600).map(e=>({id:String(e.id||uid()),t:num(e.t)||Date.now(),amt:num(e.amt),label:String(e.label||'').slice(0,80),k:['q','m','mv','s'].includes(e.k)?e.k:'m'})):[],goal:normGoal(v.goal),photo:/^[A-Za-z0-9_-]{8,80}$/.test(v.photo||'')?v.photo:'',sample:!!v.sample});
+const ser=w=>{const o={kind:'wish'};for(const k of['name','brand','price','url','coll','color','want','due','note','created','status','doneAt','mode','tasks','log','goal','photo','sample'])o[k]=w[k];return JSON.parse(JSON.stringify(o))};
+const normSet=v=>({rate:Math.max(0,num(v.rate)),cool:Math.min(90,Math.max(0,Math.round(num(v.cool)))),cur:CURS.includes(v.cur)?v.cur:'$',focus:String(v.focus||''),welcomed:!!v.welcomed});
+
+const gInfo=w=>{const g=w.goal;if(g.type==='count'){const d=g.checks.length,t=g.target;return{done:Math.min(d,t),total:t,pct:Math.min(1,d/t),complete:d>=t}}const t=g.steps.length,d=g.steps.filter(s=>s.done).length;return{done:d,total:t,pct:t?d/t:0,complete:t>0&&d>=t}};
+const info=w=>{
+const hasM=w.mode!=='achieve',hasG=w.mode!=='earn',e=r2(w.log.reduce((a,x)=>a+x.amt,0)),p=w.price,left=Math.max(0,r2(p-e));
+const mPct=p>0?Math.min(1,Math.max(0,e/p)):0,g=gInfo(w),mDone=!hasM||(p>0&&e>=p),gDone=!hasG||g.complete;
+const pct=hasM&&hasG?(mPct+g.pct)/2:hasM?mPct:g.pct,active=w.status==='saving',unlocked=active&&mDone&&gDone;
+const coolLeft=Math.max(0,Math.ceil(S.set.cool-(Date.now()-w.created)/DAY)),dueIn=w.due?Math.round((parseDay(w.due)-today0())/DAY):null;
+return{hasM,hasG,e,p,left,mPct,g,mDone,gDone,pct,active,unlocked,coolLeft,dueIn};
+};
+const pace=(w,i)=>{
+if(!i.active)return{bought:'You treated yourself. Well earned.',gifted:'It was gifted to you.',released:'You let this one go.'}[w.status];
+if(i.unlocked)return i.coolLeft?`Unlocked. Give it ${plural(i.coolLeft,'more day')} to be sure, then it’s yours.`:'Unlocked. You earned this one.';
+const out=[];
+if(i.hasG&&!i.gDone){const g=w.goal;if(g.type==='count'){out.push(`${g.target-g.checks.length} more ${g.unit} to go on ${g.title||'your goal'}.`);if(g.daily)out.push(checkedToday(g)?'Checked in today.':'Not checked in today yet.')}else{const nx=g.steps.find(s=>!s.done);out.push(nx?`Next milestone: ${nx.label}.`:'Add milestones to this goal.')}}
+if(i.hasM&&!i.mDone){
+if(i.p<=0)out.push('Add a price to start earning.');
+else{
+if(i.dueIn!==null){if(i.dueIn<0)out.push('The target date has passed.');else if(i.dueIn<7)out.push(`${money(i.left)} to earn in ${i.dueIn===0?'one day':plural(i.dueIn,'day')}.`);else out.push(`${money(Math.ceil(i.left/(i.dueIn/7)))} a week gets it by ${fmtDate(w.due)}.`)}
+const since=Date.now()-28*DAY,rec=w.log.filter(x=>x.t>=since&&x.k!=='mv'&&x.amt>0).reduce((a,x)=>a+x.amt,0),span=Math.min(28,Math.max(7,(Date.now()-w.created)/DAY)),wk=rec/span*7;
+if(wk>0){const n=Math.ceil(i.left/wk);out.push(n>104?'At your recent pace this is years away, so it needs more work per week.':`At your recent pace, about ${plural(n,'week')}.`)}else if(!w.log.length)out.push('Nothing earned yet.');
+}}
+return out.join(' ');
+};
+const worth=(w,i)=>{
+if(!i.hasM||!S.set.rate||i.p<=0)return'';
+const h=hrs(i.p);
+if(w.want>=4)return`That’s ${h} hours of work at ${money(S.set.rate)} an hour. You want it that badly, so work that hard.`;
+if(w.want<=2&&i.p/S.set.rate>=40)return`That’s ${h} hours of work for a ${w.want} out of 5. Sure about this one?`;
+return`That’s ${h} hours of work at ${money(S.set.rate)} an hour.`;
+};
+
+const fin=c=>{const d=c==='#6b4f46'||c==='#231c1c';return`--fb:light-dark(${c},color-mix(in srgb,${c} 18%,#1b1615));--fc:light-dark(${d?'#f6ede6':'#3a2b2b'},#f1e8e2);--fr:light-dark(${d?'#d9be86':'#8f6f3d'},#d4b77e)`};
+const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h1a2 2 0 0 0 2-2a1 1 0 0 1 1-1h5"/><path d="M20 11v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2"/><circle cx="11.5" cy="13.5" r="3"/><path d="M19 2v6M16 5h6"/></svg>';
+const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const purl={};
+const photoSrc=id=>S.mode==='db'?'/_blob/'+id:(purl[id]||'');
+const ph=(w,i,cls,btn)=>{if(!w.photo){const t=btn&&w.status==='saving'?'button':'div';return`<${t} class="ph nop${cls?' '+cls:''}"${t==='button'?` type="button" data-photo="${esc(w.id)}" aria-label="Add a photo of ${esc(w.name)}"`:''}><div class="mono"><div class="addph">${CAM}<span>Add a photo</span></div></div></${t}>`}const full=i.unlocked||w.status==='bought'||w.status==='gifted',g=full?0:Math.max(0,1-i.pct);return`<div class="ph has${cls?' '+cls:''}" style="${fin(w.color)}"><img src="${esc(photoSrc(w.photo))}" alt="" loading="lazy" style="filter:grayscale(${g.toFixed(2)})"><div class="mono"><div class="addph">${CAM}<span>Photo unavailable</span></div></div></div>`};
+
+const work=()=>{const out=[];S.wishes.forEach(w=>{if(w.mode!=='achieve')w.log.forEach(l=>{if(l.k!=='mv')out.push({t:l.t,amt:l.amt,label:l.label||'Added money',w})});if(w.mode!=='earn'){w.goal.checks.forEach(t=>out.push({t,amt:0,label:'Checked in: '+(w.goal.title||'goal'),w}));w.goal.steps.forEach(s=>{if(s.done)out.push({t:s.done,amt:0,label:'Milestone: '+s.label,w})})}});return out.sort((a,b)=>b.t-a.t)};
+const streak=ws=>{const days=new Set(ws.filter(x=>x.amt>0||x.amt===0).map(x=>ymd(new Date(x.t))));let n=0;const d=new Date();if(!days.has(ymd(d)))d.setDate(d.getDate()-1);while(days.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n};
+const pick=()=>{const act=S.wishes.filter(w=>w.status==='saving');if(!act.length)return null;return act.find(w=>w.id===S.set.focus)||act.slice().sort((a,b)=>{const x=info(a),y=info(b);return(x.unlocked-y.unlocked)||(b.want-a.want)||(y.pct-x.pct)})[0]};
+
+const todayLine=()=>{const all=work(),t=ymd(new Date()),ws=all.filter(x=>ymd(new Date(x.t))===t),amt=ws.reduce((a,x)=>a+x.amt,0),st=streak(all);
+if(ws.length)return`Today: ${amt>0?'+'+money(amt)+' earned':plural(ws.length,'check-in')}. ${st>1?`That’s ${st} days in a row. Keep it going.`:'Come back tomorrow to start a streak.'}`;
+return st?`Nothing logged today. Log something to keep your ${st}-day streak alive.`:'Nothing logged today yet.'};
+const renderHero=()=>{
+const h=$('#hero');
+if(!S.ready){h.innerHTML=`<div class="hgrid"><div class="hph"><div class="ph empty"><div class="mono"></div></div></div><div><h1 class="nm">Opening your board</h1><p class="meta">${esc(S.note||'One moment.')}</p></div></div>`;return}
+const w=pick();
+if(!w){h.innerHTML=`<div class="hgrid"><div class="hph"><button class="ph empty" type="button" data-new aria-label="Add your first dream piece"><div class="mono"><div class="addph">${PLUS}<span>Add your first dream piece</span></div></div></button></div><div><div class="kick">${S.wishes.length?'Nothing on your board right now':'Your vision board is empty'}</div><h1 class="nm">Build your vision board</h1><p class="meta">Pin the pieces you want most, each with a photo. They start in black and white and fill with color as you earn them, through work, a goal you hit, or both.</p><div class="quick" style="margin-top:22px"><button class="qb" type="button" data-new>Add a dream piece</button>${S.sure&&!S.wishes.length?'<button class="qb ol" type="button" id="sampleBtn">Show me examples</button>':''}</div><ul class="ways"><li><b>Earn it</b><span>Set a price and tasks that each earn an amount, like an extra shift or a no-spend weekend.</span></li><li><b>Achieve it</b><span>Tie it to a goal, like all A’s this semester or a habit you keep for 30 days.</span></li><li><b>Both</b><span>For the big ones: save the money and hit the goal before it unlocks.</span></li></ul></div></div>`;return}
+const i=info(w),qs=[];
+if(i.active&&!i.unlocked){
+if(i.hasG&&!i.gDone){const g=w.goal;if(g.type==='count'){const done=g.daily&&checkedToday(g);qs.push(`<button class="qb" type="button" data-check="${esc(w.id)}"${done?' disabled':''}>${done?'Checked in today':'Check in'}</button>`)}else{const nx=g.steps.find(s=>!s.done);if(nx)qs.push(`<button class="qb" type="button" data-step="${esc(w.id)}|${esc(nx.id)}">Done: ${esc(nx.label)}</button>`)}}
+if(i.hasM&&!i.mDone)w.tasks.slice(0,3).forEach(t=>qs.push(`<button class="qb" type="button" data-do="${esc(w.id)}|${esc(t.id)}">${esc(t.label)} +${esc(money(t.value))}</button>`));
+}
+const doWork=qs.length>0;
+qs.push(`<button class="qb ol" type="button" data-open="${esc(w.id)}">Open</button>`);
+let big,unit;
+if(i.unlocked){big='Unlocked';unit=''}
+else if(i.hasM&&!i.mDone){if(S.set.rate){big=hrs(i.left);unit='hours of work to go'}else{big=money(i.left);unit='to go'}}
+else{const n=i.g.total-i.g.done;big=String(n);unit=(w.goal.type==='count'?w.goal.unit:(n===1?'milestone':'milestones'))+' to go'}
+const bars=[];
+if(i.hasM)bars.push(`<div class="blabel"><span>${esc(money(i.e))} of ${esc(money(i.p))} earned</span><span>${Math.floor(i.mPct*100)}%</span></div><div class="bar"><i style="width:${i.mPct*100}%"></i></div>`);
+if(i.hasG)bars.push(`<div class="blabel"><span>${esc(w.goal.title||'The achievement')}</span><span>${i.g.done} of ${i.g.total}</span></div><div class="bar"><i style="width:${i.g.pct*100}%"></i></div>`);
+const all=work(),st=streak(all),earned=S.wishes.reduce((a,x)=>a+(x.mode!=='achieve'?x.log.reduce((b,l)=>b+(l.k==='mv'?0:l.amt),0):0),0);
+const act=S.wishes.filter(x=>x.status==='saving').map(x=>[x,info(x)]),toGo=act.reduce((a,[,y])=>a+(y.hasM?y.left:0),0);
+const unl=act.filter(([,y])=>y.unlocked).length+S.wishes.filter(x=>x.status==='bought'||x.status==='gifted').length,tot=S.wishes.filter(x=>x.status!=='released').length;
+const sub=[w.brand,i.p?money(i.p):''].filter(Boolean).join(' · ');
+h.innerHTML=`<div class="hgrid"><div class="hph">${ph(w,i,'',true)}</div><div><div class="kick">${w.id===S.set.focus?'Your focus':'Working toward'} · ${esc(w.coll)}</div><h1 class="nm">${esc(w.name)}</h1>${sub?`<div class="brandline">${esc(sub)}</div>`:''}<div class="huge"><b>${esc(big)}</b>${unit?`<span>${esc(unit)}</span>`:''}</div>${bars.join('')}<p class="meta">${esc(pace(w,i))}</p>${i.active?`<div class="today">${esc(todayLine())}</div>`:''}${doWork?'<div class="ql">Put in the work</div>':'<div class="ql"></div>'}<div class="quick">${qs.join('')}</div></div></div><div class="hstats"><div><b>${st}</b>day streak</div><div><b>${esc(money(earned))}</b>earned so far</div><div><b>${esc(money(toGo))}</b>still to earn</div><div><b>${unl} of ${tot}</b>unlocked</div></div>`;
+};
+const TABS=[['active','Wishlist'],['un','Unlocked'],['got','Treated myself'],['let','Let go']];
+const inTab=(w,i,t)=>t==='active'?i.active:t==='un'?i.unlocked:t==='got'?(w.status==='bought'||w.status==='gifted'):w.status==='released';
+const SORT={close:(a,b)=>(b.i.unlocked-a.i.unlocked)||b.i.pct-a.i.pct,want:(a,b)=>(b.w.want-a.w.want)||b.i.pct-a.i.pct,due:(a,b)=>(a.i.dueIn??1e9)-(b.i.dueIn??1e9),high:(a,b)=>b.i.p-a.i.p,low:(a,b)=>a.i.p-b.i.p,new:(a,b)=>b.w.created-a.w.created};
+const renderTabs=()=>{
+const all=S.wishes.map(w=>({w,i:info(w)}));
+$('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab" type="button" data-tab="${k}" aria-pressed="${UI.tab===k}">${l}<small>${all.filter(x=>inTab(x.w,x.i,k)).length}</small></button>`).join('');
+const cs=[...new Set(all.filter(x=>inTab(x.w,x.i,UI.tab)).map(x=>x.w.coll))].sort((a,b)=>a.localeCompare(b));
+if(UI.coll!=='all'&&!cs.includes(UI.coll))UI.coll='all';
+$('#chips').innerHTML=cs.length>1?[['all','All collections'],...cs.map(c=>[c,c])].map(([k,l])=>`<button class="tab" type="button" data-coll="${esc(k)}" aria-pressed="${UI.coll===k}">${esc(l)}</button>`).join(''):'';
+$('#chips').hidden=cs.length<2;
+};
+const heat=n=>`<span class="heat" title="${esc(WANT[n])}" aria-label="Want: ${n} of 5">${[1,2,3,4,5].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</span>`;
+const card=({w,i})=>{
+const b=[];
+if(i.unlocked)b.push('<span class="bdg gold">Unlocked</span>');
+else if(!i.active)b.push(`<span class="bdg">${{bought:'Treated myself',gifted:'Gifted',released:'Let go'}[w.status]}</span>`);
+else if(i.dueIn!==null&&i.dueIn<=45)b.push(`<span class="bdg">${i.dueIn<0?'Past target':i.dueIn===0?'Due today':plural(i.dueIn,'day')+' left'}</span>`);
+const line=!i.active?(w.doneAt?sd(w.doneAt):''):i.unlocked?(i.coolLeft?`Yours in ${plural(i.coolLeft,'day')}`:'Ready when you are'):i.hasM&&!i.mDone?(S.set.rate?`${hrs(i.left)} hours to go`:`${money(i.left)} to go`):`${i.g.total-i.g.done} ${w.goal.type==='count'?w.goal.unit:'milestones'} to go`;
+const bars=[];if(i.hasM)bars.push(i.mPct);if(i.hasG)bars.push(i.g.pct);
+const sub=[w.brand,i.p?money(i.p):''].filter(Boolean).join(' · ');
+return`<button class="card${w.photo?' hp':''}" type="button" data-open="${esc(w.id)}" style="${fin(w.color)}">${ph(w,i,'')}<div class="cap"><div class="tp"><span class="bdgs">${b.join('')}</span>${heat(w.want)}</div><div class="bt">${sub?`<small>${esc(sub)}</small>`:''}<h3 class="nm">${esc(w.name)}</h3><p>${esc(line)}</p>${i.active&&!i.unlocked?`<div class="cb2">${bars.map(p=>`<span><i style="width:${(p*100).toFixed(1)}%"></i></span>`).join('')}</div>`:''}</div></div></button>`;
+};
+const renderList=()=>{
+const L=$('#list');
+if(!S.ready||!S.wishes.length){L.innerHTML='';return}
+const q=UI.q.trim().toLowerCase();
+let items=S.wishes.map(w=>({w,i:info(w)})).filter(x=>inTab(x.w,x.i,UI.tab));
+if(UI.coll!=='all')items=items.filter(x=>x.w.coll===UI.coll);
+if(q)items=items.filter(x=>[x.w.name,x.w.brand,x.w.coll,x.w.note,x.w.goal.title].join(' ').toLowerCase().includes(q));
+items.sort(SORT[UI.sort]||SORT.close);
+const add=UI.tab==='active'&&!q?'<button class="card add" type="button" data-new><i>+</i><span>Add a dream piece</span></button>':'';
+if(!items.length&&!add){L.innerHTML=`<p class="none">${q?'No wishes match that search.':{un:'Nothing unlocked yet. Keep going.',got:'Nothing here yet. Your first treat is on its way.',let:'Nothing let go.'}[UI.tab]||'Nothing here yet.'}</p>`;return}
+L.innerHTML=`<div class="grid">${items.map(card).join('')}${add}</div>`;
+};
+const wkStart=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
+const renderMo=()=>{
+const mo=$('#mo');mo.hidden=!S.ready||!S.wishes.length;if(mo.hidden)return;
+const ws=work(),money_=ws.filter(x=>x.amt>0),now=wkStart(new Date());
+const weeks=[...Array(8)].map((_,k)=>{const s=new Date(now);s.setDate(s.getDate()-7*(7-k));const e=new Date(s);e.setDate(e.getDate()+7);return{s,sum:money_.filter(x=>x.t>=s.getTime()&&x.t<e.getTime()).reduce((a,x)=>a+x.amt,0)}});
+const tw=weeks[7].sum,avg=Math.round(weeks.slice(0,7).reduce((a,x)=>a+x.sum,0)/7),max=Math.max(1,...weeks.map(x=>x.sum));
+$('#moT').textContent=tw>0?`${money(tw)} earned this week`:'Nothing earned yet this week';
+$('#moS').textContent=(avg>0?(tw>=avg?`Ahead of your ${money(avg)} weekly average. `:`Your weekly average is ${money(avg)}. `):'')+'Eight weeks of earnings across every wish.';
+$('#weeks').innerHTML=weeks.map((x,k)=>`<div class="wk${k===7?' now':''}"><b>${x.sum?esc(compact(x.sum)):''}</b><i style="height:${x.sum/max*72}%"></i><span>${x.s.getMonth()+1}/${x.s.getDate()}</span></div>`).join('');
+$('#feed').innerHTML=ws.slice(0,8).map(x=>`<li><span>${esc(x.label)}</span><span class="a">${x.amt>0?'+'+esc(money(x.amt)):''}</span><span class="w">${esc(x.w.name)} · ${rel(x.t)}</span></li>`).join('')||'<li><span class="w">Log a task or check in and it shows up here.</span></li>';
+};
+const renderFoot=()=>{$('#store').textContent=(S.note?S.note+' ':'')+(S.mode==='db'?'Saved to your Claude account and private to you. If you share this page, other people get their own empty wishlist.':S.mode==='local'?(S.idb?'Saved privately on this device. Use Settings to download a backup or move your board to another device.':'Saved in this browser only.'):'Connecting…')};
+let lastDl='';
+const render=()=>{renderHero();renderTabs();renderList();renderMo();renderFoot();$('#samp').hidden=!S.wishes.some(w=>w.sample);if($('#dd').open)renderDetail();const dl=[...new Set([...S.wishes.map(w=>w.coll),...COLLS])].map(c=>`<option value="${esc(c)}">`).join('');if(dl!==lastDl){$('#collList').innerHTML=dl;lastDl=dl}};
+
+const openDetail=id=>{UI.detail=id;renderDetail();const d=$('#dd');if(!d.open)d.showModal()};
+const renderDetail=()=>{
+const d=$('#dd'),w=S.wishes.find(x=>x.id===UI.detail);
+if(!w){if(S.sure){if(d.open)d.close()}else{$('#dBody').innerHTML='<p class="mute">Loading…</p>';$('#dMoney').hidden=true;$('#dLog').innerHTML='';$('#dAct').innerHTML=''}return}
+const i=info(w);
+$('#dTitle').textContent=w.name;
+const lines=[];
+if(i.hasM)lines.push(`<p class="dfig">${esc(money(i.e))} <small>of ${esc(money(i.p))}</small></p><div class="bar"><i style="width:${i.mPct*100}%;background:var(--mbar)"></i></div>`);
+else if(i.p)lines.push(`<p class="mute">Price ${esc(money(i.p))}</p>`);
+const meta=[w.brand,w.coll,WANT[w.want],w.due?'Target '+fmtDate(w.due):''].filter(Boolean).join(' · ');
+const top=`<div class="dhero">${ph(w,i,'',true)}</div><div class="sec dinfo" style="gap:8px">${lines.join('')}<p class="pace">${esc(pace(w,i))}</p>${worth(w,i)?`<p class="mute">${esc(worth(w,i))}</p>`:''}<p class="mute">${esc(meta)}</p>${w.url?`<a href="${esc(w.url)}" target="_blank" rel="noopener">See it online</a>`:''}${w.note?`<p class="mute">${esc(w.note)}</p>`:''}</div>`;
+let goal='';
+if(i.hasG){const g=w.goal;let inner;
+if(g.type==='steps')inner=g.steps.map(s=>`<button class="step${s.done?' on':''}" type="button" data-step="${esc(w.id)}|${esc(s.id)}" aria-pressed="${!!s.done}"${i.active?'':' disabled'}><i></i><span>${esc(s.label)}</span></button>`).join('')||'<p class="mute">No milestones yet. Edit this wish to add some.</p>';
+else{const done=g.daily&&checkedToday(g),set=new Set(g.checks.map(t=>ymd(new Date(t)))),days=[...Array(28)].map((_,k)=>{const x=new Date();x.setDate(x.getDate()-27+k);return ymd(x)});
+inner=`<div class="row"><p class="dfig">${g.checks.length} <small>of ${g.target} ${esc(g.unit)}</small></p><button class="go" type="button" data-check="${esc(w.id)}"${!i.active||done||i.gDone?' disabled':''}>${done?'Checked in today':'Check in'}</button></div><div class="bar"><i style="width:${i.g.pct*100}%;background:var(--gold)"></i></div>${g.daily?`<div class="dots" role="img" aria-label="Check-ins over the last four weeks">${days.map((x,k)=>`<i class="${set.has(x)?'on':''}${k===27?' t':''}"></i>`).join('')}</div><p class="hint">The last four weeks, today ringed.</p>`:''}${g.checks.length&&i.active?'<div><button class="link" type="button" data-uncheck="'+esc(w.id)+'">Undo the last check-in</button></div>':''}`}
+goal=`<section class="sec"><h3 class="t">${esc(g.title||'The achievement')}</h3>${inner}</section>`}
+let tasks='';
+if(i.hasM)tasks=`<section class="sec"><h3>Earn it</h3>${w.tasks.map(t=>`<div class="task"><div><span>${esc(t.label)}</span><small>Earns ${esc(money(t.value))}</small></div><button class="go" type="button" data-do="${esc(w.id)}|${esc(t.id)}"${i.active&&!i.mDone?'':' disabled'}>Done</button></div>`).join('')||'<p class="mute">No earning tasks yet. Edit this wish to add some, or add money below.</p>'}</section>`;
+$('#dBody').innerHTML=top+goal+tasks;
+$('#dMoney').hidden=!(i.hasM&&i.active&&!i.mDone);
+const log=i.hasM?w.log.slice().sort((a,b)=>b.t-a.t).slice(0,40):[];
+$('#dLog').innerHTML=log.length?`<section class="sec"><h3>History</h3><div>${log.map(l=>`<div class="lg"><span class="d">${esc(sd(l.t))}</span><span>${esc(l.label||'Added money')}</span><b>${l.amt>0?'+':''}${esc(money(l.amt))}</b><button class="rm" type="button" data-rm="${esc(w.id)}|${esc(l.id)}" aria-label="Remove this entry">×</button></div>`).join('')}</div></section>`:'';
+const A=[`<button class="btn" type="button" data-act="del">Delete</button>`,`<button class="btn" type="button" data-act="edit">Edit</button>`];let why='';
+if(i.active){
+if(w.id!==S.set.focus)A.push(`<button class="btn" type="button" data-act="focus">Make it my focus</button>`);
+A.push(`<button class="btn" type="button" data-act="let">Let it go</button>`,`<button class="btn" type="button" data-act="gift">It was gifted</button>`,`<button class="btn pri" type="button" data-act="buy"${i.unlocked&&!i.coolLeft?'':' disabled'}>Treat myself</button>`);
+if(!i.unlocked)why='Treat myself opens once '+(i.hasM&&i.hasG?'you’ve earned the full price and hit the goal.':i.hasG?'you hit the goal.':'you’ve earned the full price.');
+else if(i.coolLeft)why=`Cooling off: ${plural(i.coolLeft,'more day')} before you can treat yourself.`;
+}else A.push(`<button class="btn" type="button" data-act="restore">Back to my wishlist</button>`);
+$('#dAct').innerHTML=A.join('')+(why?`<p class="why">${esc(why)}</p>`:'');
+};
+
+const chains={};
+const fail=e=>{const c=e&&e.code;toast(c==='quota_exceeded'?'Storage is full. Delete a few wishes to save new ones.':c==='invalid_argument'?'That change couldn’t be saved.':'Couldn’t save that change. Check your connection.')};
+const retry=fn=>fn().catch(e=>e&&e.code==='unavailable'?new Promise(r=>setTimeout(r,300+Math.random()*700)).then(fn):Promise.reject(e));
+const LK='wishwork.v1';
+const IDB={db:null,
+open(){return new Promise((res,rej)=>{let r;try{r=indexedDB.open('wishwork',1)}catch(e){rej(e);return}r.onupgradeneeded=()=>{const d=r.result;for(const n of['wishes','meta','photos'])if(!d.objectStoreNames.contains(n))d.createObjectStore(n)};r.onsuccess=()=>{IDB.db=r.result;res(r.result)};r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('blocked'))})},
+tx(st,mode,fn){return new Promise((res,rej)=>{const t=IDB.db.transaction(st,mode),q=fn(t.objectStore(st));let out;if(q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>res(out);t.onerror=t.onabort=()=>rej(t.error)})},
+get:(st,k)=>IDB.tx(st,'readonly',o=>o.get(k)),all:st=>IDB.tx(st,'readonly',o=>o.getAll()),keys:st=>IDB.tx(st,'readonly',o=>o.getAllKeys()),
+put:(st,k,v)=>IDB.tx(st,'readwrite',o=>o.put(v,k)),del:(st,k)=>IDB.tx(st,'readwrite',o=>o.delete(k)),clear:st=>IDB.tx(st,'readwrite',o=>o.clear())};
+const LOCALPH={upload:async blob=>{const id=uid()+uid().slice(-5);await IDB.put('photos',id,blob);purl[id]=URL.createObjectURL(blob);return{id,url:purl[id]}},delete:async id=>{await IDB.del('photos',id);if(purl[id]){URL.revokeObjectURL(purl[id]);delete purl[id]}return{deleted:true}}};
+const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify({wishes:S.wishes.map(w=>({...ser(w),id:w.id})),set:S.set}))}catch(e){}};
+const put=(id,data)=>{if(S.mode==='local'){if(!S.idb){saveLocal();return}const job=id==='settings'?IDB.put('meta','settings',data):data?IDB.put('wishes',id,{...data,id}):IDB.del('wishes',id);job.catch(()=>toast('Couldn’t save that change on this device.'));return}if(!col)return;chains[id]=(chains[id]||Promise.resolve()).then(()=>retry(()=>data?col.doc(id).set(data):col.doc(id).delete())).catch(fail)};
+const upsert=w=>{const k=S.wishes.findIndex(x=>x.id===w.id);if(k<0)S.wishes.push(w);else S.wishes[k]=w;render();put(w.id,ser(w))};
+const remove=id=>{S.wishes=S.wishes.filter(x=>x.id!==id);render();put(id,null)};
+const putSet=()=>{render();put('settings',{kind:'settings',...S.set})};
+const get=id=>S.wishes.find(x=>x.id===id);
+
+const host=()=>document.querySelector('dialog[open]')||document.body;
+const toast=(msg,undo)=>{const el=$('#toast');host().append(el);el.replaceChildren();const sp=document.createElement('span');sp.textContent=msg;el.append(sp);if(undo){const b=document.createElement('button');b.type='button';b.textContent='Undo';b.onclick=()=>{el.classList.remove('on');undo()};el.append(b)}void el.offsetWidth;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),undo?6500:3200)};
+const party=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const el=document.querySelector('dialog[open] .dhero .ph')||$('.hph .ph');if(!el)return;el.classList.remove('glow');void el.offsetWidth;el.classList.add('glow')};
+const after=(nw,before,msg,undo)=>{if(!before&&info(nw).unlocked){party();toast(`${nw.name} is unlocked. You earned it.`,undo)}else toast(msg,undo)};
+
+const doTask=(wid,tid)=>{const w=get(wid),t=w&&w.tasks.find(x=>x.id===tid);if(!t)return;const before=info(w).unlocked,e={id:uid(),t:Date.now(),amt:t.value,label:t.label,k:'q'},nw={...w,log:[...w.log,e]};upsert(nw);after(nw,before,`+${money(t.value)} toward ${w.name}.`,()=>{const c=get(wid);if(c)upsert({...c,log:c.log.filter(x=>x.id!==e.id)})})};
+const check=wid=>{const w=get(wid);if(!w)return;const g=w.goal;if(g.daily&&checkedToday(g))return;const before=info(w).unlocked,t=Date.now(),nw={...w,goal:{...g,checks:[...g.checks,t]}};upsert(nw);after(nw,before,`Checked in. ${g.checks.length+1} of ${g.target} ${g.unit}.`,()=>{const c=get(wid);if(c)upsert({...c,goal:{...c.goal,checks:c.goal.checks.filter(x=>x!==t)}})})};
+const uncheck=wid=>{const w=get(wid);if(!w||!w.goal.checks.length)return;const last=Math.max(...w.goal.checks);upsert({...w,goal:{...w.goal,checks:w.goal.checks.filter(x=>x!==last)}});toast('Last check-in removed.',()=>{const c=get(wid);if(c)upsert({...c,goal:{...c.goal,checks:[...c.goal.checks,last]}})})};
+const step=(wid,sid)=>{const w=get(wid);if(!w||w.status!=='saving')return;const s=w.goal.steps.find(x=>x.id===sid);if(!s)return;const before=info(w).unlocked,prev=s.done,nw={...w,goal:{...w.goal,steps:w.goal.steps.map(x=>x.id===sid?{...x,done:prev?0:Date.now()}:x)}};upsert(nw);if(!prev)after(nw,before,`Milestone done: ${s.label}.`,()=>{const c=get(wid);if(c)upsert({...c,goal:{...c.goal,steps:c.goal.steps.map(x=>x.id===sid?{...x,done:0}:x)}})})};
+const rmLog=(wid,lid)=>{const w=get(wid),e=w&&w.log.find(x=>x.id===lid);if(!e)return;upsert({...w,log:w.log.filter(x=>x.id!==lid)});toast('Entry removed.',()=>{const c=get(wid);if(c)upsert({...c,log:[...c.log,e]})})};
+const setStatus=(w,s)=>upsert({...w,status:s,doneAt:s==='saving'?0:Date.now()});
+
+const ask=(title,body,actions)=>{const d=$('#dq');$('#qT').textContent=title;$('#qB').innerHTML=body;$('#qA').innerHTML='';actions.forEach(a=>{const b=document.createElement('button');b.type='button';b.className='btn'+(a.pri?' pri':'');b.textContent=a.label;b.onclick=()=>{const v=a.fn?a.fn():undefined;if(v!==false)d.close()};$('#qA').append(b)});if(!d.open)d.showModal()};
+const letGo=w=>{const i=info(w),others=S.wishes.filter(x=>x.id!==w.id&&x.status==='saving'&&x.mode!=='achieve');
+ask(`Let go of it?`,`<p class="pace">${esc(w.name)} moves to Let go. Deciding you don’t need something counts as a win too, and you can bring it back any time.</p>${i.hasM&&i.e>0&&others.length?`<label class="f">Move the ${esc(money(i.e))} you earned to<select class="in" id="mvTo"><option value="">Keep it on this wish</option>${others.map(o=>`<option value="${esc(o.id)}">${esc(o.name)}</option>`).join('')}</select></label>`:''}`,[{label:'Keep it'},{label:'Let it go',pri:1,fn:()=>{const to=$('#mvTo')?$('#mvTo').value:'',tgt=to&&get(to),cur=get(w.id);if(!cur)return;if(tgt){const amt=info(cur).e,t=Date.now();upsert({...tgt,log:[...tgt.log,{id:uid(),t,amt,label:'Moved from '+cur.name,k:'mv'}]});upsert({...cur,status:'released',doneAt:t,log:[...cur.log,{id:uid(),t,amt:-amt,label:'Moved to '+tgt.name,k:'mv'}]});toast(`${money(amt)} moved to ${tgt.name}.`)}else{setStatus(cur,'released');toast(`${cur.name} let go.`)}if(S.set.focus===cur.id){S.set={...S.set,focus:''};putSet()}$('#dd').close()}}])};
+const act=a=>{const w=get(UI.detail);if(!w)return;
+if(a==='edit'){$('#dd').close();openForm(fromWish(w))}
+else if(a==='focus'){S.set={...S.set,focus:w.id};putSet();toast(`${w.name} is now your focus.`)}
+else if(a==='let')letGo(w);
+else if(a==='gift'){setStatus(w,'gifted');party();toast('Lucky you. Moved to Treated myself.')}
+else if(a==='buy'){setStatus(w,'bought');party();toast(`Enjoy it. You earned ${w.name}.`)}
+else if(a==='restore'){setStatus(w,'saving');toast('Back on your wishlist.')}
+else if(a==='del'){$('#dd').close();remove(w.id);toast(`${w.name} deleted.`,()=>upsert(w))}
+};
+
+const SUGG=()=>[['Extra shift hour',S.set.rate||20],['No-spend weekend',40],['Skip a takeout order',15],['Sell something I don’t use',40],['Tutoring session',30],['Cook instead of eating out',12]];
+const blank=()=>({id:'',mode:'earn',name:'',brand:'',coll:'',price:'',saved:'',url:'',color:COLORS[0][0],want:3,due:'',note:'',tasks:[],gTitle:'',gType:'steps',steps:[],target:'',unit:'days',daily:true,photo:''});
+const fromWish=w=>({id:w.id,mode:w.mode,name:w.name,brand:w.brand,coll:w.coll,price:w.price||'',saved:'',url:w.url,color:w.color,want:w.want,due:w.due,note:w.note,tasks:w.tasks,gTitle:w.goal.title,gType:w.goal.type,steps:w.goal.steps,target:w.goal.target,unit:w.goal.unit,daily:w.goal.daily,photo:w.photo});
+const taskRow=t=>`<div class="qrow" data-id="${esc(t.id||uid())}"><input class="in qL" maxlength="60" placeholder="What you’ll do" aria-label="Task" value="${esc(t.label)}"><input class="in qV" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Earns" aria-label="Amount it earns" value="${t.value===''||t.value==null?'':esc(t.value)}"><button type="button" class="x qX" aria-label="Remove task">×</button></div>`;
+const stepRow=s=>`<div class="qrow s" data-id="${esc(s.id||uid())}" data-done="${num(s.done)}"><input class="in sL" maxlength="80" placeholder="A’s on all midterms" aria-label="Milestone" value="${esc(s.label)}"><button type="button" class="x sX" aria-label="Remove milestone">×</button></div>`;
+const syncForm=()=>{
+const pr=(sel,k,v)=>$$(sel+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[k]===String(v))));
+pr('#fMode','m',F.mode);pr('#fGType','g',F.gType);pr('#fWant','v',F.want);
+const hasM=F.mode!=='achieve',hasG=F.mode!=='earn';
+$('#fMoneyS').hidden=!hasM;$('#fGoalS').hidden=!hasG;$('#fSavedL').hidden=!hasM||!!F.id;
+$('#fPriceL').textContent=hasM?'Price':'Price, for reference';
+$('#fModeH').textContent={earn:'Save the full price through work you log.',achieve:'Hit the goal and it unlocks. The price is only for reference.',both:'Save the money and hit the goal. Both have to be done before it unlocks.'}[F.mode];
+$('#fStepsW').hidden=F.gType!=='steps';$('#fCountW').hidden=F.gType!=='count';
+$('#fWantL').textContent=WANT[F.want];
+if(hasG&&F.gType==='steps'&&!$('#fSteps .qrow'))$('#fSteps').insertAdjacentHTML('beforeend',stepRow({label:''}));
+};
+const openForm=d=>{
+d={...blank(),...d};F.id=d.id;F.mode=['earn','achieve','both'].includes(d.mode)?d.mode:'earn';F.want=Math.min(5,Math.max(1,+d.want||3));F.gType=d.gType==='count'?'count':'steps';
+$('#fT').textContent=d.id?'Edit wish':'New wish';
+const v={fName:d.name,fBrand:d.brand,fColl:d.coll,fPrice:d.price,fSaved:d.saved,fUrl:d.url,fDue:d.due,fNote:d.note,fGTitle:d.gTitle,fTarget:d.target,fUnit:d.unit};
+for(const k in v)$('#'+k).value=v[k]??'';
+$('#fDaily').checked=!!d.daily;
+const c=COLORS.some(x=>x[0]===d.color)?d.color:COLORS[0][0];$$('#fColors input').forEach(x=>x.checked=x.value===c);
+$('#fTasks').innerHTML=(d.tasks||[]).map(taskRow).join('');$('#fSteps').innerHTML=(d.steps||[]).map(stepRow).join('');
+$('#fSugg').innerHTML=SUGG().map((s,k)=>`<button type="button" data-sg="${k}">${esc(s[0])} · ${esc(money(s[1]))}</button>`).join('');
+$('#fErr').textContent='';F.photo=/^[A-Za-z0-9_-]{8,80}$/.test(d.photo||'')?d.photo:'';F.orig=(get(d.id)||{}).photo||'';F.fresh=[];F.saved=false;F.busy=false;$('#fPhotoH').textContent='A photo of the exact piece. It starts in black and white and gains color as you earn it.';syncPhoto();syncForm();
+const dl=$('#df');if(!dl.open)dl.showModal();$('#fName').focus();
+};
+const readForm=()=>({id:F.id,mode:F.mode,want:F.want,gType:F.gType,name:$('#fName').value,brand:$('#fBrand').value,coll:$('#fColl').value,price:$('#fPrice').value,saved:$('#fSaved').value,url:$('#fUrl').value,color:($('#fColors input:checked')||{}).value||COLORS[0][0],due:$('#fDue').value,note:$('#fNote').value,tasks:$$('#fTasks .qrow').map(r=>({id:r.dataset.id,label:r.querySelector('.qL').value,value:r.querySelector('.qV').value})),steps:$$('#fSteps .qrow').map(r=>({id:r.dataset.id,label:r.querySelector('.sL').value,done:num(r.dataset.done)})),gTitle:$('#fGTitle').value,target:$('#fTarget').value,unit:$('#fUnit').value,daily:$('#fDaily').checked,photo:F.photo});
+$('#fForm').addEventListener('submit',e=>{
+e.preventDefault();const d=readForm(),err=[],name=d.name.trim(),price=r2(num(d.price)),hasM=d.mode!=='achieve',hasG=d.mode!=='earn';
+const tasks=d.tasks.filter(t=>t.label.trim()).map(t=>({id:t.id||uid(),label:t.label.trim(),value:Math.max(0,r2(num(t.value)))}));
+const steps=d.steps.filter(s=>s.label.trim()).map(s=>({id:s.id||uid(),label:s.label.trim(),done:s.done||0}));
+if(!name)err.push('Give it a name.');
+if(hasM&&!(price>0))err.push('Add the price you’re earning toward.');
+if(hasG&&!d.gTitle.trim())err.push('Name the achievement.');
+if(hasG&&d.gType==='steps'&&!steps.length)err.push('Add at least one milestone.');
+if(hasG&&d.gType==='count'&&!(num(d.target)>=1))err.push('Set a target of at least 1.');
+if(err.length){$('#fErr').textContent=err.join(' ');return}
+const old=get(d.id);let url=d.url.trim();if(url&&!/^https?:\/\//i.test(url))url='https://'+url;url=url.replace(/^http:\/\//i,'https://');
+let coll=d.coll.trim()||'Other';const same=[...S.wishes.map(w=>w.coll),...COLLS].find(c=>c.toLowerCase()===coll.toLowerCase());if(same)coll=same;
+const w=norm({...(old?ser(old):{}),id:old?old.id:uid(),name,brand:d.brand.trim(),coll,price:Math.max(0,price),url,color:d.color,want:d.want,due:d.due,note:d.note.trim(),mode:d.mode,tasks,created:old?old.created:Date.now(),status:old?old.status:'saving',log:old?old.log:(hasM&&num(d.saved)>0?[{id:uid(),t:Date.now(),amt:r2(num(d.saved)),label:'Already saved',k:'s'}]:[]),goal:{title:d.gTitle.trim(),type:d.gType,steps,target:Math.max(1,Math.round(num(d.target)||1)),unit:d.unit.trim()||'times',daily:d.daily,checks:old?old.goal.checks:[]},photo:F.photo});
+if(!old){UI.tab='active';UI.coll='all'}
+upsert(w);const drop=F.fresh.filter(x=>x!==F.photo);if(F.orig&&F.orig!==F.photo)drop.push(F.orig);drop.forEach(x=>S.assets&&S.assets.delete(x).catch(()=>{}));F.fresh=[];F.saved=true;$('#df').close();toast(old?'Saved.':`${name} pinned to your board.`);
+});
+$('#dMoney').addEventListener('submit',e=>{e.preventDefault();const w=get(UI.detail),amt=r2(num($('#mAmt').value));if(!w)return;if(!(amt>0)){$('#mAmt').focus();return}const before=info(w).unlocked,en={id:uid(),t:Date.now(),amt,label:$('#mNote').value.trim().slice(0,80)||'Added money',k:'m'},nw={...w,log:[...w.log,en]};$('#mAmt').value='';$('#mNote').value='';upsert(nw);after(nw,before,`+${money(amt)} toward ${w.name}.`,()=>{const c=get(w.id);if(c)upsert({...c,log:c.log.filter(x=>x.id!==en.id)})})});
+const syncPhoto=()=>{const has=!!F.photo;$('#fPrev').innerHTML=has?`<img src="${esc(photoSrc(F.photo))}" alt="">`:'No photo';$('#fPhotoX').hidden=!has||F.busy;$('#fPhotoB').textContent=F.busy?'Uploading…':has?'Change photo':'Add a photo';$('#fPhotoB').disabled=!S.assets||F.busy;if(!S.assets&&S.ready)$('#fPhotoH').textContent='Photos can be added when this page is open while you’re signed in to Claude.'};
+const shrink=async f=>{try{const bm=await createImageBitmap(f),k=Math.min(1,1400/Math.max(bm.width,bm.height)),w=Math.round(bm.width*k),h=Math.round(bm.height*k),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(bm,0,0,w,h);if(bm.close)bm.close();const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));if(b)return b}catch(e){}return['image/jpeg','image/png','image/webp','image/gif'].includes(f.type)?f:null};
+$('#fPhoto').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!S.assets)return;F.busy=true;syncPhoto();$('#fPhotoH').textContent='Uploading your photo…';
+try{const blob=await shrink(f);if(!blob)throw{code:'unsupported_type',message:'That photo format can’t be read here. Try a JPEG or PNG.'};const up=()=>S.assets.upload(blob,{type:blob.type||'image/jpeg'});let r;try{r=await up()}catch(err){if(err&&err.code==='store_unavailable'){await new Promise(z=>setTimeout(z,800));r=await up()}else throw err}F.fresh.push(r.id);F.photo=r.id;$('#fPhotoH').textContent='Photo added. Save the wish to keep it.'}
+catch(err){const c=err&&err.code;$('#fPhotoH').textContent=c==='too_large'?'That photo is too large. Try a smaller one.':c==='quota_or_state'?'Photo storage is full. Remove some photos first.':c==='unsupported_type'&&err.message?err.message:'That photo couldn’t be uploaded. Try again.'}
+F.busy=false;syncPhoto()});
+$('#df').addEventListener('close',()=>{if(!F.saved)F.fresh.forEach(x=>S.assets&&S.assets.delete(x).catch(()=>{}));F.fresh=[]});
+const toData=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(b)});
+const fromData=d=>{const m=/^data:(image\/(?:jpeg|png|webp|gif));base64,(.+)$/.exec(d||'');if(!m)return null;const bin=atob(m[2]),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);return new Blob([u],{type:m[1]})};
+const backup=async()=>{$('#bkH').textContent='Preparing your backup…';const photos={};for(const w of S.wishes)if(w.photo&&!photos[w.photo]){try{const b=await IDB.get('photos',w.photo);if(b)photos[w.photo]=await toData(b)}catch(e){}}
+const data={app:'wishwork',version:1,exported:new Date().toISOString(),settings:S.set,wishes:S.wishes.map(w=>({...ser(w),id:w.id})),photos};
+const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=`wishwork-backup-${ymd(new Date())}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+$('#bkH').textContent=`Backup downloaded with ${plural(S.wishes.length,'wish').replace(/wishs$/,'wishes')}.`};
+const restore=async f=>{let data;try{data=JSON.parse(await f.text())}catch(e){$('#bkH').textContent='That file isn’t a wishwork backup.';return}
+if(!data||data.app!=='wishwork'||!Array.isArray(data.wishes)){$('#bkH').textContent='That file isn’t a wishwork backup.';return}
+const n=data.wishes.length;$('#ds').close();
+ask('Restore this backup?',`<p class="pace">This replaces the board on this device with the backup from ${esc(String(data.exported||'').slice(0,10)||'an earlier date')}: ${n===1?'1 wish':n+' wishes'}. What’s on this device now will be replaced.</p>`,[{label:'Cancel'},{label:'Restore',pri:1,fn:()=>{(async()=>{try{await IDB.clear('wishes');await IDB.clear('photos');for(const w of data.wishes){const v=norm(w);await IDB.put('wishes',v.id,{...ser(v),id:v.id})}for(const [k,d] of Object.entries(data.photos||{})){const b=fromData(d);if(b&&/^[A-Za-z0-9_-]{8,80}$/.test(k))await IDB.put('photos',k,b)}if(data.settings)await IDB.put('meta','settings',normSet({...data.settings,welcomed:true}));await loadIDB();render();toast('Backup restored.')}catch(e){toast('That backup couldn’t be restored.')}})()}}])};
+$('#bkFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)restore(f)});
+$('#dw').addEventListener('close',()=>{if(!S.set.welcomed){S.set={...S.set,welcomed:true};putSet()}});
+const openSettings=()=>{$('#bkS').hidden=!(S.mode==='local'&&S.idb);$('#bkH').textContent='';$('#sRate').value=S.set.rate;$('#sCool').value=S.set.cool;$('#sCur').value=S.set.cur;$('#ds').showModal()};
+$('#sForm').addEventListener('submit',e=>{e.preventDefault();S.set=normSet({...S.set,rate:$('#sRate').value,cool:$('#sCool').value,cur:$('#sCur').value});putSet();$('#ds').close();toast('Settings saved.')});
+
+const examples=()=>{const now=Date.now(),ago=n=>now-n*DAY,fut=n=>{const x=today0();x.setDate(x.getDate()+n);return ymd(x)},T=(label,value)=>({id:uid(),label,value}),L=(n,amt,label,k='q')=>({id:uid(),t:ago(n),amt,label,k}),St=(label,n)=>({id:uid(),label,done:n==null?0:ago(n)});
+return[
+{name:'Quilted leather flap bag',coll:'Bags',price:5800,color:'#231c1c',want:5,mode:'both',due:fut(150),created:ago(34),note:'Black, gold hardware.',tasks:[T('Extra shift hour',20),T('Tutoring session',30),T('No-spend weekend',40)],log:[L(32,600,'Already saved','s'),L(26,30,'Tutoring session'),L(19,40,'No-spend weekend'),L(12,30,'Tutoring session'),L(5,40,'No-spend weekend'),L(3,20,'Extra shift hour'),L(1,30,'Tutoring session')],goal:{title:'All A’s next semester',type:'steps',steps:[St('Every assignment in on time',20),St('A’s on all midterms'),St('A’s on all finals'),St('Final grades: all A’s')]}},
+{name:'Gold bangle',coll:'Jewelry',price:2650,color:'#ead9bc',want:4,mode:'earn',due:fut(75),created:ago(48),tasks:[T('Extra shift hour',20),T('Sell something I don’t use',40),T('Skip a takeout order',15)],log:[L(46,750,'Already saved','s'),L(44,40,'Sell something I don’t use'),L(37,20,'Extra shift hour'),L(30,15,'Skip a takeout order'),L(23,40,'Sell something I don’t use'),L(16,20,'Extra shift hour'),L(9,15,'Skip a takeout order'),L(6,20,'Extra shift hour'),L(4,15,'Skip a takeout order'),L(2,20,'Extra shift hour'),L(0,15,'Skip a takeout order')]},
+{name:'Silk twill scarf',coll:'Fashion',price:520,color:'#e3c6c8',want:3,mode:'achieve',created:ago(30),goal:{title:'Gym three times a week for eight weeks',type:'count',target:24,unit:'workouts',daily:true,checks:[29,27,25,22,20,18,15,13,11,8,6,4,1,0].map(ago)}},
+{name:'Weekend in Paris',coll:'Travel',price:1900,color:'#f4efe9',want:5,mode:'both',due:fut(200),created:ago(21),tasks:[T('Extra shift hour',20),T('Cook instead of eating out',12)],log:[L(20,200,'Already saved','s'),L(14,20,'Extra shift hour'),L(10,12,'Cook instead of eating out'),L(7,20,'Extra shift hour'),L(2,12,'Cook instead of eating out')],goal:{title:'Run a half marathon',type:'steps',steps:[St('Run five miles without stopping',15),St('Run ten miles',3),St('Race day')]}},
+{name:'Cashmere wrap coat',coll:'Fashion',price:1350,color:'#6b4f46',want:4,mode:'earn',created:ago(60),tasks:[T('Extra shift hour',20)],log:[L(58,500,'Already saved','s'),L(40,300,'Holiday gift money','m'),L(25,250,'Sold an old jacket','m'),L(11,200,'Extra shifts','m'),L(3,100,'Extra shifts','m')]},
+{name:'Diamond studs',coll:'Jewelry',price:3200,color:'#f0dfdb',want:2,mode:'earn',created:ago(1),tasks:[T('Extra shift hour',20)],log:[]}
+].map(w=>norm({...w,id:uid(),status:'saving',sample:true}))};
+const loadExamples=()=>{if(!S.sure||S.wishes.length)return;examples().forEach(upsert);toast('Examples added. Remove them any time.')};
+const clearExamples=()=>{const xs=S.wishes.filter(w=>w.sample);xs.forEach(w=>remove(w.id));toast('Examples removed.',()=>xs.forEach(upsert))};
+const copyList=()=>{const act=S.wishes.filter(w=>w.status==='saving'),txt='My wishlist\n\n'+(act.map(w=>{const i=info(w);return`- ${w.name}${w.brand?' by '+w.brand:''} (${w.coll}) ${i.p?money(i.p):''}${w.url?' '+w.url:''}`}).join('\n')||'Nothing on it yet.');const show=()=>ask('Copy your list',`<textarea class="in" rows="9" readonly aria-label="Your list">${esc(txt)}</textarea>`,[{label:'Done',pri:1}]);try{navigator.clipboard.writeText(txt).then(()=>toast('List copied. Paste it anywhere to share.'),show)}catch(e){show()}};
+
+$('#fColors').innerHTML=COLORS.map(([c,n])=>`<label title="${n}"><input type="radio" name="fColor" value="${c}" aria-label="${n}"><span style="background:${c}"></span></label>`).join('');
+$('#fWant').innerHTML=[1,2,3,4,5].map(k=>`<button type="button" data-v="${k}" aria-label="${k}: ${WANT[k]}">${k}</button>`).join('');
+document.addEventListener('pointerdown',e=>{downT=e.target},true);
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'){const p=t.closest('.ph');if(p)p.classList.add('noimg')}},true);
+document.addEventListener('click',e=>{
+if(e.target.tagName==='DIALOG'&&downT===e.target){e.target.close();return}
+const t=e.target.closest('button');if(!t)return;const ds=t.dataset;
+if('close' in ds){t.closest('dialog').close();return}
+if('new' in ds||t.id==='newBtn'){openForm({});return}
+if(ds.open){openDetail(ds.open);return}
+if(ds.photo){const w=get(ds.photo);if(!w)return;if($('#dd').open)$('#dd').close();openForm(fromWish(w));if(S.assets)$('#fPhoto').click();return}
+if(ds.do){const[a,b]=ds.do.split('|');doTask(a,b);return}
+if(ds.check){check(ds.check);return}
+if(ds.uncheck){uncheck(ds.uncheck);return}
+if(ds.step){const[a,b]=ds.step.split('|');step(a,b);return}
+if(ds.rm){const[a,b]=ds.rm.split('|');rmLog(a,b);return}
+if(ds.tab){UI.tab=ds.tab;UI.coll='all';render();return}
+if(ds.coll!==undefined){UI.coll=ds.coll;render();return}
+if(ds.act){act(ds.act);return}
+if(ds.m){F.mode=ds.m;syncForm();return}
+if(ds.g){F.gType=ds.g;syncForm();return}
+if(ds.v){F.want=+ds.v;syncForm();return}
+if(ds.sg){const s=SUGG()[+ds.sg];if(s){$('#fTasks').insertAdjacentHTML('beforeend',taskRow({label:s[0],value:s[1]}))}return}
+if(t.classList.contains('qX')||t.classList.contains('sX')){t.closest('.qrow').remove();return}
+if(t.id==='fAddTask'){$('#fTasks').insertAdjacentHTML('beforeend',taskRow({label:'',value:''}));$('#fTasks .qrow:last-child .qL').focus()}
+else if(t.id==='fAddStep'){$('#fSteps').insertAdjacentHTML('beforeend',stepRow({label:''}));$('#fSteps .qrow:last-child .sL').focus()}
+else if(t.id==='fPhotoB')$('#fPhoto').click();
+else if(t.id==='fPhotoX'){F.photo='';syncPhoto();$('#fPhotoH').textContent='Photo removed. Save the wish to confirm.'}
+else if(t.id==='sampleBtn')loadExamples();
+else if(t.id==='wGo')$('#dw').close();
+else if(t.id==='wEx'){$('#dw').close();loadExamples()}
+else if(t.id==='bkDown')backup();
+else if(t.id==='bkUp')$('#bkFile').click();
+else if(t.id==='clearSamples')clearExamples();
+else if(t.id==='setBtn')openSettings();
+else if(t.id==='copyBtn')copyList();
+});
+$('#q').addEventListener('input',e=>{UI.q=e.target.value;renderList()});
+$('#sort').addEventListener('change',e=>{UI.sort=e.target.value;renderList()});
+
+const onSnap=snap=>{const ws=[];let st=null;snap.docs.forEach(d=>{const v=d.data();if(!v)return;if(d.id==='settings')st=v;else if(v.kind==='wish')ws.push(norm({...v,id:d.id}))});S.wishes=ws;if(st)S.set=normSet(st);S.ready=true;if(!snap.metadata.fromCache){const first=!S.sure;S.sure=true;clearTimeout(timer);S.note='';render();if(first)maybeWelcome();return}render()};
+const loadIDB=async()=>{const ws=await IDB.all('wishes');S.wishes=(ws||[]).map(norm);const st=await IDB.get('meta','settings');if(st)S.set=normSet(st);for(const k of Object.keys(purl)){URL.revokeObjectURL(purl[k]);delete purl[k]}const ks=await IDB.keys('photos');for(const k of ks){const b=await IDB.get('photos',k);if(b)purl[k]=URL.createObjectURL(b)}};
+const useLocal=async()=>{S.mode='local';clearTimeout(timer);
+try{await IDB.open();
+try{const old=JSON.parse(localStorage.getItem(LK)||'null');if(old&&Array.isArray(old.wishes)){for(const w of old.wishes)if(w&&w.id)await IDB.put('wishes',String(w.id),w);if(old.set)await IDB.put('meta','settings',old.set);localStorage.removeItem(LK)}}catch(e){}
+await loadIDB();S.idb=true;S.assets=LOCALPH}
+catch(e){S.idb=false;try{const d=JSON.parse(localStorage.getItem(LK)||'{}');S.wishes=(d.wishes||[]).map(norm);if(d.set)S.set=normSet(d.set)}catch(e2){}}
+S.ready=S.sure=true;S.note='';render();maybeWelcome()};
+const maybeWelcome=()=>{if(S.sure&&!S.set.welcomed&&!$$('dialog[open]').length)$('#dw').showModal()};
+const connect=async()=>{
+if(!window.claude||!window.claude.use){useLocal();return}
+timer=setTimeout(()=>{if(!S.sure){S.note=S.ready?'Your latest changes may not be showing yet.':'Can’t reach your saved wishes yet. They’ll appear once the connection is back.';render()}},10000);
+let d=null,u=null,id=null;
+try{[d,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')])}catch(e){}
+try{id=u?await u.id():null}catch(e){}
+if(!d||!id){useLocal();return}
+window.claude.use('assets').then(a=>{S.assets=a||null;if($('#df').open)syncPhoto()}).catch(()=>{});
+try{col=d.collection('data/users/'+id)}catch(e){useLocal();return}
+S.mode='db';renderFoot();
+col.onSnapshot(onSnap,()=>{clearTimeout(timer);S.ready=true;S.note='Your saved wishes can’t be reached right now.';render()});
+};
+const start=data=>{
+data=data||{};if(data.tab)UI.tab=data.tab;if(data.coll)UI.coll=data.coll;if(data.sort&&SORT[data.sort])UI.sort=data.sort;if(data.q)UI.q=data.q;
+$('#q').value=UI.q;$('#sort').value=UI.sort;render();
+window.claude?.hot?.snapshot?.(()=>({tab:UI.tab,coll:UI.coll,sort:UI.sort,q:UI.q,detail:$('#dd').open?UI.detail:'',draft:$('#df').open?readForm():null}));
+if(data.draft)openForm(data.draft);else if(data.detail)openDetail(data.detail);
+connect();
+if(!window.claude&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
