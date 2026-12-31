@@ -1,4 +1,4 @@
-const CACHE = 'wishwork-v6';
+const CACHE = 'wishwork-v7';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 
 self.addEventListener('install', (event) => {
@@ -27,7 +27,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
 
   // The page itself: try the network first so updates arrive, fall back to the saved copy offline.
-  if (request.mode === 'navigate') {
+  if (request.mode === 'navigate' && url.origin === self.location.origin) {
     event.respondWith(
       fetch(request)
         .then((response) => keep('./index.html', response))
@@ -36,8 +36,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // App files and fonts: serve the saved copy, fetch and save it the first time.
-  if (url.origin === self.location.origin || url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+  // App files, fonts and the sign-in library: serve the saved copy, fetch and save it the first time.
+  const firebaseLib = url.hostname === 'www.gstatic.com' && url.pathname.startsWith('/firebasejs/');
+  if (url.origin === self.location.origin || url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com' || firebaseLib) {
     event.respondWith(caches.match(request).then((hit) => hit || fetch(request).then((response) => keep(request, response))));
   }
 });

@@ -61,6 +61,7 @@ All wish text is saved in lowercase.
 - Let a wish go, and move what you earned to another one
 - Daily streak, weekly momentum chart and recent activity
 - Undo for logged work, check-ins, deletions and pins
+- Sign in with Google to keep your board in sync on every device
 - Light and dark mode, works on phones and computers
 
 ## Install it as an app
@@ -71,9 +72,15 @@ wishwork is a progressive web app, so it installs from the browser and works off
 - **Android (Chrome):** open the live app, open the menu, then tap Install app.
 - **Computer (Chrome or Edge):** open the live app and click the install icon in the address bar.
 
-## Your data
+## Accounts and your data
 
-Everything is saved privately in your browser on each device, using IndexedDB. Your board is never sent to a server. When you paste a product link, and when wishwork checks prices, the link is sent to [Jina Reader](https://jina.ai/reader/) to read the page, and the product photo is fetched through [wsrv.nl](https://wsrv.nl/) so it can be saved on your device. To move your board to another device, or to keep a copy, open Settings and use Download a backup, then Restore from a backup on the other device. Backups include your photos.
+You can use wishwork without an account. Your board is then saved privately in your browser on that device, using IndexedDB.
+
+To keep your board on every device, tap the account button and choose Continue with Google. The first time you sign in, everything on that device (wishes, boards, money and photos) moves into your account. Sign in on any other phone or computer and the same board is there, and changes show up everywhere within a moment. If you lose connection, your board still opens and saves, then catches up once you're back online. Signing out removes the board from that device; it stays safe in your account.
+
+Accounts run on Google Firebase: Firebase Authentication for Google sign-in and Cloud Firestore for storage, on the free Spark plan. Security rules let each signed-in person read and write only their own data. Photos are compressed and stored with your wishes.
+
+When you paste a product link, and when wishwork checks prices, the link is sent to [Jina Reader](https://jina.ai/reader/) to read the page, and the product photo is fetched through [wsrv.nl](https://wsrv.nl/). Without an account, you can move your board between devices with Settings, Download a backup, then Restore from a backup on the other device.
 
 ## Run it locally
 
