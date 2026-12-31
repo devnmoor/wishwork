@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>wishwork</title>
-<meta name="claude:search" content="wishwork is a luxury wishlist and vision board where every wish is earned. Pin pieces you want with a photo, price, brand and collection, then unlock each one by saving through earning tasks, by hitting a goal such as grades or a habit, or both. Photos start in black and white and fill with color as you log the work, with hours of work left, cooling-off days, streaks and weekly momentum, in porcelain, blush and champagne with a rounded typeface. Similar to Listful, a savings goal tracker or a reward chart.">
-<meta name="description" content="A vision board you earn. Pin what you want, then unlock it with work, a goal, or both, and watch each photo fill with color.">
+<meta name="claude:search" content="wishwork is a luxury wishlist and vision board where every wish is earned. Pin pieces you want with a photo, price, brand and collection, then unlock each one by saving through earning tasks, by hitting a goal such as grades or a habit, or both. Paste a product link to fill in its name, brand, price and photo, then track hours of work left, cooling-off days, streaks and weekly momentum, in porcelain, blush and champagne with a rounded typeface. Similar to Listful, a savings goal tracker or a reward chart.">
+<meta name="description" content="A vision board you earn. Paste a link to pin what you want, then unlock it with work, a goal, or both.">
 <meta name="theme-color" content="#fdfbf8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -57,10 +57,12 @@ button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}
 .ico{width:44px;padding:0}.btn svg{width:19px;height:19px;flex:none}
 @media(max-width:640px){#q{order:9;flex-basis:100%;max-width:none}}
 @media(max-width:420px){.nw span{display:none}.nw{width:44px;padding:0}}
+@media(max-width:640px){.brb span{display:none}.brb{width:44px;padding:0}.top .wrap{gap:6px}.brand{font-size:26px}}
 </style>
 <header class="top gut"><div class="wrap">
 <span class="brand"><span class="sr">wishwork</span><span aria-hidden="true">w<span class="idot">ı</span>sh<span class="bw">work</span></span></span>
 <input id="q" type="search" placeholder="Search wishes, brands, collections" aria-label="Search wishes" autocomplete="off">
+<button class="btn brb" id="brBtn" type="button" aria-label="Brand directory" title="Brand directory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-4h4v4"/></svg><span>brands</span></button>
 <button class="btn ico" id="copyBtn" type="button" aria-label="Copy your list to share" title="Copy your list to share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
 <button class="btn ico" id="setBtn" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
 <button class="btn pri nw" id="newBtn" type="button" aria-label="New wish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>New wish</span></button>
@@ -109,6 +111,12 @@ button.ph:hover{border-color:var(--gold)}
 <section class="hero band gut"><div class="wrap" id="hero"><p>Opening your wishlist…</p></div></section>
 
 <style>
+.qadd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;max-width:720px;margin:0 0 30px;padding:6px 6px 6px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--gold)}
+.qadd:focus-within{border-color:var(--gold)}
+.qadd svg{width:20px;height:20px}
+.qadd input{border:0;background:transparent;min-height:44px;font-size:16px;color:var(--ink);outline:0;width:100%}
+.lc,#fName,#fBrand,#fColl,#fGTitle,#fUnit,#fNote,#mNote,.qL,.sL{text-transform:lowercase}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .bh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .bh h2{font-size:clamp(26px,3vw,32px)}
 .ctl{display:grid;gap:8px;margin-bottom:24px}
@@ -146,6 +154,7 @@ button.ph:hover{border-color:var(--gold)}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cap{padding:10px}.bt h3{font-size:15px}.bt p{font-size:13px}.bt small{display:none}.card{border-radius:14px}}
 </style>
 <main class="band gut"><div class="wrap">
+<form class="qadd" id="qa" novalidate><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><input id="qaUrl" type="url" inputmode="url" placeholder="Paste a product link to pin it" aria-label="Product link" autocomplete="off"><button class="btn pri" type="submit" id="qaGo">Pin it</button></form>
 <div class="bh"><h2 class="nm">Your board</h2><select id="sort" aria-label="Sort wishes"><option value="close">Closest to unlocking</option><option value="want">Want it most</option><option value="due">Target date</option><option value="high">Price, high to low</option><option value="low">Price, low to high</option><option value="new">Newest</option></select></div>
 <div class="ctl">
 <div class="tabs" id="tabs" role="group" aria-label="Status"></div>
@@ -238,6 +247,19 @@ textarea.in{min-height:76px;resize:vertical}
 .rm{width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:20px}
 #dd .df{position:static;justify-content:flex-start}
 #dw{width:min(520px,calc(100vw - 20px))}
+#dbr{width:min(980px,calc(100vw - 20px));height:min(860px,calc(100dvh - 20px))}
+#brQ{font-size:17px;min-height:50px;border-radius:999px;padding:0 20px;text-transform:lowercase}
+.brgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.brt{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);min-height:128px}
+.brt b{font-family:var(--head);font-weight:800;font-size:18px;letter-spacing:-.01em;text-transform:lowercase}
+.brt span{font-size:13px;color:var(--mute)}
+.brt em{font-style:normal;font-size:13px;font-weight:700;color:var(--gold)}
+.bra{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.bra a{min-height:36px;padding:0 14px;font-size:14px;text-decoration:none;color:inherit}
+.bra a.pri{color:var(--onbtn)}
+.prod{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:var(--soft)}
+.prod b{font-family:var(--head);font-weight:800}
+.prod a{text-decoration:none}
 .wel{padding:30px 28px 28px;gap:14px}
 .brand.wb{font-size:34px;margin:0}
 .wel h2{font-size:28px}
@@ -257,7 +279,7 @@ textarea.in{min-height:76px;resize:vertical}
 <div class="dh"><h2 class="nm" id="dTitle">Wish</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
 <div class="db">
 <div id="dBody" class="sec" style="gap:20px"></div>
-<form id="dMoney" class="sec"><h3>Add money</h3><div class="money"><input class="in" id="mAmt" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Amount" aria-label="Amount"><input class="in" id="mNote" maxlength="80" placeholder="What for? Optional" aria-label="What it was for"><button class="btn pri" type="submit">Add</button></div></form>
+<form id="dMoney" class="sec"><h3>Add money</h3><div class="money"><input class="in" id="mAmt" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Amount" aria-label="Amount"><input class="in" id="mNote" autocapitalize="none" maxlength="80" placeholder="What for? Optional" aria-label="What it was for"><button class="btn pri" type="submit">Add</button></div></form>
 <div id="dLog"></div>
 </div>
 <div class="df" id="dAct"></div>
@@ -267,23 +289,24 @@ textarea.in{min-height:76px;resize:vertical}
 <form id="fForm" novalidate>
 <div class="dh"><h2 class="scr" id="fT">New wish</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
 <div class="db">
-<label class="f">What do you want?<input class="in" id="fName" maxlength="120" placeholder="Quilted leather flap bag"></label>
+<div class="f"><label for="fUrl">Product link</label><div class="lrow"><input class="in" id="fUrl" type="url" inputmode="url" placeholder="Paste a link from any store" autocomplete="off"><button type="button" class="btn" id="fFill">Fill in</button></div><p class="hint" id="fLinkH" aria-live="polite"></p></div>
+<label class="f">What do you want?<input class="in" id="fName" autocapitalize="none" maxlength="120" placeholder="Quilted leather flap bag"></label>
 <div class="f"><span>Photo</span><div class="phw"><div class="pprev" id="fPrev">No photo</div><div class="pbtns"><button type="button" class="btn" id="fPhotoB">Add a photo</button><button type="button" class="btn" id="fPhotoX" hidden>Remove</button><input type="file" id="fPhoto" accept="image/*" hidden aria-label="Choose a photo"><p class="hint" id="fPhotoH"></p></div></div></div>
-<div class="r2"><label class="f">Brand<input class="in" id="fBrand" maxlength="60" placeholder="Optional"></label><label class="f">Collection<input class="in" id="fColl" list="collList" maxlength="40" placeholder="Bags, Jewelry, Travel"></label></div>
-<datalist id="collList"></datalist>
+<div class="r2"><label class="f">Brand<input class="in" id="fBrand" autocapitalize="none" list="brandList" maxlength="60" placeholder="Optional"></label><label class="f">Collection<input class="in" id="fColl" autocapitalize="none" list="collList" maxlength="40" placeholder="Bags, Jewelry, Travel"></label></div>
+<datalist id="collList"></datalist><datalist id="brandList"></datalist>
 <div class="f"><span>How will you unlock it?</span><div class="seg" id="fMode"><button type="button" data-m="earn">Earn it</button><button type="button" data-m="achieve">Achieve it</button><button type="button" data-m="both">Both</button></div><p class="hint" id="fModeH"></p></div>
 <div class="r2"><label class="f"><span id="fPriceL">Price</span><input class="in" id="fPrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></label><label class="f" id="fSavedL">Already saved toward it<input class="in" id="fSaved" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></label></div>
 <section class="sec" id="fMoneyS"><h3>How you’ll earn it</h3><p class="hint">Each task earns a set amount every time you log it. Tap a suggestion or write your own.</p><div id="fTasks" class="sec"></div><div class="sugg" id="fSugg"></div><div><button type="button" class="btn" id="fAddTask">Add a task</button></div></section>
 <section class="sec" id="fGoalS"><h3>The achievement</h3>
-<label class="f">Goal<input class="in" id="fGTitle" maxlength="90" placeholder="All A’s next semester"></label>
+<label class="f">Goal<input class="in" id="fGTitle" autocapitalize="none" maxlength="90" placeholder="All A’s next semester"></label>
 <div class="seg" id="fGType"><button type="button" data-g="steps">Milestones</button><button type="button" data-g="count">Count it up</button></div>
 <div id="fStepsW" class="sec"><p class="hint">Check these off as you hit them. Every one has to be done.</p><div id="fSteps" class="sec"></div><div><button type="button" class="btn" id="fAddStep">Add a milestone</button></div></div>
-<div id="fCountW" class="sec"><p class="hint">For habits: check in each time you do it until you reach the target.</p><div class="r2"><label class="f">Target<input class="in" id="fTarget" type="number" inputmode="numeric" min="1" step="1" placeholder="30"></label><label class="f">Counted in<input class="in" id="fUnit" maxlength="20" placeholder="days"></label></div><label class="chk"><input type="checkbox" id="fDaily"> Only one check-in a day</label></div>
+<div id="fCountW" class="sec"><p class="hint">For habits: check in each time you do it until you reach the target.</p><div class="r2"><label class="f">Target<input class="in" id="fTarget" type="number" inputmode="numeric" min="1" step="1" placeholder="30"></label><label class="f">Counted in<input class="in" id="fUnit" autocapitalize="none" maxlength="20" placeholder="days"></label></div><label class="chk"><input type="checkbox" id="fDaily"> Only one check-in a day</label></div>
 </section>
 <div class="f"><span>How badly do you want it?</span><div class="seg" id="fWant"></div><p class="hint" id="fWantL"></p></div>
 <div class="f"><span>Finish</span><div class="sw" id="fColors"></div></div>
-<div class="r2"><label class="f">Target date<input class="in" id="fDue" type="date"></label><label class="f">Link<input class="in" id="fUrl" type="url" inputmode="url" placeholder="https://"></label></div>
-<label class="f">Notes<textarea class="in" id="fNote" maxlength="600" placeholder="Size, color, where you saw it"></textarea></label>
+<label class="f">Target date<input class="in" id="fDue" type="date"></label>
+<label class="f">Notes<textarea class="in" id="fNote" autocapitalize="none" maxlength="600" placeholder="Size, color, where you saw it"></textarea></label>
 <p class="err" id="fErr" role="alert"></p>
 </div>
 <div class="df"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn pri">Save wish</button></div>
@@ -315,11 +338,21 @@ textarea.in{min-height:76px;resize:vertical}
 <h2 class="nm" id="wT">Welcome to wishwork</h2>
 <p class="mute">A vision board for the things you want most, and the work it takes to get them.</p>
 <ul class="wsteps">
-<li><b>Pin what you want</b><span>Add the pieces you’re dreaming of, each with a photo. Every photo starts in black and white.</span></li>
+<li><b>Pin what you want</b><span>Paste a link from any store and wishwork fills in the name, brand, price and photo for you.</span></li>
 <li><b>Decide what it takes</b><span>Earn the money through tasks you log, hit a goal like all A’s or a habit you keep, or both.</span></li>
-<li><b>Watch it fill with color</b><span>Every bit of work brings the photo to life. At 100% it unlocks and it’s yours.</span></li>
+<li><b>Watch it unlock</b><span>Every bit of work moves you closer. At 100% it unlocks and it’s yours.</span></li>
 </ul>
 <div class="quick"><button class="qb" type="button" id="wGo">Start my board</button><button class="qb ol" type="button" id="wEx">Show me examples</button></div>
+</div>
+</dialog>
+<dialog id="dbr" aria-labelledby="bT">
+<div class="dh"><h2 class="nm" id="bT">brand directory</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+<div class="db">
+<input class="in" id="brQ" type="search" placeholder="search brands or products" aria-label="Search brands or products" autocomplete="off" autocapitalize="none">
+<div class="tabs chips" id="brCats" role="group" aria-label="Brand categories"></div>
+<div id="brProd"></div>
+<p class="hint">Found something? Copy its link, come back and paste it anywhere in wishwork to pin it.</p>
+<div class="brgrid" id="brList"></div>
 </div>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -329,13 +362,14 @@ textarea.in{min-height:76px;resize:vertical}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const COLORS=[['#f0dfdb','Blush'],['#f4efe9','Porcelain'],['#ead9bc','Champagne'],['#e3c6c8','Rose'],['#d8cbc0','Taupe'],['#6b4f46','Mocha'],['#231c1c','Noir']];
 const OLDC={'#7a1530':'#e3c6c8','#c9a45c':'#ead9bc','#e9a3b4':'#f0dfdb','#2b2026':'#231c1c','#1f3f8a':'#d8cbc0','#8e5a7a':'#6b4f46','#d9d2cc':'#f4efe9'};
-const COLLS=['Bags','Fashion','Shoes','Jewelry','Watches','Beauty','Tech','Home','Travel','Experiences'];
+const COLLS=['bags','fashion','shoes','jewelry','watches','beauty','tech','home','travel','experiences'];
 const CURS=['$','€','£','¥','₹','₩','C$','A$'];
 const WANT=['','Pretty, not essential','Would love it','Really want it','Dream piece','Obsessed'];
 const DAY=864e5;
 const S={assets:null,wishes:[],set:{rate:20,cool:7,cur:'$',focus:''},mode:'loading',ready:false,sure:false,note:''};
 const UI={tab:'active',coll:'all',sort:'close',q:'',detail:''};
 const F={id:'',mode:'earn',want:3,gType:'steps',photo:'',orig:'',fresh:[],saved:false,busy:false};
+const SHARED=(()=>{try{const q=new URLSearchParams(location.search);const v=q.get('url')||q.get('text')||q.get('title')||'';if(v&&(q.has('url')||q.has('text'))){history.replaceState(null,'',location.pathname+location.hash);return v}}catch(e){}return''})();
 let col=null,timer=0,downT=null,tt=0,bn=0;
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -354,8 +388,8 @@ const rel=t=>{const s=(Date.now()-t)/1e3;if(s<60)return'just now';if(s<3600)retu
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 const checkedToday=g=>{const t=ymd(new Date());return g.checks.some(x=>ymd(new Date(x))===t)};
 
-const normGoal=g=>{g=g&&typeof g==='object'?g:{};return{title:String(g.title||'').slice(0,90),type:g.type==='count'?'count':'steps',steps:Array.isArray(g.steps)?g.steps.slice(0,30).map(s=>({id:String(s.id||uid()),label:String(s.label||'Milestone').slice(0,80),done:num(s.done)})):[],target:Math.max(1,Math.round(num(g.target)||1)),unit:String(g.unit||'times').slice(0,20),daily:!!g.daily,checks:Array.isArray(g.checks)?g.checks.map(num).filter(Boolean).slice(-1000):[]}};
-const norm=v=>({id:String(v.id),name:String(v.name||'Untitled wish').slice(0,120),brand:String(v.brand||'').slice(0,60),price:Math.max(0,num(v.price)),url:/^https:\/\//i.test(v.url||'')?String(v.url).slice(0,500):'',coll:String(v.coll||'Other').slice(0,40),color:COLORS.some(c=>c[0]===v.color)?v.color:(OLDC[v.color]||COLORS[0][0]),want:Math.min(5,Math.max(1,Math.round(num(v.want)||3))),due:/^\d{4}-\d{2}-\d{2}$/.test(v.due||'')?v.due:'',note:String(v.note||'').slice(0,600),created:num(v.created)||Date.now(),status:['saving','bought','gifted','released'].includes(v.status)?v.status:'saving',doneAt:num(v.doneAt),mode:['earn','achieve','both'].includes(v.mode)?v.mode:'earn',tasks:Array.isArray(v.tasks)?v.tasks.slice(0,20).map(q=>({id:String(q.id||uid()),label:String(q.label||'Task').slice(0,60),value:Math.max(0,num(q.value))})):[],log:Array.isArray(v.log)?v.log.slice(-600).map(e=>({id:String(e.id||uid()),t:num(e.t)||Date.now(),amt:num(e.amt),label:String(e.label||'').slice(0,80),k:['q','m','mv','s'].includes(e.k)?e.k:'m'})):[],goal:normGoal(v.goal),photo:/^[A-Za-z0-9_-]{8,80}$/.test(v.photo||'')?v.photo:'',sample:!!v.sample});
+const normGoal=g=>{g=g&&typeof g==='object'?g:{};return{title:String(g.title||'').toLowerCase().slice(0,90),type:g.type==='count'?'count':'steps',steps:Array.isArray(g.steps)?g.steps.slice(0,30).map(s=>({id:String(s.id||uid()),label:String(s.label||'milestone').toLowerCase().slice(0,80),done:num(s.done)})):[],target:Math.max(1,Math.round(num(g.target)||1)),unit:String(g.unit||'times').toLowerCase().slice(0,20),daily:!!g.daily,checks:Array.isArray(g.checks)?g.checks.map(num).filter(Boolean).slice(-1000):[]}};
+const norm=v=>({id:String(v.id),name:String(v.name||'untitled wish').toLowerCase().slice(0,120),brand:String(v.brand||'').toLowerCase().slice(0,60),price:Math.max(0,num(v.price)),url:/^https:\/\//i.test(v.url||'')?String(v.url).slice(0,500):'',coll:String(v.coll||'other').toLowerCase().slice(0,40),color:COLORS.some(c=>c[0]===v.color)?v.color:(OLDC[v.color]||COLORS[0][0]),want:Math.min(5,Math.max(1,Math.round(num(v.want)||3))),due:/^\d{4}-\d{2}-\d{2}$/.test(v.due||'')?v.due:'',note:String(v.note||'').toLowerCase().slice(0,600),created:num(v.created)||Date.now(),status:['saving','bought','gifted','released'].includes(v.status)?v.status:'saving',doneAt:num(v.doneAt),mode:['earn','achieve','both'].includes(v.mode)?v.mode:'earn',tasks:Array.isArray(v.tasks)?v.tasks.slice(0,20).map(q=>({id:String(q.id||uid()),label:String(q.label||'task').toLowerCase().slice(0,60),value:Math.max(0,num(q.value))})):[],log:Array.isArray(v.log)?v.log.slice(-600).map(e=>({id:String(e.id||uid()),t:num(e.t)||Date.now(),amt:num(e.amt),label:String(e.label||'').toLowerCase().slice(0,80),k:['q','m','mv','s'].includes(e.k)?e.k:'m'})):[],goal:normGoal(v.goal),photo:/^[A-Za-z0-9_-]{8,80}$/.test(v.photo||'')?v.photo:'',sample:!!v.sample});
 const ser=w=>{const o={kind:'wish'};for(const k of['name','brand','price','url','coll','color','want','due','note','created','status','doneAt','mode','tasks','log','goal','photo','sample'])o[k]=w[k];return JSON.parse(JSON.stringify(o))};
 const normSet=v=>({rate:Math.max(0,num(v.rate)),cool:Math.min(90,Math.max(0,Math.round(num(v.cool)))),cur:CURS.includes(v.cur)?v.cur:'$',focus:String(v.focus||''),welcomed:!!v.welcomed});
 
@@ -394,7 +428,7 @@ const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const purl={};
 const photoSrc=id=>S.mode==='db'?'/_blob/'+id:(purl[id]||'');
-const ph=(w,i,cls,btn)=>{if(!w.photo){const t=btn&&w.status==='saving'?'button':'div';return`<${t} class="ph nop${cls?' '+cls:''}"${t==='button'?` type="button" data-photo="${esc(w.id)}" aria-label="Add a photo of ${esc(w.name)}"`:''}><div class="mono"><div class="addph">${CAM}<span>Add a photo</span></div></div></${t}>`}const full=i.unlocked||w.status==='bought'||w.status==='gifted',g=full?0:Math.max(0,1-i.pct);return`<div class="ph has${cls?' '+cls:''}" style="${fin(w.color)}"><img src="${esc(photoSrc(w.photo))}" alt="" loading="lazy" style="filter:grayscale(${g.toFixed(2)})"><div class="mono"><div class="addph">${CAM}<span>Photo unavailable</span></div></div></div>`};
+const ph=(w,i,cls,btn)=>{if(!w.photo){const t=btn&&w.status==='saving'?'button':'div';return`<${t} class="ph nop${cls?' '+cls:''}"${t==='button'?` type="button" data-photo="${esc(w.id)}" aria-label="Add a photo of ${esc(w.name)}"`:''}><div class="mono"><div class="addph">${CAM}<span>Add a photo</span></div></div></${t}>`}const full=i.unlocked||w.status==='bought'||w.status==='gifted';return`<div class="ph has${cls?' '+cls:''}" style="${fin(w.color)}"><img src="${esc(photoSrc(w.photo))}" alt="" loading="lazy"><div class="mono"><div class="addph">${CAM}<span>Photo unavailable</span></div></div></div>`};
 
 const work=()=>{const out=[];S.wishes.forEach(w=>{if(w.mode!=='achieve')w.log.forEach(l=>{if(l.k!=='mv')out.push({t:l.t,amt:l.amt,label:l.label||'Added money',w})});if(w.mode!=='earn'){w.goal.checks.forEach(t=>out.push({t,amt:0,label:'Checked in: '+(w.goal.title||'goal'),w}));w.goal.steps.forEach(s=>{if(s.done)out.push({t:s.done,amt:0,label:'Milestone: '+s.label,w})})}});return out.sort((a,b)=>b.t-a.t)};
 const streak=ws=>{const days=new Set(ws.filter(x=>x.amt>0||x.amt===0).map(x=>ymd(new Date(x.t))));let n=0;const d=new Date();if(!days.has(ymd(d)))d.setDate(d.getDate()-1);while(days.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n};
@@ -407,7 +441,7 @@ const renderHero=()=>{
 const h=$('#hero');
 if(!S.ready){h.innerHTML=`<div class="hgrid"><div class="hph"><div class="ph empty"><div class="mono"></div></div></div><div><h1 class="nm">Opening your board</h1><p class="meta">${esc(S.note||'One moment.')}</p></div></div>`;return}
 const w=pick();
-if(!w){h.innerHTML=`<div class="hgrid"><div class="hph"><button class="ph empty" type="button" data-new aria-label="Add your first dream piece"><div class="mono"><div class="addph">${PLUS}<span>Add your first dream piece</span></div></div></button></div><div><div class="kick">${S.wishes.length?'Nothing on your board right now':'Your vision board is empty'}</div><h1 class="nm">Build your vision board</h1><p class="meta">Pin the pieces you want most, each with a photo. They start in black and white and fill with color as you earn them, through work, a goal you hit, or both.</p><div class="quick" style="margin-top:22px"><button class="qb" type="button" data-new>Add a dream piece</button>${S.sure&&!S.wishes.length?'<button class="qb ol" type="button" id="sampleBtn">Show me examples</button>':''}</div><ul class="ways"><li><b>Earn it</b><span>Set a price and tasks that each earn an amount, like an extra shift or a no-spend weekend.</span></li><li><b>Achieve it</b><span>Tie it to a goal, like all A’s this semester or a habit you keep for 30 days.</span></li><li><b>Both</b><span>For the big ones: save the money and hit the goal before it unlocks.</span></li></ul></div></div>`;return}
+if(!w){h.innerHTML=`<div class="hgrid"><div class="hph"><button class="ph empty" type="button" data-new aria-label="Add your first dream piece"><div class="mono"><div class="addph">${PLUS}<span>Add your first dream piece</span></div></div></button></div><div><div class="kick">${S.wishes.length?'Nothing on your board right now':'Your vision board is empty'}</div><h1 class="nm">Build your vision board</h1><p class="meta">Paste a link to any piece you want and wishwork fills in the photo, name, brand and price. Then unlock it through work, a goal you hit, or both.</p><div class="quick" style="margin-top:22px"><button class="qb" type="button" data-new>Add a dream piece</button>${S.sure&&!S.wishes.length?'<button class="qb ol" type="button" id="sampleBtn">Show me examples</button>':''}</div><ul class="ways"><li><b>Earn it</b><span>Set a price and tasks that each earn an amount, like an extra shift or a no-spend weekend.</span></li><li><b>Achieve it</b><span>Tie it to a goal, like all A’s this semester or a habit you keep for 30 days.</span></li><li><b>Both</b><span>For the big ones: save the money and hit the goal before it unlocks.</span></li></ul></div></div>`;return}
 const i=info(w),qs=[];
 if(i.active&&!i.unlocked){
 if(i.hasG&&!i.gDone){const g=w.goal;if(g.type==='count'){const done=g.daily&&checkedToday(g);qs.push(`<button class="qb" type="button" data-check="${esc(w.id)}"${done?' disabled':''}>${done?'Checked in today':'Check in'}</button>`)}else{const nx=g.steps.find(s=>!s.done);if(nx)qs.push(`<button class="qb" type="button" data-step="${esc(w.id)}|${esc(nx.id)}">Done: ${esc(nx.label)}</button>`)}}
@@ -552,11 +586,11 @@ else if(a==='restore'){setStatus(w,'saving');toast('Back on your wishlist.')}
 else if(a==='del'){$('#dd').close();remove(w.id);toast(`${w.name} deleted.`,()=>upsert(w))}
 };
 
-const SUGG=()=>[['Extra shift hour',S.set.rate||20],['No-spend weekend',40],['Skip a takeout order',15],['Sell something I don’t use',40],['Tutoring session',30],['Cook instead of eating out',12]];
+const SUGG=()=>[['extra shift hour',S.set.rate||20],['no-spend weekend',40],['skip a takeout order',15],['sell something i don’t use',40],['tutoring session',30],['cook instead of eating out',12]];
 const blank=()=>({id:'',mode:'earn',name:'',brand:'',coll:'',price:'',saved:'',url:'',color:COLORS[0][0],want:3,due:'',note:'',tasks:[],gTitle:'',gType:'steps',steps:[],target:'',unit:'days',daily:true,photo:''});
 const fromWish=w=>({id:w.id,mode:w.mode,name:w.name,brand:w.brand,coll:w.coll,price:w.price||'',saved:'',url:w.url,color:w.color,want:w.want,due:w.due,note:w.note,tasks:w.tasks,gTitle:w.goal.title,gType:w.goal.type,steps:w.goal.steps,target:w.goal.target,unit:w.goal.unit,daily:w.goal.daily,photo:w.photo});
-const taskRow=t=>`<div class="qrow" data-id="${esc(t.id||uid())}"><input class="in qL" maxlength="60" placeholder="What you’ll do" aria-label="Task" value="${esc(t.label)}"><input class="in qV" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Earns" aria-label="Amount it earns" value="${t.value===''||t.value==null?'':esc(t.value)}"><button type="button" class="x qX" aria-label="Remove task">×</button></div>`;
-const stepRow=s=>`<div class="qrow s" data-id="${esc(s.id||uid())}" data-done="${num(s.done)}"><input class="in sL" maxlength="80" placeholder="A’s on all midterms" aria-label="Milestone" value="${esc(s.label)}"><button type="button" class="x sX" aria-label="Remove milestone">×</button></div>`;
+const taskRow=t=>`<div class="qrow" data-id="${esc(t.id||uid())}"><input class="in qL" autocapitalize="none" maxlength="60" placeholder="What you’ll do" aria-label="Task" value="${esc(t.label)}"><input class="in qV" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Earns" aria-label="Amount it earns" value="${t.value===''||t.value==null?'':esc(t.value)}"><button type="button" class="x qX" aria-label="Remove task">×</button></div>`;
+const stepRow=s=>`<div class="qrow s" data-id="${esc(s.id||uid())}" data-done="${num(s.done)}"><input class="in sL" autocapitalize="none" maxlength="80" placeholder="A’s on all midterms" aria-label="Milestone" value="${esc(s.label)}"><button type="button" class="x sX" aria-label="Remove milestone">×</button></div>`;
 const syncForm=()=>{
 const pr=(sel,k,v)=>$$(sel+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[k]===String(v))));
 pr('#fMode','m',F.mode);pr('#fGType','g',F.gType);pr('#fWant','v',F.want);
@@ -577,7 +611,7 @@ $('#fDaily').checked=!!d.daily;
 const c=COLORS.some(x=>x[0]===d.color)?d.color:COLORS[0][0];$$('#fColors input').forEach(x=>x.checked=x.value===c);
 $('#fTasks').innerHTML=(d.tasks||[]).map(taskRow).join('');$('#fSteps').innerHTML=(d.steps||[]).map(stepRow).join('');
 $('#fSugg').innerHTML=SUGG().map((s,k)=>`<button type="button" data-sg="${k}">${esc(s[0])} · ${esc(money(s[1]))}</button>`).join('');
-$('#fErr').textContent='';F.photo=/^[A-Za-z0-9_-]{8,80}$/.test(d.photo||'')?d.photo:'';F.orig=(get(d.id)||{}).photo||'';F.fresh=[];F.saved=false;F.busy=false;$('#fPhotoH').textContent='A photo of the exact piece. It starts in black and white and gains color as you earn it.';syncPhoto();syncForm();
+$('#fLinkH').textContent=window.claude?'Paste a link and wishwork fills in what it can from the address.':'Paste a link from any store and wishwork fills in the name, price and photo when the store shares them.';$('#fErr').textContent='';F.photo=/^[A-Za-z0-9_-]{8,80}$/.test(d.photo||'')?d.photo:'';F.orig=(get(d.id)||{}).photo||'';F.fresh=[];F.saved=false;F.busy=false;$('#fPhotoH').textContent='A photo of the exact piece. Links fill this in for you.';syncPhoto();syncForm();
 const dl=$('#df');if(!dl.open)dl.showModal();$('#fName').focus();
 };
 const readForm=()=>({id:F.id,mode:F.mode,want:F.want,gType:F.gType,name:$('#fName').value,brand:$('#fBrand').value,coll:$('#fColl').value,price:$('#fPrice').value,saved:$('#fSaved').value,url:$('#fUrl').value,color:($('#fColors input:checked')||{}).value||COLORS[0][0],due:$('#fDue').value,note:$('#fNote').value,tasks:$$('#fTasks .qrow').map(r=>({id:r.dataset.id,label:r.querySelector('.qL').value,value:r.querySelector('.qV').value})),steps:$$('#fSteps .qrow').map(r=>({id:r.dataset.id,label:r.querySelector('.sL').value,done:num(r.dataset.done)})),gTitle:$('#fGTitle').value,target:$('#fTarget').value,unit:$('#fUnit').value,daily:$('#fDaily').checked,photo:F.photo});
@@ -597,7 +631,7 @@ const w=norm({...(old?ser(old):{}),id:old?old.id:uid(),name,brand:d.brand.trim()
 if(!old){UI.tab='active';UI.coll='all'}
 upsert(w);const drop=F.fresh.filter(x=>x!==F.photo);if(F.orig&&F.orig!==F.photo)drop.push(F.orig);drop.forEach(x=>S.assets&&S.assets.delete(x).catch(()=>{}));F.fresh=[];F.saved=true;$('#df').close();toast(old?'Saved.':`${name} pinned to your board.`);
 });
-$('#dMoney').addEventListener('submit',e=>{e.preventDefault();const w=get(UI.detail),amt=r2(num($('#mAmt').value));if(!w)return;if(!(amt>0)){$('#mAmt').focus();return}const before=info(w).unlocked,en={id:uid(),t:Date.now(),amt,label:$('#mNote').value.trim().slice(0,80)||'Added money',k:'m'},nw={...w,log:[...w.log,en]};$('#mAmt').value='';$('#mNote').value='';upsert(nw);after(nw,before,`+${money(amt)} toward ${w.name}.`,()=>{const c=get(w.id);if(c)upsert({...c,log:c.log.filter(x=>x.id!==en.id)})})});
+$('#dMoney').addEventListener('submit',e=>{e.preventDefault();const w=get(UI.detail),amt=r2(num($('#mAmt').value));if(!w)return;if(!(amt>0)){$('#mAmt').focus();return}const before=info(w).unlocked,en={id:uid(),t:Date.now(),amt,label:($('#mNote').value.trim().slice(0,80)||'added money').toLowerCase(),k:'m'},nw={...w,log:[...w.log,en]};$('#mAmt').value='';$('#mNote').value='';upsert(nw);after(nw,before,`+${money(amt)} toward ${w.name}.`,()=>{const c=get(w.id);if(c)upsert({...c,log:c.log.filter(x=>x.id!==en.id)})})});
 const syncPhoto=()=>{const has=!!F.photo;$('#fPrev').innerHTML=has?`<img src="${esc(photoSrc(F.photo))}" alt="">`:'No photo';$('#fPhotoX').hidden=!has||F.busy;$('#fPhotoB').textContent=F.busy?'Uploading…':has?'Change photo':'Add a photo';$('#fPhotoB').disabled=!S.assets||F.busy;if(!S.assets&&S.ready)$('#fPhotoH').textContent='Photos can be added when this page is open while you’re signed in to Claude.'};
 const shrink=async f=>{try{const bm=await createImageBitmap(f),k=Math.min(1,1400/Math.max(bm.width,bm.height)),w=Math.round(bm.width*k),h=Math.round(bm.height*k),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(bm,0,0,w,h);if(bm.close)bm.close();const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));if(b)return b}catch(e){}return['image/jpeg','image/png','image/webp','image/gif'].includes(f.type)?f:null};
 $('#fPhoto').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!S.assets)return;F.busy=true;syncPhoto();$('#fPhotoH').textContent='Uploading your photo…';
@@ -617,6 +651,164 @@ const n=data.wishes.length;$('#ds').close();
 ask('Restore this backup?',`<p class="pace">This replaces the board on this device with the backup from ${esc(String(data.exported||'').slice(0,10)||'an earlier date')}: ${n===1?'1 wish':n+' wishes'}. What’s on this device now will be replaced.</p>`,[{label:'Cancel'},{label:'Restore',pri:1,fn:()=>{(async()=>{try{await IDB.clear('wishes');await IDB.clear('photos');for(const w of data.wishes){const v=norm(w);await IDB.put('wishes',v.id,{...ser(v),id:v.id})}for(const [k,d] of Object.entries(data.photos||{})){const b=fromData(d);if(b&&/^[A-Za-z0-9_-]{8,80}$/.test(k))await IDB.put('photos',k,b)}if(data.settings)await IDB.put('meta','settings',normSet({...data.settings,welcomed:true}));await loadIDB();render();toast('Backup restored.')}catch(e){toast('That backup couldn’t be restored.')}})()}}])};
 $('#bkFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)restore(f)});
 $('#dw').addEventListener('close',()=>{if(!S.set.welcomed){S.set={...S.set,welcomed:true};putSet()}});
+const COLL_RULES=[[/\b(bags?|totes?|clutch|purse|handbag|backpack|crossbody|hobo|satchel|pouch)\b/i,'bags'],[/\b(rings?|bracelets?|necklaces?|earrings?|bangles?|pendants?|studs?|anklets?|cuffs?|chokers?|jewel\w*)\b/i,'jewelry'],[/\b(watch|watches|chronograph)\b/i,'watches'],[/\b(shoes?|sneakers?|heels?|boots?|loafers?|sandals?|pumps?|mules?|flats|trainers?|slides)\b/i,'shoes'],[/\b(dress|coat|jacket|sweater|scarf|skirt|blazer|cardigan|jeans|trousers|pants|shirt|blouse|knit|hoodie|top|gown|suit)\b/i,'fashion'],[/\b(lipstick|perfume|fragrance|parfum|serum|cream|moisturi[sz]er|mascara|foundation|palette|skincare|makeup|blush|lip)\b/i,'beauty'],[/\b(iphone|ipad|macbook|airpods|headphones|laptop|camera|console|playstation|xbox|switch|kindle|speaker|tablet|phone)\b/i,'tech'],[/\b(sofa|lamp|vase|candle|chair|rug|bedding|duvet|mirror|table|throw)\b/i,'home'],[/\b(hotel|flights?|trip|resort|villa|tour)\b/i,'travel']];
+const guessColl=t=>{for(const [re,c] of COLL_RULES)if(re.test(t))return c;return''};
+const cap1=t=>t?t.charAt(0).toUpperCase()+t.slice(1):t;
+const findUrl=t=>{t=String(t||'').trim();const m=/https?:\/\/[^\s<>"']+/i.exec(t);if(m)return m[0].replace(/[),.]+$/,'');if(/^[a-z0-9-]+(\.[a-z0-9-]+)+\/\S*$/i.test(t))return'https://'+t;return''};
+const fromUrl=u=>{let host='',name='';try{const x=new URL(u);host=x.hostname.replace(/^(www\d*|m|shop|us|en)\./,'');const segs=x.pathname.split('/').filter(Boolean).map(z=>{try{return decodeURIComponent(z)}catch(e){return z}});const seg=segs.slice().reverse().find(z=>/[a-z]{3,}[-_][a-z]/i.test(z))||'';name=seg.replace(/\.(html?|php|aspx?)$/i,'').replace(/[-_+]+/g,' ').replace(/\b(?=[a-z]*\d)[a-z0-9]{6,}\b/gi,'').replace(/\b\d+\b/g,'').replace(/\s+/g,' ').trim();name=name.toLowerCase()}catch(e){}const parts=host.split('.');const brand=host?(parts.length>1?parts[parts.length-2]:parts[0]).toLowerCase():'';return{host,name,brand}};
+const cleanTitle=t=>{t=String(t||'').replace(/\s+/g,' ').trim();t=t.split(/\s+[|•·–—]\s+/)[0];const k=t.lastIndexOf(' - ');if(k>0&&t.length-k<=32)t=t.slice(0,k);return t.trim().slice(0,120)};
+const parseProduct=(html,url)=>{const doc=new DOMParser().parseFromString(html,'text/html'),m=(sel,a='content')=>{const e=doc.querySelector(sel);return e?String(e.getAttribute(a)||'').trim():''};
+let ld=null;for(const sc of doc.querySelectorAll('script[type="application/ld+json"]')){let j;try{j=JSON.parse(sc.textContent)}catch(e){continue}const st=[j];while(st.length&&!ld){const x=st.shift();if(!x||typeof x!=='object')continue;if(Array.isArray(x)){st.push(...x);continue}if(x['@graph'])st.push(...[].concat(x['@graph']));if([].concat(x['@type']||[]).map(String).some(z=>/^Product(Group)?$/.test(z)))ld=x}if(ld)break}
+ld=ld||{};const offs=[].concat(ld.offers||[]).flatMap(o=>o&&o.offers?[].concat(o.offers):[o]);const vOff=[].concat(ld.hasVariant||[]).flatMap(v=>[].concat((v&&v.offers)||[]));const of=offs.concat(vOff).find(o=>o&&(o.price||o.lowPrice||o.priceSpecification))||{};
+const li=[].concat(ld.image||[])[0];const img=(typeof li==='string'?li:(li&&(li.url||li.contentUrl)))||m('meta[property="og:image:secure_url"]')||m('meta[property="og:image"]')||m('meta[name="twitter:image"]');
+const ps=of.priceSpecification?[].concat(of.priceSpecification)[0]:null;const price=num(of.price||of.lowPrice||(ps&&ps.price)||m('meta[property="product:price:amount"]')||m('meta[property="og:price:amount"]')||m('[itemprop="price"]')||m('[itemprop="price"]','data-price'));
+const b=ld.brand;const brand=(typeof b==='string'?b:b&&(b.name||([].concat(b)[0]||{}).name))||m('meta[property="product:brand"]')||m('meta[property="og:site_name"]');
+const name=ld.name||m('meta[property="og:title"]')||m('meta[name="twitter:title"]')||((doc.querySelector('title')||{}).textContent||'');
+let abs='';try{abs=img?new URL(img,url).href:''}catch(e){}
+return{name:cleanTitle(name),brand:String(brand||'').trim().slice(0,60),price:price>0?r2(price):0,img:/^https?:/i.test(abs)?abs:'',blocked:/access denied|captcha|robot|just a moment|attention required|forbidden/i.test((doc.querySelector('title')||{}).textContent||'')}};
+const timed=(u,o,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))};
+const fetchProduct=async url=>{const base=fromUrl(url);let p={name:'',brand:'',price:0,img:''};
+if(!window.claude){try{const r=await timed('https://r.jina.ai/'+url,{headers:{'X-Return-Format':'html'}},25000);if(r.ok){const q=parseProduct(await r.text(),url);if(!q.blocked)p=q}}catch(e){}}
+if(!p.name||/^(home|shop|welcome|page not found|amazon\.com)$/i.test(p.name)||p.name.length<3)p.name=base.name;
+if(!p.brand)p.brand=base.brand;
+let photo='';if(p.img&&S.assets&&S.mode==='local'){try{const r=await timed('https://wsrv.nl/?url='+encodeURIComponent(p.img)+'&w=1400&h=1400&fit=inside&output=jpg&q=86',{},25000);if(r.ok){const bl=await r.blob();if(/^image\//.test(bl.type)&&bl.size>1500)photo=(await S.assets.upload(bl)).id}}catch(e){}}
+return{name:String(p.name||'').toLowerCase(),brand:String(p.brand||'').toLowerCase(),price:p.price,photo,coll:guessColl(p.name+' '+url),url,host:base.host}};
+let linkBusy=false;
+const setBusy=on=>{linkBusy=on;const g=$('#qaGo');g.disabled=on;g.textContent=on?'Reading…':'Pin it';const f=$('#fFill');f.disabled=on;f.textContent=on?'Reading…':'Fill in'};
+const listOf=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const linkNote=p=>{const miss=[!p.name&&'name',!p.price&&'price',!p.photo&&(S.mode==='local'?'photo':'')].filter(Boolean);return miss.length?`Filled in what ${p.host||'that store'} shares. Add the ${listOf(miss)} yourself.`:`Filled in from ${p.host}. Check the details, then save.`};
+const addFromLink=async raw=>{const url=findUrl(raw);if(!url){toast('That doesn’t look like a link.');return}if(linkBusy)return;setBusy(true);toast('Reading the page…');
+const p=await fetchProduct(url);setBusy(false);$('#toast').classList.remove('on');
+openForm({url:p.url,name:p.name,brand:p.brand,price:p.price||'',coll:p.coll,photo:p.photo});if(p.photo)F.fresh.push(p.photo);$('#fLinkH').textContent=linkNote(p)};
+const fillFromForm=async()=>{const url=findUrl($('#fUrl').value);if(!url){$('#fLinkH').textContent='Paste a link that starts with https://';return}if(linkBusy)return;setBusy(true);$('#fLinkH').textContent='Reading the page…';
+const p=await fetchProduct(url);setBusy(false);if(!$('#df').open){if(p.photo&&S.assets)S.assets.delete(p.photo).catch(()=>{});return}
+$('#fUrl').value=p.url;if(!$('#fName').value.trim())$('#fName').value=p.name||'';if(!$('#fBrand').value.trim())$('#fBrand').value=p.brand||'';if(!num($('#fPrice').value)&&p.price)$('#fPrice').value=p.price;if(!$('#fColl').value.trim())$('#fColl').value=p.coll||'';
+if(p.photo){if(!F.photo){F.photo=p.photo;F.fresh.push(p.photo);syncPhoto()}else S.assets.delete(p.photo).catch(()=>{})}
+$('#fLinkH').textContent=linkNote(p)};
+$('#qa').addEventListener('submit',e=>{e.preventDefault();const v=$('#qaUrl').value;if(!v.trim()){$('#qaUrl').focus();return}$('#qaUrl').value='';addFromLink(v)});
+$('#qaUrl').addEventListener('paste',e=>{const t=(e.clipboardData||{}).getData?e.clipboardData.getData('text'):'';if(findUrl(t)){e.preventDefault();$('#qaUrl').value='';addFromLink(t)}});
+$('#fUrl').addEventListener('paste',e=>{const t=(e.clipboardData||{}).getData?e.clipboardData.getData('text'):'';if(findUrl(t)&&!$('#fName').value.trim()){e.preventDefault();$('#fUrl').value=findUrl(t);fillFromForm()}});
+document.addEventListener('paste',e=>{const a=document.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;const od=$$('dialog[open]');if(od.length&&!(od.length===1&&od[0].id==='dbr'))return;const t=(e.clipboardData||{}).getData?e.clipboardData.getData('text'):'';if(findUrl(t)){e.preventDefault();if($('#dbr').open)$('#dbr').close();addFromLink(t)}});
+const BRANDS=`cartier|jewelry,watches|cartier.com
+tiffany & co.|jewelry|tiffany.com
+van cleef & arpels|jewelry|vancleefarpels.com
+bulgari|jewelry,watches|bulgari.com
+chopard|jewelry,watches|chopard.com
+graff|jewelry|graff.com
+harry winston|jewelry|harrywinston.com
+boucheron|jewelry|boucheron.com
+messika|jewelry|messika.com
+david yurman|jewelry|davidyurman.com
+mejuri|jewelry|mejuri.com
+pandora|jewelry|pandora.net
+swarovski|jewelry|swarovski.com
+rolex|watches|rolex.com
+omega|watches|omegawatches.com
+patek philippe|watches|patek.com
+audemars piguet|watches|audemarspiguet.com
+tag heuer|watches|tagheuer.com
+jaeger-lecoultre|watches|jaeger-lecoultre.com
+iwc schaffhausen|watches|iwc.com
+breitling|watches|breitling.com
+longines|watches|longines.com
+chanel|fashion,beauty|chanel.com
+hermès|fashion|hermes.com
+louis vuitton|fashion|louisvuitton.com
+dior|fashion,beauty|dior.com
+gucci|fashion|gucci.com
+prada|fashion|prada.com
+miu miu|fashion|miumiu.com
+saint laurent|fashion|ysl.com
+bottega veneta|fashion|bottegaveneta.com
+celine|fashion|celine.com
+loewe|fashion|loewe.com
+balenciaga|fashion|balenciaga.com
+fendi|fashion|fendi.com
+valentino|fashion|valentino.com
+givenchy|fashion|givenchy.com
+burberry|fashion|burberry.com
+chloé|fashion|chloe.com
+the row|fashion|therow.com
+khaite|fashion|khaite.com
+jacquemus|fashion|jacquemus.com
+alaïa|fashion|
+max mara|fashion|maxmara.com
+loro piana|fashion|loropiana.com
+brunello cucinelli|fashion|brunellocucinelli.com
+versace|fashion|versace.com
+dolce & gabbana|fashion|dolcegabbana.com
+tom ford|fashion,beauty|tomford.com
+goyard|fashion|goyard.com
+polène|fashion|
+mulberry|fashion|mulberry.com
+coach|fashion|coach.com
+kate spade|fashion|katespade.com
+michael kors|fashion|michaelkors.com
+ralph lauren|fashion|ralphlauren.com
+skims|fashion|skims.com
+aritzia|fashion|aritzia.com
+reformation|fashion|thereformation.com
+zara|fashion|zara.com
+lululemon|fashion|lululemon.com
+alo yoga|fashion|aloyoga.com
+christian louboutin|shoes|christianlouboutin.com
+jimmy choo|shoes|jimmychoo.com
+manolo blahnik|shoes|manoloblahnik.com
+aquazzura|shoes|
+gianvito rossi|shoes|
+golden goose|shoes|goldengoose.com
+nike|shoes,fashion|nike.com
+adidas|shoes,fashion|adidas.com
+new balance|shoes|newbalance.com
+on|shoes|on.com
+hoka|shoes|hoka.com
+charlotte tilbury|beauty|charlottetilbury.com
+fenty beauty|beauty|fentybeauty.com
+rare beauty|beauty|
+glossier|beauty|glossier.com
+la mer|beauty|cremedelamer.com
+le labo|beauty|
+byredo|beauty|byredo.com
+maison francis kurkdjian|beauty|
+diptyque|beauty,home|
+jo malone london|beauty,home|jomalone.com
+dyson|beauty,tech,home|dyson.com
+apple|tech|apple.com
+samsung|tech|samsung.com
+sony|tech|sony.com
+bose|tech|bose.com
+bang & olufsen|tech,home|
+rh|home|rh.com
+williams sonoma|home|williams-sonoma.com
+smeg|home|smeg.com
+net-a-porter|stores|net-a-porter.com
+mytheresa|stores|mytheresa.com
+ssense|stores|ssense.com
+farfetch|stores|farfetch.com
+nordstrom|stores|nordstrom.com
+saks fifth avenue|stores|saksfifthavenue.com
+neiman marcus|stores|neimanmarcus.com
+bergdorf goodman|stores|bergdorfgoodman.com
+revolve|stores|revolve.com
+selfridges|stores|selfridges.com
+harrods|stores|harrods.com
+sephora|stores,beauty|sephora.com
+ulta beauty|stores,beauty|ulta.com
+amazon|stores|amazon.com
+target|stores|target.com`.split('\n').map(l=>{const[n,c,d]=l.split('|');return{n,c:c.split(','),d:d||''}});
+const BCATS=[['all','all'],['fashion','bags & fashion'],['jewelry','jewelry'],['watches','watches'],['shoes','shoes'],['beauty','beauty'],['tech','tech'],['home','home'],['stores','stores']];
+let brCat='all';
+const gq=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
+const fold=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const renderBrands=()=>{const q=$('#brQ').value.trim(),fq=fold(q),mine={};S.wishes.forEach(w=>{if(w.brand){const k=fold(w.brand);mine[k]=(mine[k]||0)+1}});
+$('#brCats').innerHTML=BCATS.map(([k,l])=>`<button class="tab" type="button" data-brcat="${k}" aria-pressed="${brCat===k}">${l}</button>`).join('');
+let list=BRANDS.filter(b=>brCat==='all'||b.c.includes(brCat));const byName=fq?list.filter(b=>fold(b.n).includes(fq)):list;const prodMode=fq&&!byName.length;const show=prodMode?list:byName;
+$('#brProd').innerHTML=q?`<div class="prod"><span>Looking for a product? Search every store for <b>${esc(q.toLowerCase())}</b></span><a class="btn pri" href="${esc('https://www.google.com/search?tbm=shop&q='+encodeURIComponent(q))}" target="_blank" rel="noopener">search all stores</a></div>`:'';
+$('#brList').innerHTML=show.map(b=>{const n=mine[fold(b.n)]||0,visit=b.d?'https://www.'+b.d:gq(b.n+' official site'),find=b.d?gq('site:'+b.d+' '+q):gq(b.n+' '+q);return`<div class="brt"><b>${esc(b.n)}</b><span>${esc(b.c.map(c=>c==='fashion'?'bags & fashion':c).join(' · '))}</span>${n?`<em>${n} on your board</em>`:''}<div class="bra"><a class="btn" href="${esc(visit)}" target="_blank" rel="noopener">visit</a>${prodMode?`<a class="btn pri" href="${esc(find)}" target="_blank" rel="noopener">search here</a>`:''}</div></div>`}).join('')||'<p class="none">No brands in this category.</p>'};
+const openBrands=()=>{renderBrands();$('#dbr').showModal();$('#brQ').focus()};
+$('#brQ').addEventListener('input',renderBrands);
+$('#brQ').addEventListener('paste',e=>{const t=(e.clipboardData||{}).getData?e.clipboardData.getData('text'):'';if(/^\s*https?:\/\//i.test(t)){e.preventDefault();$('#dbr').close();addFromLink(t)}});
+$('#brandList').innerHTML=BRANDS.map(b=>`<option value="${esc(b.n)}">`).join('');
 const openSettings=()=>{$('#bkS').hidden=!(S.mode==='local'&&S.idb);$('#bkH').textContent='';$('#sRate').value=S.set.rate;$('#sCool').value=S.set.cool;$('#sCur').value=S.set.cur;$('#ds').showModal()};
 $('#sForm').addEventListener('submit',e=>{e.preventDefault();S.set=normSet({...S.set,rate:$('#sRate').value,cool:$('#sCool').value,cur:$('#sCur').value});putSet();$('#ds').close();toast('Settings saved.')});
 
@@ -650,6 +842,7 @@ if(ds.uncheck){uncheck(ds.uncheck);return}
 if(ds.step){const[a,b]=ds.step.split('|');step(a,b);return}
 if(ds.rm){const[a,b]=ds.rm.split('|');rmLog(a,b);return}
 if(ds.tab){UI.tab=ds.tab;UI.coll='all';render();return}
+if(ds.brcat){brCat=ds.brcat;renderBrands();return}
 if(ds.coll!==undefined){UI.coll=ds.coll;render();return}
 if(ds.act){act(ds.act);return}
 if(ds.m){F.mode=ds.m;syncForm();return}
@@ -661,6 +854,8 @@ if(t.id==='fAddTask'){$('#fTasks').insertAdjacentHTML('beforeend',taskRow({label
 else if(t.id==='fAddStep'){$('#fSteps').insertAdjacentHTML('beforeend',stepRow({label:''}));$('#fSteps .qrow:last-child .sL').focus()}
 else if(t.id==='fPhotoB')$('#fPhoto').click();
 else if(t.id==='fPhotoX'){F.photo='';syncPhoto();$('#fPhotoH').textContent='Photo removed. Save the wish to confirm.'}
+else if(t.id==='fFill')fillFromForm();
+else if(t.id==='brBtn')openBrands();
 else if(t.id==='sampleBtn')loadExamples();
 else if(t.id==='wGo')$('#dw').close();
 else if(t.id==='wEx'){$('#dw').close();loadExamples()}
@@ -680,7 +875,7 @@ try{await IDB.open();
 try{const old=JSON.parse(localStorage.getItem(LK)||'null');if(old&&Array.isArray(old.wishes)){for(const w of old.wishes)if(w&&w.id)await IDB.put('wishes',String(w.id),w);if(old.set)await IDB.put('meta','settings',old.set);localStorage.removeItem(LK)}}catch(e){}
 await loadIDB();S.idb=true;S.assets=LOCALPH}
 catch(e){S.idb=false;try{const d=JSON.parse(localStorage.getItem(LK)||'{}');S.wishes=(d.wishes||[]).map(norm);if(d.set)S.set=normSet(d.set)}catch(e2){}}
-S.ready=S.sure=true;S.note='';render();maybeWelcome()};
+S.ready=S.sure=true;S.note='';render();if(SHARED&&findUrl(SHARED)){if(!S.set.welcomed){S.set={...S.set,welcomed:true};putSet()}addFromLink(SHARED)}else maybeWelcome()};
 const maybeWelcome=()=>{if(S.sure&&!S.set.welcomed&&!$$('dialog[open]').length)$('#dw').showModal()};
 const connect=async()=>{
 if(!window.claude||!window.claude.use){useLocal();return}
