@@ -53,15 +53,23 @@ button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}
 .brand .bw{color:var(--gold)}
 .idot{position:relative;display:inline-block}.idot::before{content:'';position:absolute;left:50%;top:-.03em;width:.2em;height:.2em;background:var(--gold);transform:translateX(-50%) rotate(45deg);border-radius:1px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#q{flex:1 1 220px;max-width:340px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--soft2);padding:0 18px;font-size:16px}
+.sbox{flex:1 1 240px;max-width:420px;position:relative}
+#q{width:100%;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--soft2);padding:0 18px;font-size:16px;text-transform:lowercase}
+#q:focus{border-color:var(--gold);outline:0}
+.sres{position:absolute;top:calc(100% + 8px);left:0;width:max(100%,min(440px,calc(100vw - 32px)));max-height:min(72vh,600px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 28px 60px -28px rgba(40,25,20,.5);padding:8px;z-index:30;display:grid;gap:2px}
+.srh{font-size:13px;font-weight:700;color:var(--mute);padding:10px 12px 4px}
+.sri{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;width:100%;text-align:start;padding:10px 12px;border:0;border-radius:12px;background:transparent;color:var(--ink);text-decoration:none;font:inherit;cursor:pointer}
+.sri:hover,.sri:focus-visible{background:var(--soft)}
+.sri b{font-family:var(--head);font-weight:800;text-transform:lowercase}.sri span{grid-column:1;font-size:14px;color:var(--mute)}
+.sri i{grid-row:1/3;grid-column:2;font-style:normal;font-size:14px;font-weight:700;color:var(--gold);white-space:nowrap}
 .ico{width:44px;padding:0}.btn svg{width:19px;height:19px;flex:none}
-@media(max-width:640px){#q{order:9;flex-basis:100%;max-width:none}}
+@media(max-width:640px){.sbox{order:9;flex-basis:100%;max-width:none}.sres{width:100%}}
 @media(max-width:420px){.nw span{display:none}.nw{width:44px;padding:0}}
 @media(max-width:640px){.brb span{display:none}.brb{width:44px;padding:0}.top .wrap{gap:6px}.brand{font-size:26px}}
 </style>
 <header class="top gut"><div class="wrap">
 <span class="brand"><span class="sr">wishwork</span><span aria-hidden="true">w<span class="idot">ı</span>sh<span class="bw">work</span></span></span>
-<input id="q" type="search" placeholder="Search wishes, brands, collections" aria-label="Search wishes" autocomplete="off">
+<div class="sbox"><input id="q" type="search" placeholder="search brands, products or your wishes" aria-label="Search brands, products or your wishes" aria-controls="sres" autocomplete="off" autocapitalize="none" enterkeyhint="search"><div class="sres" id="sres" hidden></div></div>
 <button class="btn brb" id="brBtn" type="button" aria-label="Brand directory" title="Brand directory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-4h4v4"/></svg><span>brands</span></button>
 <button class="btn ico" id="copyBtn" type="button" aria-label="Copy your list to share" title="Copy your list to share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
 <button class="btn ico" id="setBtn" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
@@ -865,7 +873,24 @@ else if(t.id==='clearSamples')clearExamples();
 else if(t.id==='setBtn')openSettings();
 else if(t.id==='copyBtn')copyList();
 });
-$('#q').addEventListener('input',e=>{UI.q=e.target.value;renderList()});
+const shopUrl=q=>'https://www.google.com/search?tbm=shop&q='+encodeURIComponent(q);
+const renderSearch=()=>{const box=$('#sres'),q=$('#q').value.trim();if(!q){box.hidden=true;box.innerHTML='';return}const fq=fold(q),lq=q.toLowerCase(),url=findUrl(q);let h='';
+if(url){box.innerHTML=`<button class="sri" type="button" id="srPin"><b>pin this link</b><span>${esc(url.replace(/^https?:\/\/(www\.)?/,'').slice(0,60))}</span><i>pin it</i></button>`;box.hidden=false;return}
+const ws=S.wishes.filter(w=>fold([w.name,w.brand,w.coll,w.note,w.goal.title].join(' ')).includes(fq)).slice(0,5);
+const bs=BRANDS.filter(b=>fold(b.n).includes(fq)||fq.includes(fold(b.n))&&fold(b.n).length>3).slice(0,6);
+if(ws.length)h+='<div class="srh">on your board</div>'+ws.map(w=>`<button class="sri" type="button" data-open="${esc(w.id)}"><b>${esc(w.name)}</b><span>${esc([w.brand,w.price?money(w.price):'',w.coll].filter(Boolean).join(' · '))}</span><i>open</i></button>`).join('');
+if(bs.length){h+='<div class="srh">brands</div>';h+=bs.map(b=>{const rest=fold(q).replace(fold(b.n),'').trim();const href=rest?(b.d?gq('site:'+b.d+' '+rest):gq(b.n+' '+rest)):(b.d?'https://www.'+b.d:gq(b.n+' official site'));return`<a class="sri" href="${esc(href)}" target="_blank" rel="noopener"><b>${esc(b.n)}</b><span>${esc(rest?'search '+b.n+' for “'+rest+'”':b.c.map(c=>c==='fashion'?'bags & fashion':c).join(' · '))}</span><i>${rest?'search':'visit'}</i></a>`}).join('')}
+h+=`<div class="srh">products</div><a class="sri" href="${esc(shopUrl(q))}" target="_blank" rel="noopener"><b>search every store for “${esc(lq)}”</b><span>find it, copy its link, then paste it here to pin it</span><i>search</i></a>`;
+h+=`<button class="sri" type="button" id="srDir"><b>open the brand directory</b><span>browse ${BRANDS.length} brands and stores</span><i>browse</i></button>`;
+box.innerHTML=h;box.hidden=false};
+const hideSearch=()=>{$('#sres').hidden=true};
+$('#q').addEventListener('input',e=>{UI.q=e.target.value;renderList();renderSearch()});
+$('#q').addEventListener('focus',renderSearch);
+$('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){hideSearch();return}if(e.key==='ArrowDown'){const f=$('#sres .sri');if(f&&!$('#sres').hidden){e.preventDefault();f.focus()}return}if(e.key==='Enter'){e.preventDefault();const q=$('#q').value.trim();if(!q)return;if(findUrl(q)){$('#q').value='';UI.q='';renderList();hideSearch();addFromLink(q);return}const first=$('#sres [data-open]');if(first){first.click();return}hideSearch();$('#brQ').value=q;openBrands()}});
+$('#sres').addEventListener('keydown',e=>{const it=[...$$('#sres .sri')],k=it.indexOf(document.activeElement);if(e.key==='ArrowDown'&&k>-1){e.preventDefault();(it[k+1]||it[k]).focus()}else if(e.key==='ArrowUp'&&k>-1){e.preventDefault();(k>0?it[k-1]:$('#q')).focus()}else if(e.key==='Escape'){hideSearch();$('#q').focus()}});
+$('#q').addEventListener('paste',e=>{const t=(e.clipboardData||{}).getData?e.clipboardData.getData('text'):'';if(/^\s*https?:\/\//i.test(t)){e.preventDefault();hideSearch();addFromLink(t)}});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.sbox'))hideSearch()});
+$('#sres').addEventListener('click',e=>{const t=e.target.closest('#srPin,#srDir,a.sri,[data-open]');if(!t)return;if(t.id==='srPin'){const q=$('#q').value.trim();$('#q').value='';UI.q='';renderList();hideSearch();addFromLink(q)}else if(t.id==='srDir'){hideSearch();$('#brQ').value=$('#q').value.trim();openBrands()}else hideSearch()});
 $('#sort').addEventListener('change',e=>{UI.sort=e.target.value;renderList()});
 
 const onSnap=snap=>{const ws=[];let st=null;snap.docs.forEach(d=>{const v=d.data();if(!v)return;if(d.id==='settings')st=v;else if(v.kind==='wish')ws.push(norm({...v,id:d.id}))});S.wishes=ws;if(st)S.set=normSet(st);S.ready=true;if(!snap.metadata.fromCache){const first=!S.sure;S.sure=true;clearTimeout(timer);S.note='';render();if(first)maybeWelcome();return}render()};
