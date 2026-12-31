@@ -34,11 +34,15 @@ The bank doesn't connect to a real bank account. You set it up once, and the num
 
 ## Boards
 
-Group wishes by what they're for. Start with "my board" and add more, such as after graduation (rent, a work bag, a coat you'll wear every day), a dream trip, or a new apartment. Switch boards at the top of the Board tab, or choose "all boards" to see everything. Rename or delete a board with "edit"; deleting a board moves its wishes to "my board".
+Every new wish goes on a board you choose, such as after graduation (rent, a work bag, a coat you'll wear every day), a dream trip, or a new apartment. You can make a new board right from the wish form. Switch boards at the top of the Board tab, or choose "all boards" to see everything. Rename or delete a board with "edit"; deleting a board moves its wishes to "my board".
+
+Each board organizes itself. By default it groups wishes by collection, keeps each brand's pieces together, and lists the brands and the amount left in each group. You can group by brand, how you'll get it, how much you want it, or target date instead, and sort within each group.
 
 ## Add a wish from a link
 
-Copy a product link from any store and paste it into wishwork: into the "Paste a product link" bar, into the search box, or anywhere on the page. On Android, you can also share a link straight to the installed app.
+Tap Add a dream piece or New wish and wishwork asks for a link first. Once it reads the page, the rest of the form appears filled in, and you pick the board. No link? Choose "Add it yourself".
+
+You can also paste a product link into the "Paste a product link" bar, into the search box, or anywhere on the page, and it's pinned right away. If it isn't clear which board it belongs on, wishwork asks. On Android, you can also share a link straight to the installed app.
 
 Some stores (such as Amazon) block automated readers. For those, wishwork pins the wish with a name and brand from the link itself, and asks you to add the price and photo.
 
