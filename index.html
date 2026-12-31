@@ -71,13 +71,24 @@ button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}
 <span class="brand"><span class="sr">wishwork</span><span aria-hidden="true">w<span class="idot">ı</span>sh<span class="bw">work</span></span></span>
 <div class="sbox"><input id="q" type="search" placeholder="search brands, products or your wishes" aria-label="Search brands, products or your wishes" aria-controls="sres" autocomplete="off" autocapitalize="none" enterkeyhint="search"><div class="sres" id="sres" hidden></div></div>
 <button class="btn brb" id="brBtn" type="button" aria-label="Brand directory" title="Brand directory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-4h4v4"/></svg><span>brands</span></button>
-<button class="btn ico" id="copyBtn" type="button" aria-label="Copy your list to share" title="Copy your list to share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+<button class="btn brb" id="bankBtn" type="button" aria-label="Your bank" title="Your bank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><path d="M4 7.5V17a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 1 4 7.5z"/><circle cx="16" cy="13.5" r="1.2"/></svg><span>bank</span></button>
 <button class="btn ico" id="setBtn" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
 <button class="btn pri nw" id="newBtn" type="button" aria-label="New wish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>New wish</span></button>
 </div></header>
 
 <style>
 .hero{background:var(--soft)}
+.boards{background:var(--soft);padding-top:16px}
+.boards:empty{display:none}
+.brow{display:flex;align-items:center;gap:10px}
+.brow .bl{font-weight:700;color:var(--mute);font-size:14px;flex:none}
+.brow .tabs{flex:1;flex-wrap:wrap;overflow:visible;min-width:0}
+.brow .tabs .tab{flex:none}
+.brow #bEdit{flex:none;align-self:center}
+@media(max-width:640px){.brow .bl{display:none}.brow{align-items:flex-start}.brow #bEdit{margin-top:12px;align-self:flex-start}}
+.tab.add{border-style:dashed;color:var(--gold)}
+.boards+.hero{padding-top:clamp(18px,3vw,36px)}
+.hstats .link{padding:0;min-height:0;font-size:15px}
 .hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .ph{position:relative;overflow:hidden;background:var(--fb);color:var(--fc)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -116,6 +127,7 @@ button.ph:hover{border-color:var(--gold)}
 .ways span{color:var(--mute);font-size:15px}
 @media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}.hph .ph{aspect-ratio:4/3;max-height:none}}
 </style>
+<nav class="boards gut" id="boards" aria-label="Boards"></nav>
 <section class="hero band gut"><div class="wrap" id="hero"><p>Opening your wishlist…</p></div></section>
 
 <style>
@@ -212,6 +224,11 @@ dialog::backdrop{background:rgba(35,25,22,.45)}
 .in{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;font-size:16px;font-weight:400;width:100%}
 textarea.in{min-height:76px;resize:vertical}
 .r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.modes{display:grid;gap:8px}
+.modes button{display:grid;gap:2px;text-align:start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:transparent;font:inherit;color:var(--ink)}
+.modes button b{font-family:var(--head);font-weight:800}
+.modes button span{font-size:14px;color:var(--mute)}
+.modes button[aria-pressed=true]{border-color:var(--gold);background:var(--soft);box-shadow:inset 0 0 0 1px var(--gold)}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
 .seg button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:15px;padding:4px 8px;line-height:1.2}
 .seg button[aria-pressed=true]{background:var(--btn);color:var(--onbtn);border-color:transparent}
@@ -255,6 +272,11 @@ textarea.in{min-height:76px;resize:vertical}
 .rm{width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:20px}
 #dd .df{position:static;justify-content:flex-start}
 #dw{width:min(520px,calc(100vw - 20px))}
+.bkbal{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:16px;background:var(--soft)}
+.bkbal span{font-weight:700;color:var(--mute)}
+.bkbal b{font-family:var(--head);font-weight:800;font-size:clamp(30px,6vw,40px);letter-spacing:-.03em}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prow b{font-weight:700}.prow span{font-size:14px;color:var(--mute)}.prow i{font-style:normal;font-weight:700;text-align:end}.prow i.ok{color:var(--gold)}
 #dbr{width:min(980px,calc(100vw - 20px));height:min(860px,calc(100dvh - 20px))}
 #brQ{font-size:17px;min-height:50px;border-radius:999px;padding:0 20px;text-transform:lowercase}
 .brgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
@@ -280,14 +302,14 @@ textarea.in{min-height:76px;resize:vertical}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);opacity:0;visibility:hidden;background:var(--ink);color:var(--bg);border-radius:999px;padding:6px 8px 6px 20px;display:flex;align-items:center;gap:12px;z-index:60;transition:opacity .2s,transform .2s;max-width:calc(100vw - 24px);min-height:52px;font-size:15px;box-shadow:0 12px 30px -12px rgba(0,0,0,.45)}
 #toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 #toast button{min-height:40px;border-radius:999px;border:0;background:#d4b77e;color:#1a1312;padding:0 16px;font-weight:600}
-@media(max-width:480px){.r2{grid-template-columns:minmax(0,1fr)}.qrow{grid-template-columns:minmax(0,1fr) 84px 44px}.dfig{font-size:22px}.money{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.money button{grid-column:1/-1}}
+@media(max-width:480px){.r2{grid-template-columns:minmax(0,1fr)}.qrow{grid-template-columns:minmax(0,1fr) 84px 44px}.dfig{font-size:22px}.money{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.money button{grid-column:1/-1}#kMove .quick{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}#kMove .quick button{grid-column:auto}}
 </style>
 
 <dialog id="dd" aria-labelledby="dTitle">
 <div class="dh"><h2 class="nm" id="dTitle">Wish</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
 <div class="db">
 <div id="dBody" class="sec" style="gap:20px"></div>
-<form id="dMoney" class="sec"><h3>Add money</h3><div class="money"><input class="in" id="mAmt" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Amount" aria-label="Amount"><input class="in" id="mNote" autocapitalize="none" maxlength="80" placeholder="What for? Optional" aria-label="What it was for"><button class="btn pri" type="submit">Add</button></div></form>
+<form id="dMoney" class="sec"><h3>Add money</h3><div class="money"><input class="in" id="mAmt" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Amount" aria-label="Amount"><input class="in" id="mNote" autocapitalize="none" maxlength="80" placeholder="What for? Optional" aria-label="What it was for"><button class="btn pri" type="submit">Add</button></div><label class="chk" id="mFromL" hidden><input type="checkbox" id="mFrom"> take it from my bank</label></form>
 <div id="dLog"></div>
 </div>
 <div class="df" id="dAct"></div>
@@ -302,7 +324,8 @@ textarea.in{min-height:76px;resize:vertical}
 <div class="f"><span>Photo</span><div class="phw"><div class="pprev" id="fPrev">No photo</div><div class="pbtns"><button type="button" class="btn" id="fPhotoB">Add a photo</button><button type="button" class="btn" id="fPhotoX" hidden>Remove</button><input type="file" id="fPhoto" accept="image/*" hidden aria-label="Choose a photo"><p class="hint" id="fPhotoH"></p></div></div></div>
 <div class="r2"><label class="f">Brand<input class="in" id="fBrand" autocapitalize="none" list="brandList" maxlength="60" placeholder="Optional"></label><label class="f">Collection<input class="in" id="fColl" autocapitalize="none" list="collList" maxlength="40" placeholder="Bags, Jewelry, Travel"></label></div>
 <datalist id="collList"></datalist><datalist id="brandList"></datalist>
-<div class="f"><span>How will you unlock it?</span><div class="seg" id="fMode"><button type="button" data-m="earn">Earn it</button><button type="button" data-m="achieve">Achieve it</button><button type="button" data-m="both">Both</button></div><p class="hint" id="fModeH"></p></div>
+<label class="f">Board<select class="in" id="fBoard"></select></label>
+<div class="f"><span>How will you get it?</span><div class="modes" id="fMode"><button type="button" data-m="earn"><b>Save up for it</b><span>You don’t have the money yet. Log work and savings until you’ve earned the full price.</span></button><button type="button" data-m="achieve"><b>Earn it with a goal</b><span>You can already afford it. Hit a goal first, like all A’s, then buy it with money you have.</span></button><button type="button" data-m="both"><b>Both</b><span>Save up the money and hit a goal before it unlocks.</span></button></div><p class="hint" id="fModeH"></p></div>
 <div class="r2"><label class="f"><span id="fPriceL">Price</span><input class="in" id="fPrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></label><label class="f" id="fSavedL">Already saved toward it<input class="in" id="fSaved" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></label></div>
 <section class="sec" id="fMoneyS"><h3>How you’ll earn it</h3><p class="hint">Each task earns a set amount every time you log it. Tap a suggestion or write your own.</p><div id="fTasks" class="sec"></div><div class="sugg" id="fSugg"></div><div><button type="button" class="btn" id="fAddTask">Add a task</button></div></section>
 <section class="sec" id="fGoalS"><h3>The achievement</h3>
@@ -325,9 +348,9 @@ textarea.in{min-height:76px;resize:vertical}
 <form id="sForm" novalidate>
 <div class="dh"><h2 class="scr" id="sT">Settings</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
 <div class="db">
-<div class="f"><label class="f" for="sRate">What you earn per hour</label><input class="in" id="sRate" type="number" inputmode="decimal" min="0" step="0.01"><p class="hint">Shows every price as hours of your work. Set it to 0 to hide hours.</p></div>
 <div class="f"><label class="f" for="sCool">Cooling-off period, in days</label><input class="in" id="sCool" type="number" inputmode="numeric" min="0" max="90" step="1"><p class="hint">A new wish has to wait this long before you can treat yourself, so you only buy what you still want.</p></div>
 <div class="f" id="bkS" hidden><span>Backup</span><p class="hint">Your board is saved on this device. Download a backup to keep it safe or to move it to another phone or computer.</p><div class="quick"><button type="button" class="btn" id="bkDown">Download a backup</button><button type="button" class="btn" id="bkUp">Restore from a backup</button><input type="file" id="bkFile" accept="application/json,.json" hidden aria-label="Choose a backup file"></div><p class="hint" id="bkH" aria-live="polite"></p></div>
+<div class="f"><span>Share your list</span><div><button type="button" class="btn" id="copyBtn">copy my list</button></div></div>
 <label class="f">Currency<select class="in" id="sCur"><option>$</option><option>€</option><option>£</option><option>¥</option><option>₹</option><option>₩</option><option>C$</option><option>A$</option></select></label>
 </div>
 <div class="df"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri" type="submit">Save</button></div>
@@ -347,7 +370,7 @@ textarea.in{min-height:76px;resize:vertical}
 <p class="mute">A vision board for the things you want most, and the work it takes to get them.</p>
 <ul class="wsteps">
 <li><b>Pin what you want</b><span>Paste a link from any store and wishwork fills in the name, brand, price and photo for you.</span></li>
-<li><b>Decide what it takes</b><span>Earn the money through tasks you log, hit a goal like all A’s or a habit you keep, or both.</span></li>
+<li><b>Decide what it takes</b><span>Save up for it by logging work, or if you can already afford it, earn it by hitting a goal like all A’s. Make separate boards for a trip, your first job, or anything else.</span></li>
 <li><b>Watch it unlock</b><span>Every bit of work moves you closer. At 100% it unlocks and it’s yours.</span></li>
 </ul>
 <div class="quick"><button class="qb" type="button" id="wGo">Start my board</button><button class="qb ol" type="button" id="wEx">Show me examples</button></div>
@@ -363,6 +386,19 @@ textarea.in{min-height:76px;resize:vertical}
 <div class="brgrid" id="brList"></div>
 </div>
 </dialog>
+<dialog id="dbk" aria-labelledby="kT">
+<div class="dh"><h2 class="nm" id="kT">your bank</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+<div class="db">
+<p class="mute">Tell wishwork about your money so it can plan with you. This doesn’t connect to your real bank, and it stays private.</p>
+<div class="bkbal"><span>saved for wishes</span><b id="kBal">$0</b></div>
+<form id="kMove" class="sec" novalidate><div class="money"><input class="in" id="kAmt" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Amount" aria-label="Amount"><input class="in lc" id="kNote" maxlength="60" placeholder="What for?" aria-label="What it was for" autocapitalize="none"><div class="quick"><button class="btn pri" type="submit">add</button><button class="btn" type="button" id="kTake">take out</button></div></div></form>
+<div class="r2"><label class="f">Each month I can put toward wishes<input class="in" id="kMonthly" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></label><label class="f">What I earn per hour<input class="in" id="kRate" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></label></div>
+<div class="f"><span>Which sounds most like you?</span><div class="modes" id="kStyle"><button type="button" data-st="save"><b>I save up for most things</b><span>New wishes start as save-up wishes.</span></button><button type="button" data-st="afford"><b>I can usually afford it</b><span>New wishes start as goal wishes, paid from your bank.</span></button><button type="button" data-st="mix"><b>A mix of both</b><span>You choose each time.</span></button></div></div>
+<div id="kPlan"></div>
+<div id="kLog"></div>
+</div>
+<div class="df"><button type="button" class="btn pri" data-close>Done</button></div>
+</dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -374,8 +410,8 @@ const COLLS=['bags','fashion','shoes','jewelry','watches','beauty','tech','home'
 const CURS=['$','€','£','¥','₹','₩','C$','A$'];
 const WANT=['','Pretty, not essential','Would love it','Really want it','Dream piece','Obsessed'];
 const DAY=864e5;
-const S={assets:null,wishes:[],set:{rate:20,cool:7,cur:'$',focus:''},mode:'loading',ready:false,sure:false,note:''};
-const UI={tab:'active',coll:'all',sort:'close',q:'',detail:''};
+const S={assets:null,wishes:[],set:{rate:20,cool:7,cur:'$',focus:'',bank:{bal:0,monthly:0,style:'mix',log:[]},boards:[{id:'main',name:'my board'}]},mode:'loading',ready:false,sure:false,note:''};
+const UI={tab:'active',coll:'all',sort:'close',q:'',detail:'',board:(()=>{try{return localStorage.getItem('wishwork.board')||'all'}catch(e){return'all'}})()};
 const F={id:'',mode:'earn',want:3,gType:'steps',photo:'',orig:'',fresh:[],saved:false,busy:false};
 const SHARED=(()=>{try{const q=new URLSearchParams(location.search);const v=q.get('url')||q.get('text')||q.get('title')||'';if(v&&(q.has('url')||q.has('text'))){history.replaceState(null,'',location.pathname+location.hash);return v}}catch(e){}return''})();
 let col=null,timer=0,downT=null,tt=0,bn=0;
@@ -397,9 +433,11 @@ const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 const checkedToday=g=>{const t=ymd(new Date());return g.checks.some(x=>ymd(new Date(x))===t)};
 
 const normGoal=g=>{g=g&&typeof g==='object'?g:{};return{title:String(g.title||'').toLowerCase().slice(0,90),type:g.type==='count'?'count':'steps',steps:Array.isArray(g.steps)?g.steps.slice(0,30).map(s=>({id:String(s.id||uid()),label:String(s.label||'milestone').toLowerCase().slice(0,80),done:num(s.done)})):[],target:Math.max(1,Math.round(num(g.target)||1)),unit:String(g.unit||'times').toLowerCase().slice(0,20),daily:!!g.daily,checks:Array.isArray(g.checks)?g.checks.map(num).filter(Boolean).slice(-1000):[]}};
-const norm=v=>({id:String(v.id),name:String(v.name||'untitled wish').toLowerCase().slice(0,120),brand:String(v.brand||'').toLowerCase().slice(0,60),price:Math.max(0,num(v.price)),url:/^https:\/\//i.test(v.url||'')?String(v.url).slice(0,500):'',coll:String(v.coll||'other').toLowerCase().slice(0,40),color:COLORS.some(c=>c[0]===v.color)?v.color:(OLDC[v.color]||COLORS[0][0]),want:Math.min(5,Math.max(1,Math.round(num(v.want)||3))),due:/^\d{4}-\d{2}-\d{2}$/.test(v.due||'')?v.due:'',note:String(v.note||'').toLowerCase().slice(0,600),created:num(v.created)||Date.now(),status:['saving','bought','gifted','released'].includes(v.status)?v.status:'saving',doneAt:num(v.doneAt),mode:['earn','achieve','both'].includes(v.mode)?v.mode:'earn',tasks:Array.isArray(v.tasks)?v.tasks.slice(0,20).map(q=>({id:String(q.id||uid()),label:String(q.label||'task').toLowerCase().slice(0,60),value:Math.max(0,num(q.value))})):[],log:Array.isArray(v.log)?v.log.slice(-600).map(e=>({id:String(e.id||uid()),t:num(e.t)||Date.now(),amt:num(e.amt),label:String(e.label||'').toLowerCase().slice(0,80),k:['q','m','mv','s'].includes(e.k)?e.k:'m'})):[],goal:normGoal(v.goal),photo:/^[A-Za-z0-9_-]{8,80}$/.test(v.photo||'')?v.photo:'',sample:!!v.sample});
-const ser=w=>{const o={kind:'wish'};for(const k of['name','brand','price','url','coll','color','want','due','note','created','status','doneAt','mode','tasks','log','goal','photo','sample'])o[k]=w[k];return JSON.parse(JSON.stringify(o))};
-const normSet=v=>({rate:Math.max(0,num(v.rate)),cool:Math.min(90,Math.max(0,Math.round(num(v.cool)))),cur:CURS.includes(v.cur)?v.cur:'$',focus:String(v.focus||''),welcomed:!!v.welcomed});
+const norm=v=>({id:String(v.id),name:String(v.name||'untitled wish').toLowerCase().slice(0,120),brand:String(v.brand||'').toLowerCase().slice(0,60),price:Math.max(0,num(v.price)),url:/^https:\/\//i.test(v.url||'')?String(v.url).slice(0,500):'',coll:String(v.coll||'other').toLowerCase().slice(0,40),color:COLORS.some(c=>c[0]===v.color)?v.color:(OLDC[v.color]||COLORS[0][0]),want:Math.min(5,Math.max(1,Math.round(num(v.want)||3))),due:/^\d{4}-\d{2}-\d{2}$/.test(v.due||'')?v.due:'',note:String(v.note||'').toLowerCase().slice(0,600),created:num(v.created)||Date.now(),status:['saving','bought','gifted','released'].includes(v.status)?v.status:'saving',doneAt:num(v.doneAt),mode:['earn','achieve','both'].includes(v.mode)?v.mode:'earn',tasks:Array.isArray(v.tasks)?v.tasks.slice(0,20).map(q=>({id:String(q.id||uid()),label:String(q.label||'task').toLowerCase().slice(0,60),value:Math.max(0,num(q.value))})):[],log:Array.isArray(v.log)?v.log.slice(-600).map(e=>({id:String(e.id||uid()),t:num(e.t)||Date.now(),amt:num(e.amt),label:String(e.label||'').toLowerCase().slice(0,80),k:['q','m','mv','s'].includes(e.k)?e.k:'m'})):[],goal:normGoal(v.goal),photo:/^[A-Za-z0-9_-]{8,80}$/.test(v.photo||'')?v.photo:'',board:String(v.board||'main').slice(0,40),sample:!!v.sample});
+const ser=w=>{const o={kind:'wish'};for(const k of['name','brand','price','url','coll','color','want','due','note','created','status','doneAt','mode','tasks','log','goal','photo','board','sample'])o[k]=w[k];return JSON.parse(JSON.stringify(o))};
+const normBank=b=>{b=b&&typeof b==='object'?b:{};return{bal:Math.round(num(b.bal)*100)/100,monthly:Math.max(0,Math.round(num(b.monthly)*100)/100),style:['save','afford','mix'].includes(b.style)?b.style:'mix',log:Array.isArray(b.log)?b.log.slice(-200).map(e=>({id:String(e.id||uid()),t:num(e.t)||Date.now(),amt:Math.round(num(e.amt)*100)/100,label:String(e.label||'').toLowerCase().slice(0,60)})):[]}};
+const normBoards=a=>{const out=[],seen=new Set();for(const b of Array.isArray(a)?a:[]){if(!b||!b.id||seen.has(String(b.id)))continue;seen.add(String(b.id));out.push({id:String(b.id).slice(0,40),name:String(b.name||'board').toLowerCase().slice(0,40)})}if(!seen.has('main'))out.unshift({id:'main',name:'my board'});return out.slice(0,30)};
+const normSet=v=>({bank:normBank(v.bank),boards:normBoards(v.boards),rate:Math.max(0,num(v.rate)),cool:Math.min(90,Math.max(0,Math.round(num(v.cool)))),cur:CURS.includes(v.cur)?v.cur:'$',focus:String(v.focus||''),welcomed:!!v.welcomed});
 
 const gInfo=w=>{const g=w.goal;if(g.type==='count'){const d=g.checks.length,t=g.target;return{done:Math.min(d,t),total:t,pct:Math.min(1,d/t),complete:d>=t}}const t=g.steps.length,d=g.steps.filter(s=>s.done).length;return{done:d,total:t,pct:t?d/t:0,complete:t>0&&d>=t}};
 const info=w=>{
@@ -419,8 +457,10 @@ if(i.p<=0)out.push('Add a price to start earning.');
 else{
 if(i.dueIn!==null){if(i.dueIn<0)out.push('The target date has passed.');else if(i.dueIn<7)out.push(`${money(i.left)} to earn in ${i.dueIn===0?'one day':plural(i.dueIn,'day')}.`);else out.push(`${money(Math.ceil(i.left/(i.dueIn/7)))} a week gets it by ${fmtDate(w.due)}.`)}
 const since=Date.now()-28*DAY,rec=w.log.filter(x=>x.t>=since&&x.k!=='mv'&&x.amt>0).reduce((a,x)=>a+x.amt,0),span=Math.min(28,Math.max(7,(Date.now()-w.created)/DAY)),wk=rec/span*7;
-if(wk>0){const n=Math.ceil(i.left/wk);out.push(n>104?'At your recent pace this is years away, so it needs more work per week.':`At your recent pace, about ${plural(n,'week')}.`)}else if(!w.log.length)out.push('Nothing earned yet.');
+if(wk>0){const n=Math.ceil(i.left/wk);out.push(n>104?'At your recent pace this is years away, so it needs more work per week.':`At your recent pace, about ${plural(n,'week')}.`)}else if(!w.log.length&&!S.set.bank.monthly)out.push('Nothing earned yet.');
+if(S.set.bank.monthly>0){const mo=Math.ceil(i.left/S.set.bank.monthly);out.push(`With your ${money(S.set.bank.monthly)} a month, about ${plural(mo,'month')}.`)}
 }}
+if(!i.hasM&&i.p>0&&bankOn()&&!i.unlocked){const sh=cover()[w.id]||0;out.push(sh?`Your bank is ${money(sh)} short once your other goal wishes are covered.`:'Your bank covers the price.')}
 return out.join(' ');
 };
 const worth=(w,i)=>{
@@ -440,7 +480,12 @@ const ph=(w,i,cls,btn)=>{if(!w.photo){const t=btn&&w.status==='saving'?'button':
 
 const work=()=>{const out=[];S.wishes.forEach(w=>{if(w.mode!=='achieve')w.log.forEach(l=>{if(l.k!=='mv')out.push({t:l.t,amt:l.amt,label:l.label||'Added money',w})});if(w.mode!=='earn'){w.goal.checks.forEach(t=>out.push({t,amt:0,label:'Checked in: '+(w.goal.title||'goal'),w}));w.goal.steps.forEach(s=>{if(s.done)out.push({t:s.done,amt:0,label:'Milestone: '+s.label,w})})}});return out.sort((a,b)=>b.t-a.t)};
 const streak=ws=>{const days=new Set(ws.filter(x=>x.amt>0||x.amt===0).map(x=>ymd(new Date(x.t))));let n=0;const d=new Date();if(!days.has(ymd(d)))d.setDate(d.getDate()-1);while(days.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n};
-const pick=()=>{const act=S.wishes.filter(w=>w.status==='saving');if(!act.length)return null;return act.find(w=>w.id===S.set.focus)||act.slice().sort((a,b)=>{const x=info(a),y=info(b);return(x.unlocked-y.unlocked)||(b.want-a.want)||(y.pct-x.pct)})[0]};
+const bOf=w=>S.set.boards.some(b=>b.id===w.board)?w.board:'main';
+const inBoard=w=>UI.board==='all'||bOf(w)===UI.board;
+const BW=()=>S.wishes.filter(inBoard);
+const cover=()=>{let run=S.set.bank.bal;const m={};S.wishes.filter(w=>w.status==='saving'&&w.mode==='achieve'&&w.price>0).sort((a,b)=>(b.want-a.want)||(a.created-b.created)).forEach(w=>{if(run>=w.price){m[w.id]=0;run-=w.price}else{m[w.id]=r2(w.price-Math.max(0,run));run=Math.max(0,run-w.price)}});return m};
+const bankOn=()=>{const k=S.set.bank;return k.bal!==0||k.monthly>0||k.log.length>0};
+const pick=()=>{const act=BW().filter(w=>w.status==='saving');if(!act.length)return null;return act.find(w=>w.id===S.set.focus)||act.slice().sort((a,b)=>{const x=info(a),y=info(b);return(x.unlocked-y.unlocked)||(b.want-a.want)||(y.pct-x.pct)})[0]};
 
 const todayLine=()=>{const all=work(),t=ymd(new Date()),ws=all.filter(x=>ymd(new Date(x.t))===t),amt=ws.reduce((a,x)=>a+x.amt,0),st=streak(all);
 if(ws.length)return`Today: ${amt>0?'+'+money(amt)+' earned':plural(ws.length,'check-in')}. ${st>1?`That’s ${st} days in a row. Keep it going.`:'Come back tomorrow to start a streak.'}`;
@@ -449,7 +494,7 @@ const renderHero=()=>{
 const h=$('#hero');
 if(!S.ready){h.innerHTML=`<div class="hgrid"><div class="hph"><div class="ph empty"><div class="mono"></div></div></div><div><h1 class="nm">Opening your board</h1><p class="meta">${esc(S.note||'One moment.')}</p></div></div>`;return}
 const w=pick();
-if(!w){h.innerHTML=`<div class="hgrid"><div class="hph"><button class="ph empty" type="button" data-new aria-label="Add your first dream piece"><div class="mono"><div class="addph">${PLUS}<span>Add your first dream piece</span></div></div></button></div><div><div class="kick">${S.wishes.length?'Nothing on your board right now':'Your vision board is empty'}</div><h1 class="nm">Build your vision board</h1><p class="meta">Paste a link to any piece you want and wishwork fills in the photo, name, brand and price. Then unlock it through work, a goal you hit, or both.</p><div class="quick" style="margin-top:22px"><button class="qb" type="button" data-new>Add a dream piece</button>${S.sure&&!S.wishes.length?'<button class="qb ol" type="button" id="sampleBtn">Show me examples</button>':''}</div><ul class="ways"><li><b>Earn it</b><span>Set a price and tasks that each earn an amount, like an extra shift or a no-spend weekend.</span></li><li><b>Achieve it</b><span>Tie it to a goal, like all A’s this semester or a habit you keep for 30 days.</span></li><li><b>Both</b><span>For the big ones: save the money and hit the goal before it unlocks.</span></li></ul></div></div>`;return}
+if(!w){h.innerHTML=`<div class="hgrid"><div class="hph"><button class="ph empty" type="button" data-new aria-label="Add your first dream piece"><div class="mono"><div class="addph">${PLUS}<span>Add your first dream piece</span></div></div></button></div><div><div class="kick">${S.wishes.length?(UI.board==='all'?'Nothing on your boards right now':'This board is empty'):'Your vision board is empty'}</div><h1 class="nm">${UI.board!=='all'&&S.wishes.length?esc(S.set.boards.find(b=>b.id===UI.board)?.name||'Your board'):'Build your vision board'}</h1><p class="meta">Paste a link to any piece you want and wishwork fills in the photo, name, brand and price. Then unlock it through work, a goal you hit, or both.</p><div class="quick" style="margin-top:22px"><button class="qb" type="button" data-new>Add a dream piece</button>${S.sure&&!S.wishes.length?'<button class="qb ol" type="button" id="sampleBtn">Show me examples</button>':''}</div><ul class="ways"><li><b>Save up for it</b><span>Don’t have the money yet? Log work and savings, like an extra shift or a no-spend weekend, until you’ve earned it.</span></li><li><b>Earn it with a goal</b><span>Can already afford it? Unlock it by hitting a goal first, like all A’s this semester or a habit you keep for 30 days.</span></li><li><b>Both</b><span>For the big ones: save the money and hit the goal before it unlocks.</span></li></ul></div></div>`;return}
 const i=info(w),qs=[];
 if(i.active&&!i.unlocked){
 if(i.hasG&&!i.gDone){const g=w.goal;if(g.type==='count'){const done=g.daily&&checkedToday(g);qs.push(`<button class="qb" type="button" data-check="${esc(w.id)}"${done?' disabled':''}>${done?'Checked in today':'Check in'}</button>`)}else{const nx=g.steps.find(s=>!s.done);if(nx)qs.push(`<button class="qb" type="button" data-step="${esc(w.id)}|${esc(nx.id)}">Done: ${esc(nx.label)}</button>`)}}
@@ -465,20 +510,20 @@ const bars=[];
 if(i.hasM)bars.push(`<div class="blabel"><span>${esc(money(i.e))} of ${esc(money(i.p))} earned</span><span>${Math.floor(i.mPct*100)}%</span></div><div class="bar"><i style="width:${i.mPct*100}%"></i></div>`);
 if(i.hasG)bars.push(`<div class="blabel"><span>${esc(w.goal.title||'The achievement')}</span><span>${i.g.done} of ${i.g.total}</span></div><div class="bar"><i style="width:${i.g.pct*100}%"></i></div>`);
 const all=work(),st=streak(all),earned=S.wishes.reduce((a,x)=>a+(x.mode!=='achieve'?x.log.reduce((b,l)=>b+(l.k==='mv'?0:l.amt),0):0),0);
-const act=S.wishes.filter(x=>x.status==='saving').map(x=>[x,info(x)]),toGo=act.reduce((a,[,y])=>a+(y.hasM?y.left:0),0);
-const unl=act.filter(([,y])=>y.unlocked).length+S.wishes.filter(x=>x.status==='bought'||x.status==='gifted').length,tot=S.wishes.filter(x=>x.status!=='released').length;
+const act=BW().filter(x=>x.status==='saving').map(x=>[x,info(x)]),toGo=act.reduce((a,[,y])=>a+(y.hasM?y.left:0),0);
+const unl=act.filter(([,y])=>y.unlocked).length+BW().filter(x=>x.status==='bought'||x.status==='gifted').length,tot=BW().filter(x=>x.status!=='released').length;
 const sub=[w.brand,i.p?money(i.p):''].filter(Boolean).join(' · ');
-h.innerHTML=`<div class="hgrid"><div class="hph">${ph(w,i,'',true)}</div><div><div class="kick">${w.id===S.set.focus?'Your focus':'Working toward'} · ${esc(w.coll)}</div><h1 class="nm">${esc(w.name)}</h1>${sub?`<div class="brandline">${esc(sub)}</div>`:''}<div class="huge"><b>${esc(big)}</b>${unit?`<span>${esc(unit)}</span>`:''}</div>${bars.join('')}<p class="meta">${esc(pace(w,i))}</p>${i.active?`<div class="today">${esc(todayLine())}</div>`:''}${doWork?'<div class="ql">Put in the work</div>':'<div class="ql"></div>'}<div class="quick">${qs.join('')}</div></div></div><div class="hstats"><div><b>${st}</b>day streak</div><div><b>${esc(money(earned))}</b>earned so far</div><div><b>${esc(money(toGo))}</b>still to earn</div><div><b>${unl} of ${tot}</b>unlocked</div></div>`;
+h.innerHTML=`<div class="hgrid"><div class="hph">${ph(w,i,'',true)}</div><div><div class="kick">${w.id===S.set.focus?'Your focus':'Working toward'} · ${esc(w.coll)}</div><h1 class="nm">${esc(w.name)}</h1>${sub?`<div class="brandline">${esc(sub)}</div>`:''}<div class="huge"><b>${esc(big)}</b>${unit?`<span>${esc(unit)}</span>`:''}</div>${bars.join('')}<p class="meta">${esc(pace(w,i))}</p>${i.active?`<div class="today">${esc(todayLine())}</div>`:''}${doWork?'<div class="ql">Put in the work</div>':'<div class="ql"></div>'}<div class="quick">${qs.join('')}</div></div></div><div class="hstats"><div><b>${st}</b>day streak</div>${bankOn()?`<div><b>${esc(money(S.set.bank.bal))}</b><button class="link" type="button" data-bank>in your bank</button></div>`:`<div><b>${esc(money(earned))}</b>earned so far · <button class="link" type="button" data-bank>set up your bank</button></div>`}<div><b>${esc(money(toGo))}</b>still to earn</div><div><b>${unl} of ${tot}</b>unlocked</div></div>`;
 };
 const TABS=[['active','Wishlist'],['un','Unlocked'],['got','Treated myself'],['let','Let go']];
 const inTab=(w,i,t)=>t==='active'?i.active:t==='un'?i.unlocked:t==='got'?(w.status==='bought'||w.status==='gifted'):w.status==='released';
 const SORT={close:(a,b)=>(b.i.unlocked-a.i.unlocked)||b.i.pct-a.i.pct,want:(a,b)=>(b.w.want-a.w.want)||b.i.pct-a.i.pct,due:(a,b)=>(a.i.dueIn??1e9)-(b.i.dueIn??1e9),high:(a,b)=>b.i.p-a.i.p,low:(a,b)=>a.i.p-b.i.p,new:(a,b)=>b.w.created-a.w.created};
 const renderTabs=()=>{
-const all=S.wishes.map(w=>({w,i:info(w)}));
+const all=BW().map(w=>({w,i:info(w)}));
 $('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab" type="button" data-tab="${k}" aria-pressed="${UI.tab===k}">${l}<small>${all.filter(x=>inTab(x.w,x.i,k)).length}</small></button>`).join('');
 const cs=[...new Set(all.filter(x=>inTab(x.w,x.i,UI.tab)).map(x=>x.w.coll))].sort((a,b)=>a.localeCompare(b));
 if(UI.coll!=='all'&&!cs.includes(UI.coll))UI.coll='all';
-$('#chips').innerHTML=cs.length>1?[['all','All collections'],...cs.map(c=>[c,c])].map(([k,l])=>`<button class="tab" type="button" data-coll="${esc(k)}" aria-pressed="${UI.coll===k}">${esc(l)}</button>`).join(''):'';
+$('#chips').innerHTML=cs.length>1?[['all','all collections'],...cs.map(c=>[c,c])].map(([k,l])=>`<button class="tab" type="button" data-coll="${esc(k)}" aria-pressed="${UI.coll===k}">${esc(l)}</button>`).join(''):'';
 $('#chips').hidden=cs.length<2;
 };
 const heat=n=>`<span class="heat" title="${esc(WANT[n])}" aria-label="Want: ${n} of 5">${[1,2,3,4,5].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</span>`;
@@ -487,7 +532,8 @@ const b=[];
 if(i.unlocked)b.push('<span class="bdg gold">Unlocked</span>');
 else if(!i.active)b.push(`<span class="bdg">${{bought:'Treated myself',gifted:'Gifted',released:'Let go'}[w.status]}</span>`);
 else if(i.dueIn!==null&&i.dueIn<=45)b.push(`<span class="bdg">${i.dueIn<0?'Past target':i.dueIn===0?'Due today':plural(i.dueIn,'day')+' left'}</span>`);
-const line=!i.active?(w.doneAt?sd(w.doneAt):''):i.unlocked?(i.coolLeft?`Yours in ${plural(i.coolLeft,'day')}`:'Ready when you are'):i.hasM&&!i.mDone?(S.set.rate?`${hrs(i.left)} hours to go`:`${money(i.left)} to go`):`${i.g.total-i.g.done} ${w.goal.type==='count'?w.goal.unit:'milestones'} to go`;
+if(i.active&&!i.hasM&&i.p>0&&bankOn()&&w.mode==='achieve'){const sh=cover()[w.id]||0;b.push(sh?`<span class="bdg">${esc(money(sh))} short</span>`:'<span class="bdg gold">covered by your bank</span>')}
+const line=!i.active?(w.doneAt?sd(w.doneAt):''):i.unlocked?(i.coolLeft?`Yours in ${plural(i.coolLeft,'day')}`:'Ready when you are'):i.hasM&&!i.mDone?(S.set.rate?`${hrs(i.left)} hours to go`:`${money(i.left)} to go`):`${i.g.total-i.g.done} ${w.goal.type==='count'?w.goal.unit:(i.g.total-i.g.done===1?'milestone':'milestones')} to go`;
 const bars=[];if(i.hasM)bars.push(i.mPct);if(i.hasG)bars.push(i.g.pct);
 const sub=[w.brand,i.p?money(i.p):''].filter(Boolean).join(' · ');
 return`<button class="card${w.photo?' hp':''}" type="button" data-open="${esc(w.id)}" style="${fin(w.color)}">${ph(w,i,'')}<div class="cap"><div class="tp"><span class="bdgs">${b.join('')}</span>${heat(w.want)}</div><div class="bt">${sub?`<small>${esc(sub)}</small>`:''}<h3 class="nm">${esc(w.name)}</h3><p>${esc(line)}</p>${i.active&&!i.unlocked?`<div class="cb2">${bars.map(p=>`<span><i style="width:${(p*100).toFixed(1)}%"></i></span>`).join('')}</div>`:''}</div></div></button>`;
@@ -496,7 +542,7 @@ const renderList=()=>{
 const L=$('#list');
 if(!S.ready||!S.wishes.length){L.innerHTML='';return}
 const q=UI.q.trim().toLowerCase();
-let items=S.wishes.map(w=>({w,i:info(w)})).filter(x=>inTab(x.w,x.i,UI.tab));
+let items=BW().map(w=>({w,i:info(w)})).filter(x=>inTab(x.w,x.i,UI.tab));
 if(UI.coll!=='all')items=items.filter(x=>x.w.coll===UI.coll);
 if(q)items=items.filter(x=>[x.w.name,x.w.brand,x.w.coll,x.w.note,x.w.goal.title].join(' ').toLowerCase().includes(q));
 items.sort(SORT[UI.sort]||SORT.close);
@@ -517,7 +563,7 @@ $('#feed').innerHTML=ws.slice(0,8).map(x=>`<li><span>${esc(x.label)}</span><span
 };
 const renderFoot=()=>{$('#store').textContent=(S.note?S.note+' ':'')+(S.mode==='db'?'Saved to your Claude account and private to you. If you share this page, other people get their own empty wishlist.':S.mode==='local'?(S.idb?'Saved privately on this device. Use Settings to download a backup or move your board to another device.':'Saved in this browser only.'):'Connecting…')};
 let lastDl='';
-const render=()=>{renderHero();renderTabs();renderList();renderMo();renderFoot();$('#samp').hidden=!S.wishes.some(w=>w.sample);if($('#dd').open)renderDetail();const dl=[...new Set([...S.wishes.map(w=>w.coll),...COLLS])].map(c=>`<option value="${esc(c)}">`).join('');if(dl!==lastDl){$('#collList').innerHTML=dl;lastDl=dl}};
+const render=()=>{renderBoards();renderHero();renderTabs();renderList();renderMo();renderFoot();$('#samp').hidden=!S.wishes.some(w=>w.sample);if($('#dd').open)renderDetail();const dl=[...new Set([...S.wishes.map(w=>w.coll),...COLLS])].map(c=>`<option value="${esc(c)}">`).join('');if(dl!==lastDl){$('#collList').innerHTML=dl;lastDl=dl}};
 
 const openDetail=id=>{UI.detail=id;renderDetail();const d=$('#dd');if(!d.open)d.showModal()};
 const renderDetail=()=>{
@@ -528,7 +574,7 @@ $('#dTitle').textContent=w.name;
 const lines=[];
 if(i.hasM)lines.push(`<p class="dfig">${esc(money(i.e))} <small>of ${esc(money(i.p))}</small></p><div class="bar"><i style="width:${i.mPct*100}%;background:var(--mbar)"></i></div>`);
 else if(i.p)lines.push(`<p class="mute">Price ${esc(money(i.p))}</p>`);
-const meta=[w.brand,w.coll,WANT[w.want],w.due?'Target '+fmtDate(w.due):''].filter(Boolean).join(' · ');
+const meta=[w.brand,w.coll,{earn:'save up',achieve:'earn it with a goal',both:'save up + goal'}[w.mode],S.set.boards.length>1?S.set.boards.find(b=>b.id===bOf(w)).name:'',WANT[w.want],w.due?'Target '+fmtDate(w.due):''].filter(Boolean).join(' · ');
 const top=`<div class="dhero">${ph(w,i,'',true)}</div><div class="sec dinfo" style="gap:8px">${lines.join('')}<p class="pace">${esc(pace(w,i))}</p>${worth(w,i)?`<p class="mute">${esc(worth(w,i))}</p>`:''}<p class="mute">${esc(meta)}</p>${w.url?`<a href="${esc(w.url)}" target="_blank" rel="noopener">See it online</a>`:''}${w.note?`<p class="mute">${esc(w.note)}</p>`:''}</div>`;
 let goal='';
 if(i.hasG){const g=w.goal;let inner;
@@ -539,7 +585,7 @@ goal=`<section class="sec"><h3 class="t">${esc(g.title||'The achievement')}</h3>
 let tasks='';
 if(i.hasM)tasks=`<section class="sec"><h3>Earn it</h3>${w.tasks.map(t=>`<div class="task"><div><span>${esc(t.label)}</span><small>Earns ${esc(money(t.value))}</small></div><button class="go" type="button" data-do="${esc(w.id)}|${esc(t.id)}"${i.active&&!i.mDone?'':' disabled'}>Done</button></div>`).join('')||'<p class="mute">No earning tasks yet. Edit this wish to add some, or add money below.</p>'}</section>`;
 $('#dBody').innerHTML=top+goal+tasks;
-$('#dMoney').hidden=!(i.hasM&&i.active&&!i.mDone);
+$('#dMoney').hidden=!(i.hasM&&i.active&&!i.mDone);$('#mFromL').hidden=!(S.set.bank.bal>0);
 const log=i.hasM?w.log.slice().sort((a,b)=>b.t-a.t).slice(0,40):[];
 $('#dLog').innerHTML=log.length?`<section class="sec"><h3>History</h3><div>${log.map(l=>`<div class="lg"><span class="d">${esc(sd(l.t))}</span><span>${esc(l.label||'Added money')}</span><b>${l.amt>0?'+':''}${esc(money(l.amt))}</b><button class="rm" type="button" data-rm="${esc(w.id)}|${esc(l.id)}" aria-label="Remove this entry">×</button></div>`).join('')}</div></section>`:'';
 const A=[`<button class="btn" type="button" data-act="del">Delete</button>`,`<button class="btn" type="button" data-act="edit">Edit</button>`];let why='';
@@ -589,14 +635,14 @@ if(a==='edit'){$('#dd').close();openForm(fromWish(w))}
 else if(a==='focus'){S.set={...S.set,focus:w.id};putSet();toast(`${w.name} is now your focus.`)}
 else if(a==='let')letGo(w);
 else if(a==='gift'){setStatus(w,'gifted');party();toast('Lucky you. Moved to Treated myself.')}
-else if(a==='buy'){setStatus(w,'bought');party();toast(`Enjoy it. You earned ${w.name}.`)}
+else if(a==='buy'){const i=info(w);if(!i.hasM&&i.p>0&&bankOn()){const k=S.set.bank;ask('Treat yourself?',`<p class="pace">${esc(money(i.p))} comes out of your bank for ${esc(w.name)}, leaving ${esc(money(k.bal-i.p))}.${k.bal<i.p?' That’s more than your bank has right now.':''}</p>`,[{label:'Not yet'},{label:'Treat myself',pri:1,fn:()=>{bankMove(-i.p,'treated myself to '+w.name);setStatus(get(w.id)||w,'bought');party();toast(`Enjoy it. You earned ${w.name}.`)}}])}else{setStatus(w,'bought');party();toast(`Enjoy it. You earned ${w.name}.`)}}
 else if(a==='restore'){setStatus(w,'saving');toast('Back on your wishlist.')}
 else if(a==='del'){$('#dd').close();remove(w.id);toast(`${w.name} deleted.`,()=>upsert(w))}
 };
 
 const SUGG=()=>[['extra shift hour',S.set.rate||20],['no-spend weekend',40],['skip a takeout order',15],['sell something i don’t use',40],['tutoring session',30],['cook instead of eating out',12]];
-const blank=()=>({id:'',mode:'earn',name:'',brand:'',coll:'',price:'',saved:'',url:'',color:COLORS[0][0],want:3,due:'',note:'',tasks:[],gTitle:'',gType:'steps',steps:[],target:'',unit:'days',daily:true,photo:''});
-const fromWish=w=>({id:w.id,mode:w.mode,name:w.name,brand:w.brand,coll:w.coll,price:w.price||'',saved:'',url:w.url,color:w.color,want:w.want,due:w.due,note:w.note,tasks:w.tasks,gTitle:w.goal.title,gType:w.goal.type,steps:w.goal.steps,target:w.goal.target,unit:w.goal.unit,daily:w.goal.daily,photo:w.photo});
+const blank=()=>({board:UI.board!=='all'?UI.board:'main',id:'',mode:S.set.bank.style==='afford'?'achieve':'earn',name:'',brand:'',coll:'',price:'',saved:'',url:'',color:COLORS[0][0],want:3,due:'',note:'',tasks:[],gTitle:'',gType:'steps',steps:[],target:'',unit:'days',daily:true,photo:''});
+const fromWish=w=>({board:bOf(w),id:w.id,mode:w.mode,name:w.name,brand:w.brand,coll:w.coll,price:w.price||'',saved:'',url:w.url,color:w.color,want:w.want,due:w.due,note:w.note,tasks:w.tasks,gTitle:w.goal.title,gType:w.goal.type,steps:w.goal.steps,target:w.goal.target,unit:w.goal.unit,daily:w.goal.daily,photo:w.photo});
 const taskRow=t=>`<div class="qrow" data-id="${esc(t.id||uid())}"><input class="in qL" autocapitalize="none" maxlength="60" placeholder="What you’ll do" aria-label="Task" value="${esc(t.label)}"><input class="in qV" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Earns" aria-label="Amount it earns" value="${t.value===''||t.value==null?'':esc(t.value)}"><button type="button" class="x qX" aria-label="Remove task">×</button></div>`;
 const stepRow=s=>`<div class="qrow s" data-id="${esc(s.id||uid())}" data-done="${num(s.done)}"><input class="in sL" autocapitalize="none" maxlength="80" placeholder="A’s on all midterms" aria-label="Milestone" value="${esc(s.label)}"><button type="button" class="x sX" aria-label="Remove milestone">×</button></div>`;
 const syncForm=()=>{
@@ -604,8 +650,8 @@ const pr=(sel,k,v)=>$$(sel+' button').forEach(b=>b.setAttribute('aria-pressed',S
 pr('#fMode','m',F.mode);pr('#fGType','g',F.gType);pr('#fWant','v',F.want);
 const hasM=F.mode!=='achieve',hasG=F.mode!=='earn';
 $('#fMoneyS').hidden=!hasM;$('#fGoalS').hidden=!hasG;$('#fSavedL').hidden=!hasM||!!F.id;
-$('#fPriceL').textContent=hasM?'Price':'Price, for reference';
-$('#fModeH').textContent={earn:'Save the full price through work you log.',achieve:'Hit the goal and it unlocks. The price is only for reference.',both:'Save the money and hit the goal. Both have to be done before it unlocks.'}[F.mode];
+$('#fPriceL').textContent='Price';
+const k=S.set.bank;$('#fModeH').textContent={earn:k.monthly>0?`With your ${money(k.monthly)} a month, wishwork shows how long it will take.`:'Set your monthly budget in your bank to see how long it will take.',achieve:bankOn()?`Your bank has ${money(k.bal)}. wishwork checks the price against it, and it comes out of your bank when you treat yourself.`:'Set up your bank so wishwork can check that you can cover it.',both:'Both have to be done before it unlocks.'}[F.mode];
 $('#fStepsW').hidden=F.gType!=='steps';$('#fCountW').hidden=F.gType!=='count';
 $('#fWantL').textContent=WANT[F.want];
 if(hasG&&F.gType==='steps'&&!$('#fSteps .qrow'))$('#fSteps').insertAdjacentHTML('beforeend',stepRow({label:''}));
@@ -615,6 +661,7 @@ d={...blank(),...d};F.id=d.id;F.mode=['earn','achieve','both'].includes(d.mode)?
 $('#fT').textContent=d.id?'Edit wish':'New wish';
 const v={fName:d.name,fBrand:d.brand,fColl:d.coll,fPrice:d.price,fSaved:d.saved,fUrl:d.url,fDue:d.due,fNote:d.note,fGTitle:d.gTitle,fTarget:d.target,fUnit:d.unit};
 for(const k in v)$('#'+k).value=v[k]??'';
+$('#fBoard').innerHTML=S.set.boards.map(b=>`<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');$('#fBoard').value=S.set.boards.some(b=>b.id===d.board)?d.board:'main';
 $('#fDaily').checked=!!d.daily;
 const c=COLORS.some(x=>x[0]===d.color)?d.color:COLORS[0][0];$$('#fColors input').forEach(x=>x.checked=x.value===c);
 $('#fTasks').innerHTML=(d.tasks||[]).map(taskRow).join('');$('#fSteps').innerHTML=(d.steps||[]).map(stepRow).join('');
@@ -622,7 +669,7 @@ $('#fSugg').innerHTML=SUGG().map((s,k)=>`<button type="button" data-sg="${k}">${
 $('#fLinkH').textContent=window.claude?'Paste a link and wishwork fills in what it can from the address.':'Paste a link from any store and wishwork fills in the name, price and photo when the store shares them.';$('#fErr').textContent='';F.photo=/^[A-Za-z0-9_-]{8,80}$/.test(d.photo||'')?d.photo:'';F.orig=(get(d.id)||{}).photo||'';F.fresh=[];F.saved=false;F.busy=false;$('#fPhotoH').textContent='A photo of the exact piece. Links fill this in for you.';syncPhoto();syncForm();
 const dl=$('#df');if(!dl.open)dl.showModal();$('#fName').focus();
 };
-const readForm=()=>({id:F.id,mode:F.mode,want:F.want,gType:F.gType,name:$('#fName').value,brand:$('#fBrand').value,coll:$('#fColl').value,price:$('#fPrice').value,saved:$('#fSaved').value,url:$('#fUrl').value,color:($('#fColors input:checked')||{}).value||COLORS[0][0],due:$('#fDue').value,note:$('#fNote').value,tasks:$$('#fTasks .qrow').map(r=>({id:r.dataset.id,label:r.querySelector('.qL').value,value:r.querySelector('.qV').value})),steps:$$('#fSteps .qrow').map(r=>({id:r.dataset.id,label:r.querySelector('.sL').value,done:num(r.dataset.done)})),gTitle:$('#fGTitle').value,target:$('#fTarget').value,unit:$('#fUnit').value,daily:$('#fDaily').checked,photo:F.photo});
+const readForm=()=>({board:$('#fBoard').value,id:F.id,mode:F.mode,want:F.want,gType:F.gType,name:$('#fName').value,brand:$('#fBrand').value,coll:$('#fColl').value,price:$('#fPrice').value,saved:$('#fSaved').value,url:$('#fUrl').value,color:($('#fColors input:checked')||{}).value||COLORS[0][0],due:$('#fDue').value,note:$('#fNote').value,tasks:$$('#fTasks .qrow').map(r=>({id:r.dataset.id,label:r.querySelector('.qL').value,value:r.querySelector('.qV').value})),steps:$$('#fSteps .qrow').map(r=>({id:r.dataset.id,label:r.querySelector('.sL').value,done:num(r.dataset.done)})),gTitle:$('#fGTitle').value,target:$('#fTarget').value,unit:$('#fUnit').value,daily:$('#fDaily').checked,photo:F.photo});
 $('#fForm').addEventListener('submit',e=>{
 e.preventDefault();const d=readForm(),err=[],name=d.name.trim(),price=r2(num(d.price)),hasM=d.mode!=='achieve',hasG=d.mode!=='earn';
 const tasks=d.tasks.filter(t=>t.label.trim()).map(t=>({id:t.id||uid(),label:t.label.trim(),value:Math.max(0,r2(num(t.value)))}));
@@ -635,11 +682,11 @@ if(hasG&&d.gType==='count'&&!(num(d.target)>=1))err.push('Set a target of at lea
 if(err.length){$('#fErr').textContent=err.join(' ');return}
 const old=get(d.id);let url=d.url.trim();if(url&&!/^https?:\/\//i.test(url))url='https://'+url;url=url.replace(/^http:\/\//i,'https://');
 let coll=d.coll.trim()||'Other';const same=[...S.wishes.map(w=>w.coll),...COLLS].find(c=>c.toLowerCase()===coll.toLowerCase());if(same)coll=same;
-const w=norm({...(old?ser(old):{}),id:old?old.id:uid(),name,brand:d.brand.trim(),coll,price:Math.max(0,price),url,color:d.color,want:d.want,due:d.due,note:d.note.trim(),mode:d.mode,tasks,created:old?old.created:Date.now(),status:old?old.status:'saving',log:old?old.log:(hasM&&num(d.saved)>0?[{id:uid(),t:Date.now(),amt:r2(num(d.saved)),label:'Already saved',k:'s'}]:[]),goal:{title:d.gTitle.trim(),type:d.gType,steps,target:Math.max(1,Math.round(num(d.target)||1)),unit:d.unit.trim()||'times',daily:d.daily,checks:old?old.goal.checks:[]},photo:F.photo});
+const w=norm({...(old?ser(old):{}),id:old?old.id:uid(),name,brand:d.brand.trim(),coll,price:Math.max(0,price),url,color:d.color,want:d.want,due:d.due,note:d.note.trim(),mode:d.mode,tasks,created:old?old.created:Date.now(),status:old?old.status:'saving',log:old?old.log:(hasM&&num(d.saved)>0?[{id:uid(),t:Date.now(),amt:r2(num(d.saved)),label:'Already saved',k:'s'}]:[]),goal:{title:d.gTitle.trim(),type:d.gType,steps,target:Math.max(1,Math.round(num(d.target)||1)),unit:d.unit.trim()||'times',daily:d.daily,checks:old?old.goal.checks:[]},photo:F.photo,board:S.set.boards.some(b=>b.id===d.board)?d.board:'main'});
 if(!old){UI.tab='active';UI.coll='all'}
-upsert(w);const drop=F.fresh.filter(x=>x!==F.photo);if(F.orig&&F.orig!==F.photo)drop.push(F.orig);drop.forEach(x=>S.assets&&S.assets.delete(x).catch(()=>{}));F.fresh=[];F.saved=true;$('#df').close();toast(old?'Saved.':`${name} pinned to your board.`);
+upsert(w);const drop=F.fresh.filter(x=>x!==F.photo);if(F.orig&&F.orig!==F.photo)drop.push(F.orig);drop.forEach(x=>S.assets&&S.assets.delete(x).catch(()=>{}));F.fresh=[];F.saved=true;$('#df').close();toast(old?'Saved.':`${name.toLowerCase()} pinned to ${S.set.boards.find(b=>b.id===w.board).name}.`);if(!old&&UI.board!=='all'&&UI.board!==w.board){UI.board=w.board;saveBoard();render()}
 });
-$('#dMoney').addEventListener('submit',e=>{e.preventDefault();const w=get(UI.detail),amt=r2(num($('#mAmt').value));if(!w)return;if(!(amt>0)){$('#mAmt').focus();return}const before=info(w).unlocked,en={id:uid(),t:Date.now(),amt,label:($('#mNote').value.trim().slice(0,80)||'added money').toLowerCase(),k:'m'},nw={...w,log:[...w.log,en]};$('#mAmt').value='';$('#mNote').value='';upsert(nw);after(nw,before,`+${money(amt)} toward ${w.name}.`,()=>{const c=get(w.id);if(c)upsert({...c,log:c.log.filter(x=>x.id!==en.id)})})});
+$('#dMoney').addEventListener('submit',e=>{e.preventDefault();const w=get(UI.detail),amt=r2(num($('#mAmt').value));if(!w)return;if(!(amt>0)){$('#mAmt').focus();return}const before=info(w).unlocked,en={id:uid(),t:Date.now(),amt,label:($('#mNote').value.trim().slice(0,80)||'added money').toLowerCase(),k:'m'},nw={...w,log:[...w.log,en]};const fromBank=$('#mFrom').checked&&!$('#mFromL').hidden;$('#mAmt').value='';$('#mNote').value='';$('#mFrom').checked=false;upsert(nw);const be=fromBank?bankMove(-amt,'moved to '+w.name):null;after(nw,before,`+${money(amt)} toward ${w.name}${fromBank?' from your bank':''}.`,()=>{const c=get(w.id);if(c)upsert({...c,log:c.log.filter(x=>x.id!==en.id)});if(be)bankUndo(be)})});
 const syncPhoto=()=>{const has=!!F.photo;$('#fPrev').innerHTML=has?`<img src="${esc(photoSrc(F.photo))}" alt="">`:'No photo';$('#fPhotoX').hidden=!has||F.busy;$('#fPhotoB').textContent=F.busy?'Uploading…':has?'Change photo':'Add a photo';$('#fPhotoB').disabled=!S.assets||F.busy;if(!S.assets&&S.ready)$('#fPhotoH').textContent='Photos can be added when this page is open while you’re signed in to Claude.'};
 const shrink=async f=>{try{const bm=await createImageBitmap(f),k=Math.min(1,1400/Math.max(bm.width,bm.height)),w=Math.round(bm.width*k),h=Math.round(bm.height*k),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(bm,0,0,w,h);if(bm.close)bm.close();const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));if(b)return b}catch(e){}return['image/jpeg','image/png','image/webp','image/gif'].includes(f.type)?f:null};
 $('#fPhoto').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!S.assets)return;F.busy=true;syncPhoto();$('#fPhotoH').textContent='Uploading your photo…';
@@ -817,8 +864,29 @@ const openBrands=()=>{renderBrands();$('#dbr').showModal();$('#brQ').focus()};
 $('#brQ').addEventListener('input',renderBrands);
 $('#brQ').addEventListener('paste',e=>{const t=(e.clipboardData||{}).getData?e.clipboardData.getData('text'):'';if(/^\s*https?:\/\//i.test(t)){e.preventDefault();$('#dbr').close();addFromLink(t)}});
 $('#brandList').innerHTML=BRANDS.map(b=>`<option value="${esc(b.n)}">`).join('');
-const openSettings=()=>{$('#bkS').hidden=!(S.mode==='local'&&S.idb);$('#bkH').textContent='';$('#sRate').value=S.set.rate;$('#sCool').value=S.set.cool;$('#sCur').value=S.set.cur;$('#ds').showModal()};
-$('#sForm').addEventListener('submit',e=>{e.preventDefault();S.set=normSet({...S.set,rate:$('#sRate').value,cool:$('#sCool').value,cur:$('#sCur').value});putSet();$('#ds').close();toast('Settings saved.')});
+const saveBoard=()=>{try{localStorage.setItem('wishwork.board',UI.board)}catch(e){}};
+const renderBoards=()=>{const el=$('#boards');if(!S.ready){el.innerHTML='';return}if(UI.board!=='all'&&!S.set.boards.some(b=>b.id===UI.board))UI.board='all';const cnt=id=>S.wishes.filter(w=>w.status!=='released'&&(id==='all'||bOf(w)===id)).length;
+el.innerHTML=`<div class="wrap brow"><span class="bl">boards</span><div class="tabs">${[{id:'all',name:'all boards'},...S.set.boards].map(b=>`<button class="tab" type="button" data-board="${esc(b.id)}" aria-pressed="${UI.board===b.id}">${esc(b.name)}<small>${cnt(b.id)}</small></button>`).join('')}<button class="tab add" type="button" id="bNew">+ new board</button></div>${UI.board!=='all'?'<button class="link" type="button" id="bEdit">edit</button>':''}</div>`};
+const BSUGG=['after graduation','first job','dream trip','new apartment','birthday','self care'];
+const newBoard=()=>{ask('New board',`<label class="f">Board name<input class="in lc" id="nbName" maxlength="40" autocapitalize="none" placeholder="after graduation"></label><div class="sugg">${BSUGG.map(x=>`<button type="button" data-nb="${esc(x)}">${esc(x)}</button>`).join('')}</div><p class="hint">Group wishes by what they’re for, like your first job, a trip, or moving out.</p>`,[{label:'Cancel'},{label:'Create board',pri:1,fn:()=>{const n=$('#nbName').value.trim().toLowerCase();if(!n){$('#nbName').focus();return false}const id='b'+uid();S.set={...S.set,boards:[...S.set.boards,{id,name:n.slice(0,40)}]};UI.board=id;saveBoard();putSet();toast(`${n} board created.`)}}]);setTimeout(()=>$('#nbName')&&$('#nbName').focus(),30)};
+const editBoard=()=>{const b=S.set.boards.find(x=>x.id===UI.board);if(!b)return;const n=S.wishes.filter(w=>bOf(w)===b.id).length;
+ask('Edit board',`<label class="f">Board name<input class="in lc" id="nbName" maxlength="40" autocapitalize="none" value="${esc(b.name)}"></label>`,[...(b.id!=='main'?[{label:'Delete board',fn:()=>{ask('Delete this board?',`<p class="pace">${esc(b.name)} will be removed.${n?` Its ${n===1?'wish moves':n+' wishes move'} to ${esc(S.set.boards[0].name)}.`:''}</p>`,[{label:'Keep it'},{label:'Delete board',pri:1,fn:()=>{S.wishes.filter(w=>bOf(w)===b.id).forEach(w=>upsert({...w,board:'main'}));S.set={...S.set,boards:S.set.boards.filter(x=>x.id!==b.id)};UI.board='all';saveBoard();putSet();toast('Board deleted.')}}]);return false}}]:[]),{label:'Cancel'},{label:'Save',pri:1,fn:()=>{const v=$('#nbName').value.trim().toLowerCase();if(!v){$('#nbName').focus();return false}S.set={...S.set,boards:S.set.boards.map(x=>x.id===b.id?{...x,name:v.slice(0,40)}:x)};putSet()}}])};
+const bankMove=(amt,label)=>{const k=S.set.bank,e={id:uid(),t:Date.now(),amt:r2(amt),label:String(label||'').toLowerCase().slice(0,60)};S.set={...S.set,bank:{...k,bal:r2(k.bal+amt),log:[...k.log,e].slice(-200)}};putSet();if($('#dbk').open)renderBank();return e};
+const bankUndo=e=>{const k=S.set.bank;if(!k.log.some(x=>x.id===e.id))return;S.set={...S.set,bank:{...k,bal:r2(k.bal-e.amt),log:k.log.filter(x=>x.id!==e.id)}};putSet();if($('#dbk').open)renderBank()};
+const renderBank=()=>{const k=S.set.bank;$('#kBal').textContent=money(k.bal);if(document.activeElement!==$('#kMonthly'))$('#kMonthly').value=k.monthly||'';if(document.activeElement!==$('#kRate'))$('#kRate').value=S.set.rate||'';
+$$('#kStyle button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.st===k.style)));
+const act=S.wishes.filter(w=>w.status==='saving').map(w=>[w,info(w)]);const goals=act.filter(([w,i])=>w.mode==='achieve'&&i.p>0).sort((a,b)=>b[0].want-a[0].want);const saves=act.filter(([,i])=>i.hasM&&!i.mDone);
+let h='';if(goals.length){const cm=cover();let cov=0;goals.sort((a,b)=>(b[0].want-a[0].want)||(a[0].created-b[0].created));const rows=goals.map(([w,i])=>{const sh=cm[w.id]||0,ok=!sh;if(ok)cov++;return`<div class="prow"><b>${esc(w.name)}</b><i class="${ok?'ok':''}">${ok?'covered':esc(money(sh))+' short'}</i><span>${esc(money(i.p))} · ${esc(w.goal.title||'goal')}</span></div>`}).join('');h+=`<section class="sec"><h3>goal wishes</h3><p class="mute">Your bank covers ${cov} of ${goals.length}, most wanted first.</p><div>${rows}</div></section>`}
+if(saves.length){const left=saves.reduce((a,[,i])=>a+i.left,0);h+=`<section class="sec"><h3>saving up</h3><p class="mute">${esc(money(left))} still to save across ${plural(saves.length,'wish').replace(/wishs$/,'wishes')}.${k.monthly>0?` With ${esc(money(k.monthly))} a month, that’s about ${plural(Math.ceil(left/k.monthly),'month')}.`:' Add a monthly amount above to see how long it will take.'}</p></section>`}
+$('#kPlan').innerHTML=h;
+const lg=k.log.slice().reverse().slice(0,12);$('#kLog').innerHTML=lg.length?`<section class="sec"><h3>activity</h3><div>${lg.map(e=>`<div class="lg"><span class="d">${esc(sd(e.t))}</span><span>${esc(e.label||(e.amt>0?'added':'taken out'))}</span><b>${e.amt>0?'+':''}${esc(money(e.amt))}</b><span></span></div>`).join('')}</div></section>`:''};
+const openBank=()=>{renderBank();$('#dbk').showModal()};
+const kMove=dir=>{const amt=r2(num($('#kAmt').value));if(!(amt>0)){$('#kAmt').focus();return}const e=bankMove(dir*amt,$('#kNote').value.trim()||(dir>0?'added':'taken out'));$('#kAmt').value='';$('#kNote').value='';render();toast(`${dir>0?'Added':'Took out'} ${money(amt)}.`,()=>{bankUndo(e);render()})};
+$('#kMove').addEventListener('submit',e=>{e.preventDefault();kMove(1)});
+$('#kMonthly').addEventListener('change',()=>{S.set={...S.set,bank:{...S.set.bank,monthly:Math.max(0,r2(num($('#kMonthly').value)))}};putSet();renderBank()});
+$('#kRate').addEventListener('change',()=>{S.set={...S.set,rate:Math.max(0,num($('#kRate').value))};putSet();renderBank()});
+const openSettings=()=>{$('#bkS').hidden=!(S.mode==='local'&&S.idb);$('#bkH').textContent='';$('#sCool').value=S.set.cool;$('#sCur').value=S.set.cur;$('#ds').showModal()};
+$('#sForm').addEventListener('submit',e=>{e.preventDefault();S.set=normSet({...S.set,cool:$('#sCool').value,cur:$('#sCur').value});putSet();$('#ds').close();toast('Settings saved.')});
 
 const examples=()=>{const now=Date.now(),ago=n=>now-n*DAY,fut=n=>{const x=today0();x.setDate(x.getDate()+n);return ymd(x)},T=(label,value)=>({id:uid(),label,value}),L=(n,amt,label,k='q')=>({id:uid(),t:ago(n),amt,label,k}),St=(label,n)=>({id:uid(),label,done:n==null?0:ago(n)});
 return[
@@ -851,6 +919,10 @@ if(ds.step){const[a,b]=ds.step.split('|');step(a,b);return}
 if(ds.rm){const[a,b]=ds.rm.split('|');rmLog(a,b);return}
 if(ds.tab){UI.tab=ds.tab;UI.coll='all';render();return}
 if(ds.brcat){brCat=ds.brcat;renderBrands();return}
+if(ds.board!==undefined){UI.board=ds.board;UI.coll='all';saveBoard();render();return}
+if('bank' in ds){openBank();return}
+if(ds.nb){$('#nbName').value=ds.nb;return}
+if(ds.st){S.set={...S.set,bank:{...S.set.bank,style:ds.st}};putSet();renderBank();return}
 if(ds.coll!==undefined){UI.coll=ds.coll;render();return}
 if(ds.act){act(ds.act);return}
 if(ds.m){F.mode=ds.m;syncForm();return}
@@ -864,6 +936,10 @@ else if(t.id==='fPhotoB')$('#fPhoto').click();
 else if(t.id==='fPhotoX'){F.photo='';syncPhoto();$('#fPhotoH').textContent='Photo removed. Save the wish to confirm.'}
 else if(t.id==='fFill')fillFromForm();
 else if(t.id==='brBtn')openBrands();
+else if(t.id==='bankBtn')openBank();
+else if(t.id==='kTake')kMove(-1);
+else if(t.id==='bNew')newBoard();
+else if(t.id==='bEdit')editBoard();
 else if(t.id==='sampleBtn')loadExamples();
 else if(t.id==='wGo')$('#dw').close();
 else if(t.id==='wEx'){$('#dw').close();loadExamples()}
@@ -878,7 +954,7 @@ const renderSearch=()=>{const box=$('#sres'),q=$('#q').value.trim();if(!q){box.h
 if(url){box.innerHTML=`<button class="sri" type="button" id="srPin"><b>pin this link</b><span>${esc(url.replace(/^https?:\/\/(www\.)?/,'').slice(0,60))}</span><i>pin it</i></button>`;box.hidden=false;return}
 const ws=S.wishes.filter(w=>fold([w.name,w.brand,w.coll,w.note,w.goal.title].join(' ')).includes(fq)).slice(0,5);
 const bs=BRANDS.filter(b=>fold(b.n).includes(fq)||fq.includes(fold(b.n))&&fold(b.n).length>3).slice(0,6);
-if(ws.length)h+='<div class="srh">on your board</div>'+ws.map(w=>`<button class="sri" type="button" data-open="${esc(w.id)}"><b>${esc(w.name)}</b><span>${esc([w.brand,w.price?money(w.price):'',w.coll].filter(Boolean).join(' · '))}</span><i>open</i></button>`).join('');
+if(ws.length)h+='<div class="srh">on your board</div>'+ws.map(w=>`<button class="sri" type="button" data-open="${esc(w.id)}"><b>${esc(w.name)}</b><span>${esc([w.brand,w.price?money(w.price):'',S.set.boards.length>1?S.set.boards.find(b=>b.id===bOf(w)).name:w.coll].filter(Boolean).join(' · '))}</span><i>open</i></button>`).join('');
 if(bs.length){h+='<div class="srh">brands</div>';h+=bs.map(b=>{const rest=fold(q).replace(fold(b.n),'').trim();const href=rest?(b.d?gq('site:'+b.d+' '+rest):gq(b.n+' '+rest)):(b.d?'https://www.'+b.d:gq(b.n+' official site'));return`<a class="sri" href="${esc(href)}" target="_blank" rel="noopener"><b>${esc(b.n)}</b><span>${esc(rest?'search '+b.n+' for “'+rest+'”':b.c.map(c=>c==='fashion'?'bags & fashion':c).join(' · '))}</span><i>${rest?'search':'visit'}</i></a>`}).join('')}
 h+=`<div class="srh">products</div><a class="sri" href="${esc(shopUrl(q))}" target="_blank" rel="noopener"><b>search every store for “${esc(lq)}”</b><span>find it, copy its link, then paste it here to pin it</span><i>search</i></a>`;
 h+=`<button class="sri" type="button" id="srDir"><b>open the brand directory</b><span>browse ${BRANDS.length} brands and stores</span><i>browse</i></button>`;
@@ -915,9 +991,9 @@ S.mode='db';renderFoot();
 col.onSnapshot(onSnap,()=>{clearTimeout(timer);S.ready=true;S.note='Your saved wishes can’t be reached right now.';render()});
 };
 const start=data=>{
-data=data||{};if(data.tab)UI.tab=data.tab;if(data.coll)UI.coll=data.coll;if(data.sort&&SORT[data.sort])UI.sort=data.sort;if(data.q)UI.q=data.q;
+data=data||{};if(data.board)UI.board=data.board;if(data.tab)UI.tab=data.tab;if(data.coll)UI.coll=data.coll;if(data.sort&&SORT[data.sort])UI.sort=data.sort;if(data.q)UI.q=data.q;
 $('#q').value=UI.q;$('#sort').value=UI.sort;render();
-window.claude?.hot?.snapshot?.(()=>({tab:UI.tab,coll:UI.coll,sort:UI.sort,q:UI.q,detail:$('#dd').open?UI.detail:'',draft:$('#df').open?readForm():null}));
+window.claude?.hot?.snapshot?.(()=>({board:UI.board,tab:UI.tab,coll:UI.coll,sort:UI.sort,q:UI.q,detail:$('#dd').open?UI.detail:'',draft:$('#df').open?readForm():null}));
 if(data.draft)openForm(data.draft);else if(data.detail)openDetail(data.detail);
 connect();
 if(!window.claude&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});

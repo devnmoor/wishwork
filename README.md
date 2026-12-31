@@ -8,13 +8,28 @@ A vision board you earn. Paste a link to anything you want, decide what it takes
 
 ## How it works
 
-Every wish unlocks in one of three ways:
+Every wish asks one question: how will you get it?
 
-- **Earn it.** Set a price and the tasks that earn toward it, such as an extra shift hour or a no-spend weekend. Each time you log a task, its amount goes toward the wish.
-- **Achieve it.** Tie the wish to a goal. Use milestones for goals with steps (for example, all A's next semester), or a count for habits you build up (for example, 24 workouts, one check-in a day).
-- **Both.** For the biggest pieces: earn the full price and hit the goal before it unlocks.
+- **Save up for it.** You don't have the money yet. Set the price and the tasks that earn toward it, such as an extra shift or a no-spend weekend, then log work and savings until you've earned the full price.
+- **Earn it with a goal.** You can already afford it, but you only buy it once you hit a goal. Use milestones for goals with steps (for example, all A's next semester), or a count for habits (for example, 24 workouts, one check-in a day).
+- **Both.** For the biggest pieces: save the money and hit the goal before it unlocks.
 
 When a wish reaches 100%, it unlocks.
+
+## Boards
+
+Group wishes by what they're for. Start with "my board" and add more, such as after graduation (rent, a work bag, a coat you'll wear every day), a dream trip, or a new apartment. Switch boards from the row under the top bar, or choose "all boards" to see everything. Each board has its own focus wish and stats. Rename or delete a board with "edit"; deleting a board moves its wishes to "my board".
+
+## Bank
+
+The bank tells wishwork about your money so it can plan with you. It doesn't connect to a real bank account; you type the numbers in, and they stay on your device.
+
+- **Balance:** what you've set aside for wishes. Add money or take it out.
+- **Monthly budget:** what you can put toward wishes each month. Save-up wishes show how many months they'll take.
+- **Hourly rate:** used to show prices as hours of work.
+- **Which sounds most like you:** "I save up for most things", "I can usually afford it" or "a mix of both". This sets which choice new wishes start with.
+
+Goal wishes show whether your bank covers them, counting your most wanted first. When you add money to a save-up wish you can take it from your bank, and treating yourself to a goal wish takes its price out of your bank.
 
 ## Add a wish from a link
 
@@ -29,6 +44,8 @@ All wish text is saved in lowercase.
 - Paste a product link to fill in the name, brand, price and photo automatically
 - Vision board of photo cards, filtered by collection (bags, jewelry, travel and your own)
 - Your focus wish shown large, with hours of work left, pace toward a target date and one-tap logging
+- Separate boards for different plans, such as after graduation or a trip
+- A bank for your balance, monthly budget and hourly rate, so wishwork can plan with you
 - Price shown as hours of work at your hourly rate
 - Cooling-off period before you can treat yourself to a newly added wish
 - Let a wish go, and move what you earned to another one
