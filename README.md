@@ -76,6 +76,16 @@ All wish text is saved in lowercase.
 
 ## Features
 
+- Drag and drop to arrange your board (press and hold on a phone), drag onto another board or into another collection
+- Remove, make bigger or favorite any piece right on the board; drop a photo file onto a piece to set it
+- Grid or list view, duplicate, and a recently deleted list that keeps pieces for 30 days
+- Filters for status, collection, tags and price range; sort by your own order, closeness, priority, date, price or A to Z
+- Board descriptions, budgets, dates, cover photos and archiving; tags on any piece
+- Sold out and back in stock tracking, broken link checks, store ratings, compare prices, share a single piece
+- Reminders for board dates, occasions, target dates and your own dates, plus "still want it?" check-ins
+- Insights: wishlist value, totals by collection, treat spending, a yearly treat budget, savings from price drops and a year in review
+- Themes (champagne, blush, rosé, sage and a noir dark theme you choose yourself) and a larger text option
+- Download everything as a spreadsheet, set your display name, or delete your account
 - Share a board with a link, with gift reservations, surprise mode and occasions
 - Browser extension with a wishwork button next to the cart, plus iPhone and Android sharing
 - Size, color or style, and quantity for each wish
