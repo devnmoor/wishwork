@@ -208,6 +208,12 @@ a.btn.pri{color:var(--onbtn)}
 .gi .gph .ge{position:absolute;inset:0;display:grid;place-items:center;color:var(--hair)}
 .gi .gph .ge svg{width:44px;height:44px}
 .shempty{max-width:640px;margin:10vh auto;text-align:center;display:grid;gap:12px;justify-items:center}
+.anyc{display:grid;gap:8px;padding:16px 18px;border:1px solid var(--line);border-radius:18px}
+.anyc h3{margin:0;font-size:18px}
+.anyc ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.anyc p{margin:0}
+.anyc code{font-size:14px;background:var(--soft);padding:2px 6px;border-radius:6px;word-break:break-all}
+.anyc a{color:var(--gold);font-weight:700}
 .vh{display:grid;gap:6px;margin-bottom:clamp(20px,3vw,32px)}
 .vh h1{font-size:clamp(30px,4vw,44px)}
 .vh .mute{max-width:62ch}
@@ -381,7 +387,7 @@ button.prow:hover b{color:var(--gold)}
 </div>
 </div></div></section>
 <section class="view" id="vBrands" aria-label="Brands" hidden><div class="band gut"><div class="wrap">
-<div class="vh"><h1 class="scr">Brands</h1><p class="mute">Find something you love, copy its link, then paste it anywhere in wishwork and it’s pinned.</p></div>
+<div class="vh"><h1 class="scr">Brands</h1><p class="mute">Find something you love, copy its link, then paste it anywhere in wishwork and it’s pinned.</p><div><button type="button" class="btn" id="anyBtn" data-any hidden>Add from any store, on any device</button></div></div>
 <input class="in" id="brQ" type="search" placeholder="search brands or products" aria-label="Search brands or products" autocomplete="off" autocapitalize="none">
 <div class="tabs chips" id="brCats" role="group" aria-label="Brand categories"></div>
 <div id="brProd"></div>
@@ -537,6 +543,7 @@ textarea.in{min-height:76px;resize:vertical}
 <div class="db">
 <div class="f"><label class="f" for="sCool">Cooling-off period, in days</label><input class="in" id="sCool" type="number" inputmode="numeric" min="0" max="90" step="1"><p class="hint">A new wish has to wait this long before you can treat yourself, so you only buy what you still want.</p></div>
 <div class="f" id="sAcct" hidden><span>Account</span><p class="hint" id="sAcctH"></p><div><button type="button" class="btn" id="sAcctB">Sign in</button></div></div>
+<div class="f" id="sAnyW" hidden><span>Add from anywhere</span><p class="hint">A wishwork button next to the cart on store sites, and Add to wishwork in your phone’s Share menu.</p><div><button type="button" class="btn" data-any>Set it up</button></div></div>
 <div class="f" id="sPricesW"><span>Price checks</span><label class="chk"><input type="checkbox" id="sPrices"> Check prices on wishes with a link, about once a day</label><p class="hint">wishwork updates the price when the store changes it and tells you when it drops.</p></div>
 <div class="f" id="bkS" hidden><span>Backup</span><p class="hint">Your board is saved on this device. Download a backup to keep it safe or to move it to another phone or computer.</p><div class="quick"><button type="button" class="btn" id="bkDown">Download a backup</button><button type="button" class="btn" id="bkUp">Restore from a backup</button><input type="file" id="bkFile" accept="application/json,.json" hidden aria-label="Choose a backup file"></div><p class="hint" id="bkH" aria-live="polite"></p></div>
 <div class="f"><span>Share your list</span><div><button type="button" class="btn" id="copyBtn">copy my list</button></div></div>
@@ -550,6 +557,11 @@ textarea.in{min-height:76px;resize:vertical}
 <div class="dh"><h2 class="scr" id="shT">Share this board</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
 <div class="db" id="shB"></div>
 <div class="df" id="shA"></div>
+</dialog>
+<dialog id="dany" aria-labelledby="anyT">
+<div class="dh"><h2 class="scr" id="anyT">Add from anywhere</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+<div class="db" id="anyB"></div>
+<div class="df"><button type="button" class="btn pri" data-close>Done</button></div>
 </dialog>
 <dialog id="da" aria-labelledby="aT">
 <div class="dh"><h2 class="scr" id="aT">Your account</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
@@ -590,6 +602,7 @@ const DAY=864e5;
 const S={assets:null,wishes:[],set:{rate:20,cool:7,cur:'$',focus:'',bank:{bal:0,monthly:0,style:'mix',log:[],auto:{on:false,amt:0,freq:'2week',next:'',anc:0},fund:true},boards:[{id:'main',name:'my board'}],prices:true,shares:{}},mode:'loading',ready:false,sure:false,note:''};
 const UI={grp:(()=>{try{return localStorage.getItem('wishwork.grp')||'coll'}catch(e){return'coll'}})(),view:'today',tab:'active',coll:'all',sort:'close',q:'',detail:'',board:(()=>{try{return localStorage.getItem('wishwork.board')||'all'}catch(e){return'all'}})()};
 const F={board:'',lp:0,id:'',mode:'earn',want:3,gType:'steps',photo:'',orig:'',fresh:[],saved:false,busy:false};
+const FROMEXT=(()=>{try{return new URLSearchParams(location.search).get('from')==='ext'}catch(e){return false}})();
 const SHARED=(()=>{try{const q=new URLSearchParams(location.search);const v=q.get('url')||q.get('text')||q.get('title')||'';if(v&&(q.has('url')||q.has('text'))){history.replaceState(null,'',location.pathname+location.hash);return v}}catch(e){}return''})();
 let col=null,timer=0,downT=null,tt=0,bn=0,ETA={};
 
@@ -944,7 +957,8 @@ const mode=S.set.bank.style==='afford'?'achieve':'earn',board=bid,now=Date.now()
 const w=norm({id:uid(),name:p.name||p.host||'new wish',brand:p.brand,coll:p.coll||'other',price:p.price||0,url,photo:p.photo,mode,board,want:3,created:now,status:'saving',color:COLORS[0][0],chk:{t:p.price?now:0,p:p.price||0}});
 UI.tab='active';UI.coll='all';upsert(w);const f=autoFund();if(f.msg)render();
 const miss=[!p.price&&'price',!p.photo&&S.mode!=='db'&&'photo'].filter(Boolean);
-toast(`Pinned ${w.name}${p.price?' · '+money(p.price):''} to ${(S.set.boards.find(b=>b.id===board)||{name:'your board'}).name}.`+(f.msg?' '+f.msg:'')+(miss.length?` Add the ${listOf(miss)} when you can.`:'')+(mode==='achieve'?' Set the goal that unlocks it.':''),()=>{undoFund(f.moves);const c=get(w.id);if(c){remove(c.id);if(c.photo&&S.assets)S.assets.delete(c.photo).catch(()=>{})}},{label:'Edit',fn:()=>{const c=get(w.id);if(c)openForm(fromWish(c))}})};
+if(FROMEXT&&!closeArmed){closeArmed=true;setTimeout(()=>{if(!$$('dialog[open]').length)window.close()},4500)}
+toast(`Pinned ${w.name}${p.price?' · '+money(p.price):''} to ${(S.set.boards.find(b=>b.id===board)||{name:'your board'}).name}.`+(FROMEXT?' This window closes in a moment.':'')+(f.msg?' '+f.msg:'')+(miss.length?` Add the ${listOf(miss)} when you can.`:'')+(mode==='achieve'?' Set the goal that unlocks it.':''),()=>{undoFund(f.moves);const c=get(w.id);if(c){remove(c.id);if(c.photo&&S.assets)S.assets.delete(c.photo).catch(()=>{})}},{label:'Edit',fn:()=>{const c=get(w.id);if(c)openForm(fromWish(c))}})};
 const fillFromForm=async()=>{const url=findUrl($('#fUrl').value);if(!url){$('#fLinkH').textContent='Paste a link that starts with https://';return}if(linkBusy)return;setBusy(true);$('#fLinkH').textContent='Reading the page…';
 const p=await fetchProduct(url);setBusy(false);if(!$('#df').open){if(p.photo&&S.assets)S.assets.delete(p.photo).catch(()=>{});return}
 if(p.price)F.lp=p.price;$('#fUrl').value=p.url;if(!$('#fName').value.trim())$('#fName').value=p.name||'';if(!$('#fBrand').value.trim())$('#fBrand').value=p.brand||'';if(!num($('#fPrice').value)&&p.price)$('#fPrice').value=p.price;if(!$('#fColl').value.trim())$('#fColl').value=p.coll||'';
@@ -1138,7 +1152,12 @@ const go=v=>{if(!VIEWS.includes(v))return;const same=v===UI.view;UI.view=v;if(!s
 window.addEventListener('popstate',()=>{UI.view=hashView()||'today';showView();render()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){runAuto();priceCheck()}});
 setInterval(()=>{runAuto()},36e5);
-const openSettings=()=>{const on=!!FBC&&!window.claude;$('#sAcct').hidden=!on;if(on){$('#sAcctH').textContent=CLOUD.user?`Signed in as ${CLOUD.user.email||CLOUD.user.displayName}. Your board syncs to every device where you sign in.`:'Sign in with Google to keep your board on every phone and computer.';$('#sAcctB').textContent=CLOUD.user?'Manage account':'Sign in with Google'}$('#sPricesW').hidden=!!window.claude;$('#sPrices').checked=S.set.prices;$('#bkS').hidden=!(S.mode==='local'&&S.idb);$('#bkH').textContent='';$('#sCool').value=S.set.cool;$('#sCur').value=S.set.cur;$('#ds').showModal()};
+const openAny=()=>{const base=location.origin+location.pathname;$('#anyB').innerHTML=`<p class="pace">Save a piece the moment you find it, from any store, on any device.</p>
+<section class="anyc"><h3>On a computer</h3><p>Get the wishwork button for Chrome, Edge, Brave, Arc or Firefox. On product pages it sits right next to the store’s cart, and one tap pins the piece to your board. You can also click the wishwork icon in your toolbar, or right-click any page or link.</p><ol><li><a href="wishwork-extension.zip" download>Download the extension</a> and unzip it.</li><li>Open <code>chrome://extensions</code> (or <code>edge://extensions</code>) and turn on Developer mode.</li><li>Click Load unpacked and choose the unzipped wishwork-extension folder.</li></ol><p class="hint">Firefox: open <code>about:debugging</code>, choose This Firefox, then Load Temporary Add-on, and pick manifest.json.</p></section>
+<section class="anyc"><h3>On iPhone or iPad</h3><p>Add “Add to wishwork” to Safari’s Share menu with the free Shortcuts app:</p><ol><li>Open Shortcuts, tap +, and name the shortcut Add to wishwork.</li><li>Tap the ⓘ button, turn on Show in Share Sheet, then tap Done.</li><li>Add the action URL Encode. It uses the Shortcut Input.</li><li>Add the action Text, type <code>${esc(base)}?url=</code> and insert the URL Encoded Text variable right after it.</li><li>Add the action Open URLs.</li></ol><p class="hint">Now on any store page, tap Share, then Add to wishwork. Sign in to wishwork so everything you save shows up on all your devices.</p></section>
+<section class="anyc"><h3>On Android</h3><ol><li>Open wishwork in Chrome, tap the menu, then Install app or Add to Home screen.</li><li>On any store page or shopping app, tap Share and choose wishwork.</li></ol></section>
+<section class="anyc"><h3>Anywhere</h3><p>Copy a product link and paste it anywhere in wishwork. It’s pinned right away.</p></section>`;$('#dany').showModal()};
+const openSettings=()=>{$('#sAnyW').hidden=!!window.claude;const on=!!FBC&&!window.claude;$('#sAcct').hidden=!on;if(on){$('#sAcctH').textContent=CLOUD.user?`Signed in as ${CLOUD.user.email||CLOUD.user.displayName}. Your board syncs to every device where you sign in.`:'Sign in with Google to keep your board on every phone and computer.';$('#sAcctB').textContent=CLOUD.user?'Manage account':'Sign in with Google'}$('#sPricesW').hidden=!!window.claude;$('#sPrices').checked=S.set.prices;$('#bkS').hidden=!(S.mode==='local'&&S.idb);$('#bkH').textContent='';$('#sCool').value=S.set.cool;$('#sCur').value=S.set.cur;$('#ds').showModal()};
 $('#sForm').addEventListener('submit',e=>{e.preventDefault();S.set=normSet({...S.set,cool:$('#sCool').value,cur:$('#sCur').value,prices:$('#sPrices').checked});putSet();$('#ds').close();toast('Settings saved.');priceCheck()});
 
 const examples=()=>{const now=Date.now(),ago=n=>now-n*DAY,fut=n=>{const x=today0();x.setDate(x.getDate()+n);return ymd(x)},T=(label,value)=>({id:uid(),label,value}),L=(n,amt,label,k='q')=>({id:uid(),t:ago(n),amt,label,k}),St=(label,n)=>({id:uid(),label,done:n==null?0:ago(n)});
@@ -1163,6 +1182,7 @@ if(e.target.tagName==='DIALOG'&&downT===e.target){e.target.close();return}
 const t=e.target.closest('button');if(!t)return;const ds=t.dataset;
 if('close' in ds){t.closest('dialog').close();return}
 if(ds.go){go(ds.go);return}
+if('any' in ds){if($('#ds').open)$('#ds').close();openAny();return}
 if(ds.res){gReserve(ds.res);return}
 if(ds.unres){gUnreserve(ds.unres);return}
 if(ds.fb){F.board=ds.fb;renderFB();return}
@@ -1339,14 +1359,16 @@ const gUnreserve=cid=>ask('Undo your reservation?','<p class="pace">Others will 
 const startSharePage=async()=>{document.body.classList.add('sharing');$('#vShare').hidden=false;renderSharePage();try{await fbLoad();const u=await authUser();if(u)G.me=u.uid;const fs=CLOUD.fs;
 fs.onSnapshot(fs.doc(CLOUD.db,'shares',SID),sn=>{G.doc=sn&&sn.exists()?sn.data():false;renderSharePage()},()=>{G.doc=false;renderSharePage()});
 fs.onSnapshot(fs.collection(CLOUD.db,'shares',SID,'claims'),sn=>{G.claims=sn.docs.map(d=>({id:d.id,...d.data()}));renderSharePage()},()=>{})}catch(e){G.doc=false;renderSharePage()}};
-const onSnap=snap=>{const ws=[];let st=null;snap.docs.forEach(d=>{const v=d.data();if(!v)return;if(d.id==='settings')st=v;else if(v.kind==='wish')ws.push(norm({...v,id:d.id}))});S.wishes=ws;if(st)S.set=normSet(st);S.ready=true;if(!snap.metadata.fromCache){const first=!S.sure;S.sure=true;clearTimeout(timer);S.note='';render();if(first){maybeWelcome();runAuto()}queueShare();syncClaims();return}render()};
+const onSnap=snap=>{const ws=[];let st=null;snap.docs.forEach(d=>{const v=d.data();if(!v)return;if(d.id==='settings')st=v;else if(v.kind==='wish')ws.push(norm({...v,id:d.id}))});S.wishes=ws;if(st)S.set=normSet(st);S.ready=true;if(!snap.metadata.fromCache){const first=!S.sure;S.sure=true;clearTimeout(timer);S.note='';render();if(first){if(!handleShared())maybeWelcome();runAuto()}queueShare();syncClaims();return}render()};
 const loadIDB=async()=>{const ws=await IDB.all('wishes');S.wishes=(ws||[]).map(norm);const st=await IDB.get('meta','settings');if(st)S.set=normSet(st);for(const k of Object.keys(purl)){URL.revokeObjectURL(purl[k]);delete purl[k]}const ks=await IDB.keys('photos');for(const k of ks){const b=await IDB.get('photos',k);if(b)purl[k]=URL.createObjectURL(b)}};
 const useLocal=async()=>{S.mode='local';clearTimeout(timer);
 try{await IDB.open();
 try{const old=JSON.parse(localStorage.getItem(LK)||'null');if(old&&Array.isArray(old.wishes)){for(const w of old.wishes)if(w&&w.id)await IDB.put('wishes',String(w.id),w);if(old.set)await IDB.put('meta','settings',old.set);localStorage.removeItem(LK)}}catch(e){}
 await loadIDB();S.idb=true;S.assets=LOCALPH}
 catch(e){S.idb=false;try{const d=JSON.parse(localStorage.getItem(LK)||'{}');S.wishes=(d.wishes||[]).map(norm);if(d.set)S.set=normSet(d.set)}catch(e2){}}
-S.ready=S.sure=true;S.note='';render();runAuto();setTimeout(()=>priceCheck(),5000);if(SHARED&&findUrl(SHARED)){if(!S.set.welcomed){S.set={...S.set,welcomed:true};putSet()}addFromLink(SHARED)}else maybeWelcome()};
+S.ready=S.sure=true;S.note='';render();runAuto();setTimeout(()=>priceCheck(),5000);if(!handleShared())maybeWelcome()};
+let sharedDone=false,closeArmed=false;
+const handleShared=()=>{if(sharedDone||!SHARED||!findUrl(SHARED))return false;sharedDone=true;lsSet('wishwork.welcomed','1');if(!S.set.welcomed){S.set={...S.set,welcomed:true};putSet()}addFromLink(SHARED);return true};
 const maybeWelcome=()=>{if(S.sure&&!S.set.welcomed&&!lsGet('wishwork.welcomed')&&!CLOUD.fresh&&!$$('dialog[open]').length){$('#wSign').hidden=!FBC||!!window.claude;$('#dw').showModal()}};
 const connect=async()=>{
 if(!window.claude||!window.claude.use){if(FBC&&lsGet('wishwork.cloud'))startCloud();else useLocal();return}
@@ -1363,7 +1385,7 @@ col.onSnapshot(onSnap,()=>{clearTimeout(timer);S.ready=true;S.note='Your saved w
 const start=data=>{
 if(SID&&!window.claude&&FBC){startSharePage();return}
 data=data||{};UI.view=hashView()||(VIEWS.includes(data.view)?data.view:'today');if(data.board)UI.board=data.board;if(data.tab)UI.tab=data.tab;if(data.coll)UI.coll=data.coll;if(data.sort&&SORT[data.sort])UI.sort=data.sort;if(data.q)UI.q=data.q;
-syncAcct();$('#q').value=UI.q;$('#sort').value=UI.sort;$('#grp').value=GRPS[UI.grp]?UI.grp:'none';render();
+syncAcct();$('#anyBtn').hidden=!!window.claude;$('#q').value=UI.q;$('#sort').value=UI.sort;$('#grp').value=GRPS[UI.grp]?UI.grp:'none';render();
 window.claude?.hot?.snapshot?.(()=>({view:UI.view,board:UI.board,tab:UI.tab,coll:UI.coll,sort:UI.sort,q:UI.q,detail:$('#dd').open?UI.detail:'',draft:$('#df').open?readForm():null}));
 if(data.draft)openForm(data.draft);else if(data.detail)openDetail(data.detail);
 connect();
