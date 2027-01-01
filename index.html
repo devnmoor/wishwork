@@ -170,6 +170,44 @@ button.ph:hover{border-color:var(--gold)}
 .cover:not([hidden])+.hero #hero{border-top:1px solid var(--hair);padding-top:clamp(28px,4vw,56px)}
 .cover:not([hidden])+.hero{padding-top:0}
 @media(max-width:820px){.cgrid{grid-template-columns:minmax(0,1fr)}.cstage{justify-self:center;max-width:520px}}
+
+#shBtn svg{width:18px;height:18px}
+.shlink{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+.shlink input{font-size:15px}
+.shnote{padding:12px 14px;border-radius:14px;background:var(--soft);font-size:15px;color:var(--mute)}
+.card .bdg.rsv{background:#d4b77e;color:#1a1312}
+body.sharing .top,body.sharing #nav,body.sharing #main,body.sharing footer{display:none}
+body.sharing{padding-bottom:0}
+#vShare{padding-block:clamp(18px,3vw,32px) clamp(40px,6vw,72px)}
+.shtop{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1240px;margin:0 auto 18px}
+.shtop .brand{font-size:26px;text-decoration:none}
+.shhero{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,44px) clamp(20px,4vw,44px);border-radius:28px;background:var(--soft);display:grid;gap:10px}
+.shhero h1{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.03em;line-height:1.02;margin:0}
+.shhero .occ{justify-self:start;font-weight:800;font-size:14px;padding:6px 14px;border-radius:99px;background:var(--card);color:var(--gold)}
+.shhero .msg{font-size:clamp(17px,1.8vw,20px);max-width:46ch;margin:0}
+.shhero .how{color:var(--mute);margin:0;max-width:60ch}
+.shbanner{max-width:1240px;margin:14px auto 0;padding:12px 16px;border-radius:14px;border:1px dashed var(--hair);color:var(--mute)}
+.shgrid{max-width:1240px;margin:clamp(18px,3vw,28px) auto 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(14px,2vw,22px)}
+.gi{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
+.gi .gph{aspect-ratio:4/5;background:var(--soft);position:relative}
+.gi .gph img{width:100%;height:100%;object-fit:cover;display:block}
+.gi .gph .mw{position:absolute;top:12px;left:12px;font-size:13px;font-weight:800;padding:4px 11px;border-radius:99px;background:#d4b77e;color:#1a1312}
+.gi .gph .rs{position:absolute;inset:0;display:grid;place-items:center;background:rgba(253,251,248,.72);font-weight:800;font-size:17px;color:var(--ink)}
+.gi .gb{padding:14px 16px 16px;display:grid;gap:4px;flex:1}
+.gi small{color:var(--mute);font-weight:700;font-size:13px}
+.gi h3{font-size:19px;margin:0;letter-spacing:-.01em;line-height:1.2}
+.gi .pr{font-weight:800}
+.gi .dt{color:var(--mute);font-size:14px}
+.gi .ga{display:grid;gap:8px;margin-top:auto;padding-top:10px}
+.gi .ga .btn{width:100%;justify-content:center}
+.gi.taken{opacity:.78}
+.shfoot{max-width:1240px;margin:clamp(28px,4vw,44px) auto 0;text-align:center;color:var(--mute)}
+.shfoot a{color:var(--gold);font-weight:700;text-underline-offset:3px}
+a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+a.btn.pri{color:var(--onbtn)}
+.gi .gph .ge{position:absolute;inset:0;display:grid;place-items:center;color:var(--hair)}
+.gi .gph .ge svg{width:44px;height:44px}
+.shempty{max-width:640px;margin:10vh auto;text-align:center;display:grid;gap:12px;justify-items:center}
 .vh{display:grid;gap:6px;margin-bottom:clamp(20px,3vw,32px)}
 .vh h1{font-size:clamp(30px,4vw,44px)}
 .vh .mute{max-width:62ch}
@@ -287,7 +325,7 @@ button.prow:hover b{color:var(--gold)}
 <section class="view" id="vBoard" aria-label="Board" hidden>
 <nav class="boards gut" id="boards" aria-label="Boards"></nav>
 <div class="band gut"><div class="wrap">
-<div class="bh"><div><h1 class="scr" id="bTitle">your board</h1><p class="mute" id="bSum"></p></div><div class="bctl"><select id="grp" aria-label="Group wishes"><option value="coll">Group by collection</option><option value="brand">Group by brand</option><option value="mode">Group by how you’ll get it</option><option value="want">Group by how much you want it</option><option value="due">Group by target date</option><option value="none">No groups</option></select><select id="sort" aria-label="Sort wishes"><option value="close">Closest to unlocking</option><option value="want">Want it most</option><option value="due">Target date</option><option value="high">Price, high to low</option><option value="low">Price, low to high</option><option value="new">Newest</option></select></div></div>
+<div class="bh"><div><h1 class="scr" id="bTitle">your board</h1><p class="mute" id="bSum"></p></div><div class="bctl"><button class="btn" type="button" id="shBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button><select id="grp" aria-label="Group wishes"><option value="coll">Group by collection</option><option value="brand">Group by brand</option><option value="mode">Group by how you’ll get it</option><option value="want">Group by how much you want it</option><option value="due">Group by target date</option><option value="none">No groups</option></select><select id="sort" aria-label="Sort wishes"><option value="close">Closest to unlocking</option><option value="want">Want it most</option><option value="due">Target date</option><option value="high">Price, high to low</option><option value="low">Price, low to high</option><option value="new">Newest</option></select></div></div>
 <form class="qadd" id="qa" novalidate><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><input id="qaUrl" type="url" inputmode="url" placeholder="Paste a product link to pin it" aria-label="Product link" autocomplete="off"><button class="btn pri" type="submit" id="qaGo">Pin it</button></form>
 <div class="ctl">
 <div class="tabs" id="tabs" role="group" aria-label="Status"></div>
@@ -350,6 +388,7 @@ button.prow:hover b{color:var(--gold)}
 <div class="brgrid" id="brList"></div>
 </div></div></section>
 </main>
+<section id="vShare" class="gut" hidden aria-live="polite"></section>
 <footer class="gut" style="padding-block:24px"><div class="wrap foot" id="store">Connecting…</div></footer>
 
 <style>
@@ -467,6 +506,7 @@ textarea.in{min-height:76px;resize:vertical}
 <label class="f">What do you want?<input class="in" id="fName" autocapitalize="none" maxlength="120" placeholder="Quilted leather flap bag"></label>
 <div class="r2"><label class="f">Brand<input class="in" id="fBrand" autocapitalize="none" list="brandList" maxlength="60" placeholder="Chanel"></label><label class="f">Collection<input class="in" id="fColl" autocapitalize="none" list="collList" maxlength="40" placeholder="Bags, Jewelry, Travel"></label></div>
 <datalist id="collList"></datalist><datalist id="brandList"></datalist>
+<label class="f">Size, color or style<input class="in" id="fDet" autocapitalize="none" maxlength="80" placeholder="Optional, like size 38, black, gold hardware"></label>
 <div class="f"><span>Photo</span><div class="phw"><div class="pprev" id="fPrev">No photo</div><div class="pbtns"><button type="button" class="btn" id="fPhotoB">Add a photo</button><button type="button" class="btn" id="fPhotoX" hidden>Remove</button><input type="file" id="fPhoto" accept="image/*" hidden aria-label="Choose a photo"><p class="hint" id="fPhotoH"></p></div></div></div>
 <div class="r2"><label class="f"><span id="fPriceL">Price</span><input class="in" id="fPrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></label><label class="f" id="fSavedL">Already saved toward it<input class="in" id="fSaved" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></label></div>
 <div class="f" id="fBoardW"><span>Which board?</span><div class="bpick" id="fBoardC" role="group" aria-label="Board"></div><div class="nbrow" id="fNbRow" hidden><input class="in lc" id="fNb" maxlength="40" autocapitalize="none" placeholder="New board name, like after graduation" aria-label="New board name"><button type="button" class="btn" id="fNbAdd">add</button></div><p class="hint" id="fBoardH">Your board sorts it into place by collection and brand.</p></div>
@@ -477,11 +517,11 @@ textarea.in{min-height:76px;resize:vertical}
 <div id="fStepsW" class="sec"><p class="hint">Check these off as you hit them. Every one has to be done.</p><div id="fSteps" class="sec"></div><div><button type="button" class="btn" id="fAddStep">Add a milestone</button></div></div>
 <div id="fCountW" class="sec"><p class="hint">For habits: check in each time you do it until you reach the target.</p><div class="r2"><label class="f">Target<input class="in" id="fTarget" type="number" inputmode="numeric" min="1" step="1" placeholder="30"></label><label class="f">Counted in<input class="in" id="fUnit" autocapitalize="none" maxlength="20" placeholder="days"></label></div><label class="chk"><input type="checkbox" id="fDaily"> Only one check-in a day</label></div>
 </section>
-<details class="more" id="fMore"><summary><span>More details</span><span class="hint">How much you want it, ways to earn faster, target date, finish, notes</span></summary>
+<details class="more" id="fMore"><summary><span>More details</span><span class="hint">How much you want it, ways to earn faster, target date, how many, finish, notes</span></summary>
 <div class="sec mbody">
 <div class="f"><span>How badly do you want it?</span><div class="seg" id="fWant"></div><p class="hint" id="fWantL"></p></div>
 <section class="sec" id="fMoneyS"><h3>Ways to earn it faster</h3><p class="hint">Optional. Tap one when you do it, and its amount goes toward this wish on top of autopilot.</p><div id="fTasks" class="sec"></div><div class="sugg" id="fSugg"></div><div><button type="button" class="btn" id="fAddTask">Add a task</button></div></section>
-<label class="f">Target date<input class="in" id="fDue" type="date"></label>
+<div class="r2"><label class="f">Target date<input class="in" id="fDue" type="date"></label><label class="f">How many<input class="in" id="fQty" type="number" inputmode="numeric" min="1" max="99" step="1" placeholder="1"></label></div>
 <div class="f"><span>Finish</span><div class="sw" id="fColors"></div></div>
 <label class="f">Notes<textarea class="in" id="fNote" autocapitalize="none" maxlength="600" placeholder="Size, color, where you saw it"></textarea></label>
 </div></details>
@@ -506,6 +546,11 @@ textarea.in{min-height:76px;resize:vertical}
 </form>
 </dialog>
 
+<dialog id="dsh" aria-labelledby="shT">
+<div class="dh"><h2 class="scr" id="shT">Share this board</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+<div class="db" id="shB"></div>
+<div class="df" id="shA"></div>
+</dialog>
 <dialog id="da" aria-labelledby="aT">
 <div class="dh"><h2 class="scr" id="aT">Your account</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
 <div class="db" id="aB"></div>
@@ -542,7 +587,7 @@ const COLLS=['bags','fashion','shoes','jewelry','watches','beauty','tech','home'
 const CURS=['$','€','£','¥','₹','₩','C$','A$'];
 const WANT=['','Pretty, not essential','Would love it','Really want it','Dream piece','Obsessed'];
 const DAY=864e5;
-const S={assets:null,wishes:[],set:{rate:20,cool:7,cur:'$',focus:'',bank:{bal:0,monthly:0,style:'mix',log:[],auto:{on:false,amt:0,freq:'2week',next:'',anc:0},fund:true},boards:[{id:'main',name:'my board'}],prices:true},mode:'loading',ready:false,sure:false,note:''};
+const S={assets:null,wishes:[],set:{rate:20,cool:7,cur:'$',focus:'',bank:{bal:0,monthly:0,style:'mix',log:[],auto:{on:false,amt:0,freq:'2week',next:'',anc:0},fund:true},boards:[{id:'main',name:'my board'}],prices:true,shares:{}},mode:'loading',ready:false,sure:false,note:''};
 const UI={grp:(()=>{try{return localStorage.getItem('wishwork.grp')||'coll'}catch(e){return'coll'}})(),view:'today',tab:'active',coll:'all',sort:'close',q:'',detail:'',board:(()=>{try{return localStorage.getItem('wishwork.board')||'all'}catch(e){return'all'}})()};
 const F={board:'',lp:0,id:'',mode:'earn',want:3,gType:'steps',photo:'',orig:'',fresh:[],saved:false,busy:false};
 const SHARED=(()=>{try{const q=new URLSearchParams(location.search);const v=q.get('url')||q.get('text')||q.get('title')||'';if(v&&(q.has('url')||q.has('text'))){history.replaceState(null,'',location.pathname+location.hash);return v}}catch(e){}return''})();
@@ -566,12 +611,13 @@ const checkedToday=g=>{const t=ymd(new Date());return g.checks.some(x=>ymd(new D
 
 const normGoal=g=>{g=g&&typeof g==='object'?g:{};return{title:String(g.title||'').toLowerCase().slice(0,90),type:g.type==='count'?'count':'steps',steps:Array.isArray(g.steps)?g.steps.slice(0,30).map(s=>({id:String(s.id||uid()),label:String(s.label||'milestone').toLowerCase().slice(0,80),done:num(s.done)})):[],target:Math.max(1,Math.round(num(g.target)||1)),unit:String(g.unit||'times').toLowerCase().slice(0,20),daily:!!g.daily,checks:Array.isArray(g.checks)?g.checks.map(num).filter(Boolean).slice(-1000):[]}};
 const normChk=c=>{c=c&&typeof c==='object'?c:{};return{t:num(c.t),p:Math.max(0,num(c.p)),was:Math.max(0,num(c.was)),at:num(c.at)}};
-const norm=v=>({id:String(v.id),name:String(v.name||'untitled wish').toLowerCase().slice(0,120),brand:String(v.brand||'').toLowerCase().slice(0,60),price:Math.max(0,num(v.price)),url:/^https:\/\//i.test(v.url||'')?String(v.url).slice(0,500):'',coll:String(v.coll||'other').toLowerCase().slice(0,40),color:COLORS.some(c=>c[0]===v.color)?v.color:(OLDC[v.color]||COLORS[0][0]),want:Math.min(5,Math.max(1,Math.round(num(v.want)||3))),due:/^\d{4}-\d{2}-\d{2}$/.test(v.due||'')?v.due:'',note:String(v.note||'').toLowerCase().slice(0,600),created:num(v.created)||Date.now(),status:['saving','bought','gifted','released'].includes(v.status)?v.status:'saving',doneAt:num(v.doneAt),mode:['earn','achieve','both'].includes(v.mode)?v.mode:'earn',tasks:Array.isArray(v.tasks)?v.tasks.slice(0,20).map(q=>({id:String(q.id||uid()),label:String(q.label||'task').toLowerCase().slice(0,60),value:Math.max(0,num(q.value))})):[],log:Array.isArray(v.log)?v.log.slice(-600).map(e=>({id:String(e.id||uid()),t:num(e.t)||Date.now(),amt:num(e.amt),label:String(e.label||'').toLowerCase().slice(0,80),k:['q','m','mv','s','a'].includes(e.k)?e.k:'m'})):[],goal:normGoal(v.goal),photo:/^[A-Za-z0-9_-]{8,80}$/.test(v.photo||'')?v.photo:'',board:String(v.board||'main').slice(0,40),chk:normChk(v.chk),sample:!!v.sample});
-const ser=w=>{const o={kind:'wish'};for(const k of['name','brand','price','url','coll','color','want','due','note','created','status','doneAt','mode','tasks','log','goal','photo','board','chk','sample'])o[k]=w[k];return JSON.parse(JSON.stringify(o))};
+const norm=v=>({id:String(v.id),name:String(v.name||'untitled wish').toLowerCase().slice(0,120),brand:String(v.brand||'').toLowerCase().slice(0,60),price:Math.max(0,num(v.price)),url:/^https:\/\//i.test(v.url||'')?String(v.url).slice(0,500):'',coll:String(v.coll||'other').toLowerCase().slice(0,40),color:COLORS.some(c=>c[0]===v.color)?v.color:(OLDC[v.color]||COLORS[0][0]),want:Math.min(5,Math.max(1,Math.round(num(v.want)||3))),due:/^\d{4}-\d{2}-\d{2}$/.test(v.due||'')?v.due:'',note:String(v.note||'').toLowerCase().slice(0,600),created:num(v.created)||Date.now(),status:['saving','bought','gifted','released'].includes(v.status)?v.status:'saving',doneAt:num(v.doneAt),mode:['earn','achieve','both'].includes(v.mode)?v.mode:'earn',tasks:Array.isArray(v.tasks)?v.tasks.slice(0,20).map(q=>({id:String(q.id||uid()),label:String(q.label||'task').toLowerCase().slice(0,60),value:Math.max(0,num(q.value))})):[],log:Array.isArray(v.log)?v.log.slice(-600).map(e=>({id:String(e.id||uid()),t:num(e.t)||Date.now(),amt:num(e.amt),label:String(e.label||'').toLowerCase().slice(0,80),k:['q','m','mv','s','a'].includes(e.k)?e.k:'m'})):[],goal:normGoal(v.goal),photo:/^[A-Za-z0-9_-]{8,80}$/.test(v.photo||'')?v.photo:'',board:String(v.board||'main').slice(0,40),chk:normChk(v.chk),det:String(v.det||'').toLowerCase().slice(0,80),qty:Math.min(99,Math.max(1,Math.round(num(v.qty))||1)),sample:!!v.sample});
+const ser=w=>{const o={kind:'wish'};for(const k of['name','brand','price','url','coll','color','want','due','note','created','status','doneAt','mode','tasks','log','goal','photo','board','chk','det','qty','sample'])o[k]=w[k];return JSON.parse(JSON.stringify(o))};
 const normAuto=a=>{a=a&&typeof a==='object'?a:{};return{on:!!a.on,amt:Math.max(0,Math.round(num(a.amt)*100)/100),freq:['week','2week','semi','month'].includes(a.freq)?a.freq:'2week',next:/^\d{4}-\d{2}-\d{2}$/.test(a.next||'')?a.next:'',anc:Math.min(15,Math.max(0,Math.round(num(a.anc))))}};
 const normBank=b=>{b=b&&typeof b==='object'?b:{};return{auto:normAuto(b.auto),fund:b.fund!==false,bal:Math.round(num(b.bal)*100)/100,monthly:Math.max(0,Math.round(num(b.monthly)*100)/100),style:['save','afford','mix'].includes(b.style)?b.style:'mix',log:Array.isArray(b.log)?b.log.slice(-300).map(e=>({id:String(e.id||uid()),t:num(e.t)||Date.now(),amt:Math.round(num(e.amt)*100)/100,label:String(e.label||'').toLowerCase().slice(0,60)})):[]}};
 const normBoards=a=>{const out=[],seen=new Set();for(const b of Array.isArray(a)?a:[]){if(!b||!b.id||seen.has(String(b.id)))continue;seen.add(String(b.id));out.push({id:String(b.id).slice(0,40),name:String(b.name||'board').toLowerCase().slice(0,40)})}if(!seen.has('main'))out.unshift({id:'main',name:'my board'});return out.slice(0,30)};
-const normSet=v=>({bank:normBank(v.bank),boards:normBoards(v.boards),rate:Math.max(0,num(v.rate)),cool:Math.min(90,Math.max(0,Math.round(num(v.cool)))),cur:CURS.includes(v.cur)?v.cur:'$',focus:String(v.focus||''),welcomed:!!v.welcomed,prices:v.prices!==false});
+const normShares=o=>{const out={};if(o&&typeof o==='object')for(const k of Object.keys(o).slice(0,30)){const v=o[k];if(!v||!v.id)continue;out[String(k).slice(0,40)]={id:String(v.id).replace(/[^a-zA-Z0-9]/g,'').slice(0,24),title:String(v.title||'').slice(0,60),occ:String(v.occ||'').toLowerCase().slice(0,40),date:/^\d{4}-\d{2}-\d{2}$/.test(v.date||'')?v.date:'',msg:String(v.msg||'').slice(0,300),show:!!v.show,up:Array.isArray(v.up)?v.up.map(String).slice(-400):[]}}return out};
+const normSet=v=>({bank:normBank(v.bank),boards:normBoards(v.boards),rate:Math.max(0,num(v.rate)),cool:Math.min(90,Math.max(0,Math.round(num(v.cool)))),cur:CURS.includes(v.cur)?v.cur:'$',focus:String(v.focus||''),welcomed:!!v.welcomed,prices:v.prices!==false,shares:normShares(v.shares)});
 
 const gInfo=w=>{const g=w.goal;if(g.type==='count'){const d=g.checks.length,t=g.target;return{done:Math.min(d,t),total:t,pct:Math.min(1,d/t),complete:d>=t}}const t=g.steps.length,d=g.steps.filter(s=>s.done).length;return{done:d,total:t,pct:t?d/t:0,complete:t>0&&d>=t}};
 const info=w=>{
@@ -671,6 +717,7 @@ else if(!i.active)b.push(`<span class="bdg">${{bought:'Treated myself',gifted:'G
 else if(i.dueIn!==null&&i.dueIn<=45)b.push(`<span class="bdg">${i.dueIn<0?'Past target':i.dueIn===0?'Due today':plural(i.dueIn,'day')+' left'}</span>`);
 if(i.active&&!i.hasM&&i.p>0&&bankOn()&&w.mode==='achieve'){const sh=cover()[w.id]||0;b.push(sh?`<span class="bdg">${esc(money(sh))} short</span>`:'<span class="bdg gold">covered by your bank</span>')}
 if(i.active&&w.chk.was>w.price&&w.price>0&&Date.now()-w.chk.at<14*DAY)b.push('<span class="bdg gold">price drop</span>');
+if(i.active){const rv=reservedFor(w);if(rv)b.push(`<span class="bdg rsv">${w.qty>1?rv+' of '+w.qty+' reserved':'reserved'}</span>`)}
 const line=cardLine(w,i);
 const bars=[];if(i.hasM)bars.push(i.mPct);if(i.hasG)bars.push(i.g.pct);
 const sub=[w.brand,i.p?money(i.p):''].filter(Boolean).join(' · ');
@@ -698,7 +745,7 @@ const DUE=['past target','within a month','within 3 months','later','no target d
 const GRPS={coll:{k:w=>w.coll||'other',l:k=>k,sub:w=>w.brand},brand:{k:w=>w.brand||'no brand',l:k=>k,sub:w=>w.coll},mode:{k:w=>w.mode,l:k=>({earn:'save up for it',achieve:'earn it with a goal',both:'save up + goal'})[k],o:['earn','both','achieve']},want:{k:w=>String(w.want),l:k=>WANT[+k].toLowerCase(),o:['5','4','3','2','1']},due:{k:(w,i)=>i.dueIn===null?'no target date':i.dueIn<0?'past target':i.dueIn<=31?'within a month':i.dueIn<=92?'within 3 months':'later',l:k=>k,o:DUE}};
 const nrow=({w,i})=>`<button class="nrow" type="button" data-open="${esc(w.id)}"><span class="th${w.photo?' has':''}">${w.photo?`<img src="${esc(photoSrc(w.photo))}" alt="" loading="lazy">`:''}</span><span class="nt"><b>${esc(w.name)}</b><span>${esc(cardLine(w,i))}</span><span class="bar"><i style="width:${(i.pct*100).toFixed(1)}%"></i></span></span><i class="pc">${i.unlocked?'unlocked':Math.floor(i.pct*100)+'%'}</i></button>`;
 const renderNext=()=>{const el=$('#nxS'),f=pick(),xs=S.wishes.filter(w=>w.status==='saving'&&(!f||w.id!==f.id)).map(w=>({w,i:info(w)})).sort(SORT.close).slice(0,6);el.hidden=!S.ready||!xs.length;if(!el.hidden)$('#nx').innerHTML=xs.map(nrow).join('')};
-const renderBSum=()=>{const b=S.set.boards.find(x=>x.id===UI.board);$('#bTitle').textContent=UI.board==='all'?'all your wishes':(b?b.name:'your board');const xs=BW(),act=xs.filter(x=>x.status==='saving').map(info),toGo=act.reduce((a,y)=>a+(y.hasM?y.left:0),0),unl=act.filter(y=>y.unlocked).length+xs.filter(x=>x.status==='bought'||x.status==='gifted').length;$('#bSum').textContent=S.ready&&xs.length?[`${act.length} in progress`,toGo>0?money(toGo)+' still to save':'',`${unl} unlocked`].filter(Boolean).join(' · '):''};
+const renderBSum=()=>{const sb=$('#shBtn');sb.hidden=!FBC||!!window.claude;if(!sb.hidden){const sh=S.set.shares[shareBoard()];sb.querySelector('span').textContent=sh?'Shared':'Share';sb.classList.toggle('on',!!sh)}const b=S.set.boards.find(x=>x.id===UI.board);$('#bTitle').textContent=UI.board==='all'?'all your wishes':(b?b.name:'your board');const xs=BW(),act=xs.filter(x=>x.status==='saving').map(info),toGo=act.reduce((a,y)=>a+(y.hasM?y.left:0),0),unl=act.filter(y=>y.unlocked).length+xs.filter(x=>x.status==='bought'||x.status==='gifted').length;$('#bSum').textContent=S.ready&&xs.length?[`${act.length} in progress`,toGo>0?money(toGo)+' still to save':'',`${unl} unlocked`].filter(Boolean).join(' · '):''};
 const wkStart=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
 const renderMo=()=>{
 const mo=$('#mo');mo.hidden=!S.ready||!S.wishes.length;if(mo.hidden)return;
@@ -723,7 +770,7 @@ $('#dTitle').textContent=w.name;
 const lines=[];
 if(i.hasM)lines.push(`<p class="dfig">${esc(money(i.e))} <small>of ${esc(money(i.p))}</small></p><div class="bar"><i style="width:${i.mPct*100}%;background:var(--mbar)"></i></div>`);
 else if(i.p)lines.push(`<p class="mute">Price ${esc(money(i.p))}</p>`);
-const meta=[w.brand,w.coll,{earn:'save up',achieve:'earn it with a goal',both:'save up + goal'}[w.mode],S.set.boards.length>1?S.set.boards.find(b=>b.id===bOf(w)).name:'',WANT[w.want],w.due?'Target '+fmtDate(w.due):''].filter(Boolean).join(' · ');
+const meta=[w.brand,w.det,w.qty>1?'wants '+w.qty:'',w.coll,{earn:'save up',achieve:'earn it with a goal',both:'save up + goal'}[w.mode],S.set.boards.length>1?S.set.boards.find(b=>b.id===bOf(w)).name:'',WANT[w.want],w.due?'Target '+fmtDate(w.due):''].filter(Boolean).join(' · ');
 const top=`<div class="dhero">${ph(w,i,'',true)}</div><div class="sec dinfo" style="gap:8px">${lines.join('')}<p class="pace">${esc(pace(w,i))}</p>${worth(w,i)?`<p class="mute">${esc(worth(w,i))}</p>`:''}<p class="mute">${esc(meta)}</p>${w.chk.p>0&&w.chk.p!==w.price&&i.active?`<p class="mute">The store shows ${esc(money(w.chk.p))}. <button class="link" type="button" data-useprice="${esc(w.id)}">use that price</button></p>`:''}${w.url&&!window.claude&&i.active?`<p class="mute">${w.chk.t?`Price checked ${esc(rel(w.chk.t))}.`:'Price not checked yet.'} <button class="link" type="button" data-pc="${esc(w.id)}">check now</button></p>`:''}${w.url?`<a href="${esc(w.url)}" target="_blank" rel="noopener">See it online</a>`:''}${w.note?`<p class="mute">${esc(w.note)}</p>`:''}</div>`;
 let goal='';
 if(i.hasG){const g=w.goal;let inner;
@@ -790,8 +837,8 @@ else if(a==='del'){$('#dd').close();remove(w.id);toast(`${w.name} deleted.`,()=>
 };
 
 const SUGG=()=>[['extra shift hour',S.set.rate||20],['no-spend weekend',40],['skip a takeout order',15],['sell something i don’t use',40],['tutoring session',30],['cook instead of eating out',12]];
-const blank=()=>({board:'',id:'',mode:S.set.bank.style==='afford'?'achieve':'earn',name:'',brand:'',coll:'',price:'',saved:'',url:'',color:COLORS[0][0],want:3,due:'',note:'',tasks:[],gTitle:'',gType:'steps',steps:[],target:'',unit:'days',daily:true,photo:''});
-const fromWish=w=>({board:bOf(w),id:w.id,mode:w.mode,name:w.name,brand:w.brand,coll:w.coll,price:w.price||'',saved:'',url:w.url,color:w.color,want:w.want,due:w.due,note:w.note,tasks:w.tasks,gTitle:w.goal.title,gType:w.goal.type,steps:w.goal.steps,target:w.goal.target,unit:w.goal.unit,daily:w.goal.daily,photo:w.photo});
+const blank=()=>({det:'',qty:'',board:'',id:'',mode:S.set.bank.style==='afford'?'achieve':'earn',name:'',brand:'',coll:'',price:'',saved:'',url:'',color:COLORS[0][0],want:3,due:'',note:'',tasks:[],gTitle:'',gType:'steps',steps:[],target:'',unit:'days',daily:true,photo:''});
+const fromWish=w=>({det:w.det,qty:w.qty>1?w.qty:'',board:bOf(w),id:w.id,mode:w.mode,name:w.name,brand:w.brand,coll:w.coll,price:w.price||'',saved:'',url:w.url,color:w.color,want:w.want,due:w.due,note:w.note,tasks:w.tasks,gTitle:w.goal.title,gType:w.goal.type,steps:w.goal.steps,target:w.goal.target,unit:w.goal.unit,daily:w.goal.daily,photo:w.photo});
 const taskRow=t=>`<div class="qrow" data-id="${esc(t.id||uid())}"><input class="in qL" autocapitalize="none" maxlength="60" placeholder="What you’ll do" aria-label="Task" value="${esc(t.label)}"><input class="in qV" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Earns" aria-label="Amount it earns" value="${t.value===''||t.value==null?'':esc(t.value)}"><button type="button" class="x qX" aria-label="Remove task">×</button></div>`;
 const stepRow=s=>`<div class="qrow s" data-id="${esc(s.id||uid())}" data-done="${num(s.done)}"><input class="in sL" autocapitalize="none" maxlength="80" placeholder="A’s on all midterms" aria-label="Milestone" value="${esc(s.label)}"><button type="button" class="x sX" aria-label="Remove milestone">×</button></div>`;
 const step1=on=>{$('#fForm').classList.toggle('s1',on);const f=$('#fFill');f.textContent=on?'Next':'Fill in';f.classList.toggle('pri',on);$('#fUrlL').textContent=on?'Start with a link':'Product link'};
@@ -811,7 +858,7 @@ if(hasG&&F.gType==='steps'&&!$('#fSteps .qrow'))$('#fSteps').insertAdjacentHTML(
 const openForm=d=>{
 d={...blank(),...d};F.id=d.id;F.mode=['earn','achieve','both'].includes(d.mode)?d.mode:'earn';F.want=Math.min(5,Math.max(1,+d.want||3));F.gType=d.gType==='count'?'count':'steps';
 $('#fT').textContent=d.id?'Edit wish':'Add a dream piece';
-const v={fName:d.name,fBrand:d.brand,fColl:d.coll,fPrice:d.price,fSaved:d.saved,fUrl:d.url,fDue:d.due,fNote:d.note,fGTitle:d.gTitle,fTarget:d.target,fUnit:d.unit};
+const v={fDet:d.det,fQty:d.qty,fName:d.name,fBrand:d.brand,fColl:d.coll,fPrice:d.price,fSaved:d.saved,fUrl:d.url,fDue:d.due,fNote:d.note,fGTitle:d.gTitle,fTarget:d.target,fUnit:d.unit};
 for(const k in v)$('#'+k).value=v[k]??'';
 const has=id=>S.set.boards.some(b=>b.id===id);F.board=has(d.board)?d.board:has(UI.board)?UI.board:S.set.boards.length===1?S.set.boards[0].id:'';$('#fNbRow').hidden=true;$('#fNb').value='';renderFB();
 $('#fDaily').checked=!!d.daily;
@@ -821,7 +868,7 @@ $('#fSugg').innerHTML=SUGG().map((s,k)=>`<button type="button" data-sg="${k}">${
 $('#fLinkH').textContent=window.claude?'Paste a link and wishwork fills in what it can from the address.':'Paste a link from any store and wishwork fills in the name, price and photo when the store shares them.';$('#fErr').textContent='';F.lp=0;$('#fMore').open=false;F.photo=/^[A-Za-z0-9_-]{8,80}$/.test(d.photo||'')?d.photo:'';F.orig=(get(d.id)||{}).photo||'';F.fresh=[];F.saved=false;F.busy=false;$('#fPhotoH').textContent='A photo of the exact piece. Links fill this in for you.';syncPhoto();syncForm();
 step1(!d.id&&!d.url&&!d.name);if(!d.id&&!d.url&&!d.name)$('#fLinkH').textContent='Paste a link from any store. wishwork fills in the photo, name, brand and price, then you pick the board.';const dl=$('#df');if(!dl.open)dl.showModal();($('#fForm').classList.contains('s1')?$('#fUrl'):$('#fName')).focus();
 };
-const readForm=()=>({board:F.board,id:F.id,mode:F.mode,want:F.want,gType:F.gType,name:$('#fName').value,brand:$('#fBrand').value,coll:$('#fColl').value,price:$('#fPrice').value,saved:$('#fSaved').value,url:$('#fUrl').value,color:($('#fColors input:checked')||{}).value||COLORS[0][0],due:$('#fDue').value,note:$('#fNote').value,tasks:$$('#fTasks .qrow').map(r=>({id:r.dataset.id,label:r.querySelector('.qL').value,value:r.querySelector('.qV').value})),steps:$$('#fSteps .qrow').map(r=>({id:r.dataset.id,label:r.querySelector('.sL').value,done:num(r.dataset.done)})),gTitle:$('#fGTitle').value,target:$('#fTarget').value,unit:$('#fUnit').value,daily:$('#fDaily').checked,photo:F.photo});
+const readForm=()=>({det:$('#fDet').value,qty:$('#fQty').value,board:F.board,id:F.id,mode:F.mode,want:F.want,gType:F.gType,name:$('#fName').value,brand:$('#fBrand').value,coll:$('#fColl').value,price:$('#fPrice').value,saved:$('#fSaved').value,url:$('#fUrl').value,color:($('#fColors input:checked')||{}).value||COLORS[0][0],due:$('#fDue').value,note:$('#fNote').value,tasks:$$('#fTasks .qrow').map(r=>({id:r.dataset.id,label:r.querySelector('.qL').value,value:r.querySelector('.qV').value})),steps:$$('#fSteps .qrow').map(r=>({id:r.dataset.id,label:r.querySelector('.sL').value,done:num(r.dataset.done)})),gTitle:$('#fGTitle').value,target:$('#fTarget').value,unit:$('#fUnit').value,daily:$('#fDaily').checked,photo:F.photo});
 $('#fForm').addEventListener('submit',e=>{
 e.preventDefault();if($('#fForm').classList.contains('s1')){fillFromForm();return}const d=readForm(),err=[],name=d.name.trim(),price=r2(num(d.price)),hasM=d.mode!=='achieve',hasG=d.mode!=='earn';
 const tasks=d.tasks.filter(t=>t.label.trim()).map(t=>({id:t.id||uid(),label:t.label.trim(),value:Math.max(0,r2(num(t.value)))}));
@@ -835,7 +882,7 @@ if(hasG&&d.gType==='count'&&!(num(d.target)>=1))err.push('Set a target of at lea
 if(err.length){$('#fErr').textContent=err.join(' ');return}
 const old=get(d.id);let url=d.url.trim();if(url&&!/^https?:\/\//i.test(url))url='https://'+url;url=url.replace(/^http:\/\//i,'https://');
 let coll=d.coll.trim()||'Other';const same=[...S.wishes.map(w=>w.coll),...COLLS].find(c=>c.toLowerCase()===coll.toLowerCase());if(same)coll=same;
-const w=norm({...(old?ser(old):{}),id:old?old.id:uid(),name,brand:d.brand.trim(),coll,price:Math.max(0,price),url,color:d.color,want:d.want,due:d.due,note:d.note.trim(),mode:d.mode,tasks,created:old?old.created:Date.now(),status:old?old.status:'saving',log:old?old.log:(hasM&&num(d.saved)>0?[{id:uid(),t:Date.now(),amt:r2(num(d.saved)),label:'Already saved',k:'s'}]:[]),goal:{title:d.gTitle.trim(),type:d.gType,steps,target:Math.max(1,Math.round(num(d.target)||1)),unit:d.unit.trim()||'times',daily:d.daily,checks:old?old.goal.checks:[]},photo:F.photo,board:S.set.boards.some(b=>b.id===d.board)?d.board:'main',chk:old&&old.url===url?old.chk:{t:F.lp&&price===F.lp?Date.now():0,p:F.lp&&price===F.lp?F.lp:0}});
+const w=norm({...(old?ser(old):{}),id:old?old.id:uid(),name,brand:d.brand.trim(),coll,price:Math.max(0,price),url,color:d.color,want:d.want,due:d.due,note:d.note.trim(),mode:d.mode,tasks,created:old?old.created:Date.now(),status:old?old.status:'saving',log:old?old.log:(hasM&&num(d.saved)>0?[{id:uid(),t:Date.now(),amt:r2(num(d.saved)),label:'Already saved',k:'s'}]:[]),goal:{title:d.gTitle.trim(),type:d.gType,steps,target:Math.max(1,Math.round(num(d.target)||1)),unit:d.unit.trim()||'times',daily:d.daily,checks:old?old.goal.checks:[]},photo:F.photo,det:d.det.trim(),qty:d.qty,board:S.set.boards.some(b=>b.id===d.board)?d.board:'main',chk:old&&old.url===url?old.chk:{t:F.lp&&price===F.lp?Date.now():0,p:F.lp&&price===F.lp?F.lp:0}});
 if(!old){UI.tab='active';UI.coll='all'}
 upsert(w);const drop=F.fresh.filter(x=>x!==F.photo);if(F.orig&&F.orig!==F.photo)drop.push(F.orig);drop.forEach(x=>S.assets&&S.assets.delete(x).catch(()=>{}));F.fresh=[];F.saved=true;$('#df').close();const fu=old?{msg:''}:autoFund();if(fu.msg)render();toast((old?'Saved.':`${name.toLowerCase()} pinned to ${S.set.boards.find(b=>b.id===w.board).name}.`)+(fu.msg?' '+fu.msg:''));if(!old&&UI.board!=='all'&&UI.board!==w.board){UI.board=w.board;saveBoard();render()}
 });
@@ -1116,6 +1163,8 @@ if(e.target.tagName==='DIALOG'&&downT===e.target){e.target.close();return}
 const t=e.target.closest('button');if(!t)return;const ds=t.dataset;
 if('close' in ds){t.closest('dialog').close();return}
 if(ds.go){go(ds.go);return}
+if(ds.res){gReserve(ds.res);return}
+if(ds.unres){gUnreserve(ds.unres);return}
 if(ds.fb){F.board=ds.fb;renderFB();return}
 if(ds.pb){usePB(ds.pb);return}
 if(ds.pc){priceCheck(ds.pc);return}
@@ -1161,6 +1210,13 @@ else if(t.id==='bkUp')$('#bkFile').click();
 else if(t.id==='clearSamples')clearExamples();
 else if(t.id==='setBtn')openSettings();
 else if(t.id==='acctBtn')openAcct();
+else if(t.id==='shBtn')openShare();
+else if(t.id==='shIn'){$('#dsh').close();signIn()}
+else if(t.id==='shMake')shMake();
+else if(t.id==='shSave')shSave();
+else if(t.id==='shCopy')shCopy();
+else if(t.id==='shSend')shSend();
+else if(t.id==='shStop')shStop();
 else if(t.id==='aGo'||t.id==='fIn')signIn();
 else if(t.id==='wIn'){$('#dw').close();signIn()}
 else if(t.id==='aOut'){$('#da').close();signOutNow()}
@@ -1211,7 +1267,7 @@ const b=CLOUD.fs.writeBatch(CLOUD.db);let n=0;for(const w of ws)if(!have.has(w.i
 try{await soon(b.commit().then(()=>{ok=true}),6000)}catch(e){return -1}
 for(const w of ws)if(w.photo&&!have.has(w.id)){try{const bl=await IDB.get('photos',w.photo);if(bl)await putPhoto(w.photo,bl)}catch(e){}}
 if(ok){try{await IDB.clear('wishes');await IDB.clear('photos');await IDB.clear('meta')}catch(e){}lsDel(LK)}return n};
-const startCloud=async()=>{try{await fbLoad();const u=await authUser();if(u){const mv=lsGet('wishwork.move');CLOUD.fresh=!!mv;useCloud(u);if(mv){lsDel('wishwork.move');const n=await moveLocal(u);if(n>0)toast(`Signed in. ${plural(n,'wish').replace(/wishs$/,'wishes')} from this device moved into your account.`)}return}}catch(e){S.note='Couldn’t reach your account. Check your connection.'}lsDel('wishwork.cloud');lsDel('wishwork.move');useLocal()};
+const startCloud=async()=>{try{await fbLoad();const u0=await authUser(),u=u0&&!u0.isAnonymous?u0:null;if(u){const mv=lsGet('wishwork.move');CLOUD.fresh=!!mv;useCloud(u);if(mv){lsDel('wishwork.move');const n=await moveLocal(u);if(n>0)toast(`Signed in. ${plural(n,'wish').replace(/wishs$/,'wishes')} from this device moved into your account.`)}return}}catch(e){S.note='Couldn’t reach your account. Check your connection.'}lsDel('wishwork.cloud');lsDel('wishwork.move');useLocal()};
 const signIn=async()=>{if(!FBC||window.claude)return;if($('#da').open)$('#da').close();toast('Opening Google sign-in…');try{await fbLoad();const au=CLOUD.au,pr=new au.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});let res;
 try{res=await au.signInWithPopup(CLOUD.auth,pr)}catch(e){const c=e&&e.code;if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){lsSet('wishwork.cloud','1');lsSet('wishwork.move','1');await au.signInWithRedirect(CLOUD.auth,pr);return}if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'||c==='auth/user-cancelled'){toast('Sign-in cancelled.');return}throw e}
 CLOUD.fresh=true;useCloud(res.user);toast('Signed in. Moving your board into your account…');const n=await moveLocal(res.user);toast(n>0?`Signed in. ${plural(n,'wish').replace(/wishs$/,'wishes')} from this device moved into your account.`:n<0?'Signed in. Your board finishes saving once you’re back online.':`Signed in as ${res.user.displayName||res.user.email}. Your board is saved to your account.`)}
@@ -1221,7 +1277,69 @@ const syncAcct=()=>{const on=!!FBC&&!window.claude,u=CLOUD.user,b=$('#acctBtn');
 const openAcct=()=>{const u=CLOUD.user,n=S.mode==='local'?S.wishes.filter(w=>!w.sample).length:0;$('#aT').textContent=u?'Your account':'Keep your board everywhere';
 $('#aB').innerHTML=u?`<p class="pace">Signed in as <b>${esc(u.displayName||'you')}</b><br><span class="mute">${esc(u.email||'')}</span></p><p class="mute">Your wishes, boards, money and photos save to your account and stay in sync on every phone and computer where you sign in.</p>`:`<p class="pace">Sign in with Google and your wishes, boards, money and photos save to your account. Open wishwork on any phone or computer, sign in, and it’s all there.</p>${n?`<p class="mute">The ${plural(n,'wish').replace(/wishs$/,'wishes')} on this device move into your account.</p>`:''}`;
 $('#aA').innerHTML=u?'<button type="button" class="btn" id="aOut">Sign out</button><button type="button" class="btn pri" data-close>Done</button>':'<button type="button" class="btn" data-close>Not now</button><button type="button" class="btn pri" id="aGo">Continue with Google</button>';$('#da').showModal()};
-const onSnap=snap=>{const ws=[];let st=null;snap.docs.forEach(d=>{const v=d.data();if(!v)return;if(d.id==='settings')st=v;else if(v.kind==='wish')ws.push(norm({...v,id:d.id}))});S.wishes=ws;if(st)S.set=normSet(st);S.ready=true;if(!snap.metadata.fromCache){const first=!S.sure;S.sure=true;clearTimeout(timer);S.note='';render();if(first){maybeWelcome();runAuto()}return}render()};
+
+const SID=(()=>{try{return(new URLSearchParams(location.search).get('s')||'').replace(/[^a-zA-Z0-9]/g,'').slice(0,24)}catch(e){return''}})();
+const rid=n=>{const a='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=new Uint8Array(n);crypto.getRandomValues(r);let o='';for(const x of r)o+=a[x%a.length];return o};
+const shareUrl=id=>location.origin+location.pathname+'?s='+id;
+const firstName=()=>{const n=(CLOUD.user&&CLOUD.user.displayName)||'';return n.trim().split(/\s+/)[0]||''};
+const shareBoard=()=>UI.board==='all'||S.set.boards.some(b=>b.id===UI.board)?UI.board:'main';
+const shareTitle=(d)=>d.title||(d.name?`${d.name}’s ${d.board&&d.board!=='my board'?d.board:'wishlist'}`:(d.board&&d.board!=='my board'?d.board:'wishlist'));
+const shareItems=b=>S.wishes.filter(w=>w.status==='saving'&&!w.sample&&(b==='all'||bOf(w)===b)).sort((x,y)=>(y.want-x.want)||(x.created-y.created)).slice(0,200).map(w=>({id:w.id,name:w.name,brand:w.brand,price:w.price,url:w.url,photo:w.photo||'',want:w.want,qty:w.qty,det:w.det,coll:w.coll}));
+const shareDoc=(b,sh)=>({owner:CLOUD.user.uid,name:firstName(),title:sh.title,board:b==='all'?'':((S.set.boards.find(x=>x.id===b)||{}).name||''),occ:sh.occ,date:sh.date,msg:sh.msg,cur:S.set.cur,items:shareItems(b),updated:Date.now(),v:1});
+const pubLast={};let pubT=0;
+const queueShare=()=>{if(S.mode!=='cloud'||!CLOUD.user||!Object.keys(S.set.shares).length)return;clearTimeout(pubT);pubT=setTimeout(publishShares,1200)};
+const publishShares=async()=>{if(S.mode!=='cloud'||!CLOUD.user)return true;const fs=CLOUD.fs;let ok=true;
+for(const [b,sh] of Object.entries(S.set.shares)){if(b!=='all'&&!S.set.boards.some(x=>x.id===b))continue;const d=shareDoc(b,sh),key=JSON.stringify({...d,updated:0});if(pubLast[sh.id]===key)continue;
+try{await fs.setDoc(fs.doc(CLOUD.db,'shares',sh.id),d);pubLast[sh.id]=key;const need=[...new Set(d.items.map(x=>x.photo).filter(p=>p&&!sh.up.includes(p)))],done=[];
+for(const ph0 of need){try{const sn=await fs.getDocFromCache(pref('photos',ph0)).catch(()=>fs.getDoc(pref('photos',ph0)));if(sn&&sn.exists()){await fs.setDoc(fs.doc(CLOUD.db,'shares',sh.id,'photos',ph0),{d:sn.data().d});done.push(ph0)}}catch(e){}}
+if(done.length){const cur=S.set.shares[b];if(cur){S.set={...S.set,shares:{...S.set.shares,[b]:{...cur,up:[...cur.up,...done].slice(-400)}}};put('settings',{kind:'settings',...S.set})}}}
+catch(e){ok=false;delete pubLast[sh.id]}}return ok};
+const CL={},clSub={};
+const syncClaims=()=>{if(S.mode!=='cloud'||!CLOUD.user)return;const want=new Set(Object.values(S.set.shares).filter(x=>x.show).map(x=>x.id));for(const id of Object.keys(clSub))if(!want.has(id)){clSub[id]();delete clSub[id];delete CL[id]}
+for(const id of want)if(!clSub[id]){clSub[id]=CLOUD.fs.onSnapshot(CLOUD.fs.collection(CLOUD.db,'shares',id,'claims'),sn=>{const prev=(CL[id]||[]).length;CL[id]=sn.docs.map(d=>({id:d.id,...d.data()}));if(prev&&CL[id].length>prev)toast('Someone just reserved a gift from your list.');render()},()=>{})}};
+const reservedFor=w=>{let n=0;for(const [b,sh] of Object.entries(S.set.shares)){if(!sh.show||!CL[sh.id]||(b!=='all'&&bOf(w)!==b))continue;n+=CL[sh.id].filter(c=>c.id===w.id||c.id.startsWith(w.id+'~')).length}return n};
+const createShare=async(b,o)=>{const sh={id:rid(12),title:o.title||'',occ:o.occ||'',date:o.date||'',msg:o.msg||'',show:!!o.show,up:[]};S.set={...S.set,shares:{...S.set.shares,[b]:sh}};putSet();const ok=await publishShares();if(!ok){const n={...S.set.shares};delete n[b];S.set={...S.set,shares:n};putSet()}return ok};
+const stopShare=async b=>{const sh=S.set.shares[b];if(!sh)return;const fs=CLOUD.fs;try{const c=await fs.getDocs(fs.collection(CLOUD.db,'shares',sh.id,'claims'));for(const d of c.docs)await fs.deleteDoc(fs.doc(CLOUD.db,'shares',sh.id,'claims',d.id)).catch(()=>{});for(const p0 of sh.up)await fs.deleteDoc(fs.doc(CLOUD.db,'shares',sh.id,'photos',p0)).catch(()=>{});await fs.deleteDoc(fs.doc(CLOUD.db,'shares',sh.id))}catch(e){}const n={...S.set.shares};delete n[b];S.set={...S.set,shares:n};delete pubLast[sh.id];putSet();syncClaims()};
+const OCCS=['birthday','christmas','hanukkah','graduation','wedding','baby shower','housewarming','anniversary','valentine’s day','just because'];
+const daysTo=d=>d?Math.round((parseDay(d)-today0())/DAY):null;
+const occLine=(occ,date)=>{const n=daysTo(date);const when=n===null||n<0?'':n===0?'today':n===1?'tomorrow':`in ${n} days · ${fmtDate(date)}`;return[occ,when].filter(Boolean).join(' · ')};
+const openShare=()=>{const b=shareBoard(),sh=S.set.shares[b],bn=b==='all'?'all your wishes':(S.set.boards.find(x=>x.id===b)||{}).name;$('#shT').textContent=sh?'Your share link':'Share '+bn;
+if(S.mode!=='cloud'||!CLOUD.user){$('#shB').innerHTML='<p class="pace">Sign in with Google to share your boards.</p><p class="mute">Friends and family open your link in any browser, no account needed, and can reserve a gift so nobody buys the same thing twice.</p>';$('#shA').innerHTML='<button type="button" class="btn" data-close>Not now</button><button type="button" class="btn pri" id="shIn">Continue with Google</button>';$('#dsh').showModal();return}
+const n=shareItems(b).length,o=sh||{title:'',occ:'',date:'',msg:'',show:false};
+const fields=`<label class="f">Title<input class="in" id="shTitle" maxlength="60" placeholder="${esc(shareTitle({name:firstName(),board:b==='all'?'':bn}))}" value="${esc(o.title)}"></label><div class="r2"><label class="f">Occasion<input class="in lc" id="shOcc" list="occList" maxlength="40" autocapitalize="none" placeholder="Optional, like birthday" value="${esc(o.occ)}"></label><label class="f">Date<input class="in" id="shDate" type="date" value="${esc(o.date)}"></label></div><datalist id="occList">${OCCS.map(x=>`<option value="${esc(x)}">`).join('')}</datalist><label class="f">A note for friends and family<textarea class="in" id="shMsg" maxlength="300" placeholder="Optional, like sizes, or what you love most">${esc(o.msg)}</textarea></label><label class="chk"><input type="checkbox" id="shShow"${o.show?' checked':''}> Show me which gifts are reserved</label><p class="hint">Leave this off to keep it a surprise. Friends always see what’s reserved, so nobody buys the same thing twice.</p>`;
+if(!sh){$('#shB').innerHTML=`<p class="pace">Anyone with the link can see the ${plural(n,'wish').replace(/wishs$/,'wishes')} on this board, with photos, prices and store links, and tap “I’ll get this” to reserve a gift. No account needed. Your money, goals and notes stay private.</p>${fields}`;$('#shA').innerHTML='<button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn pri" id="shMake">Create link</button>';}
+else{const rs=sh.show?(CL[sh.id]||[]):null;$('#shB').innerHTML=`<div class="f"><span>Link</span><div class="shlink"><input class="in" id="shUrl" readonly value="${esc(shareUrl(sh.id))}" aria-label="Share link"><button type="button" class="btn" id="shCopy">Copy</button>${navigator.share?'<button type="button" class="btn pri" id="shSend">Send</button>':''}</div></div><p class="shnote">${rs?(rs.length?`${plural(rs.length,'gift')} reserved: ${esc(rs.map(c=>c.name||'someone').join(', '))}.`:'Nothing reserved yet.'):'Reservations are hidden to keep the surprise. Your list updates for everyone as you add or change wishes.'}</p>${fields}`;$('#shA').innerHTML='<button type="button" class="btn" id="shStop">Stop sharing</button><button type="button" class="btn pri" id="shSave">Save</button>'}
+$('#dsh').showModal()};
+const shOpts=()=>({title:$('#shTitle').value.trim(),occ:$('#shOcc').value.trim().toLowerCase(),date:$('#shDate').value,msg:$('#shMsg').value.trim(),show:$('#shShow').checked});
+const shMake=async()=>{const b=shareBoard();$('#shMake').disabled=true;$('#shMake').textContent='Creating…';const ok=await createShare(b,shOpts());if(!ok){toast('Sharing isn’t switched on yet. Try again in a little while.');$('#dsh').close();return}syncClaims();openShare();toast('Your link is ready.')};
+const shSave=()=>{const b=shareBoard(),sh=S.set.shares[b];if(!sh)return;S.set={...S.set,shares:{...S.set.shares,[b]:{...sh,...shOpts()}}};putSet();queueShare();syncClaims();$('#dsh').close();toast('Saved. Your shared list is up to date.')};
+const shCopy=async()=>{const v=$('#shUrl').value;try{await navigator.clipboard.writeText(v);toast('Link copied.')}catch(e){$('#shUrl').select();toast('Select the link and copy it.')}};
+const shSend=async()=>{const b=shareBoard(),sh=S.set.shares[b];try{await navigator.share({title:'My wishlist',text:'Here’s my wishlist on wishwork.',url:shareUrl(sh.id)})}catch(e){}};
+const shStop=()=>{const b=shareBoard();$('#dsh').close();ask('Stop sharing?','<p class="pace">The link stops working for everyone, and any reservations on it are cleared.</p>',[{label:'Cancel'},{label:'Stop sharing',pri:1,fn:async()=>{await stopShare(b);toast('Sharing stopped.')}}])};
+
+// ---- the page friends and family see ----
+const G={doc:null,claims:[],me:'',ph:{},phWait:new Set()};
+const gName=()=>G.doc?shareTitle(G.doc):'wishlist';
+const renderSharePage=()=>{const el=$('#vShare'),d=G.doc;document.title=d?gName()+' · wishwork':'wishwork';
+const top=`<div class="shtop"><a class="brand" href="${esc(location.pathname)}"><span class="sr">wishwork</span><span aria-hidden="true">w<span class="idot">ı</span>sh<span class="bw">work</span></span></a><a class="btn" href="${esc(location.pathname)}">Make your own</a></div>`;
+if(d===false){el.innerHTML=top+'<div class="shempty"><h1 class="nm">This list isn’t shared anymore</h1><p class="mute">Ask for a new link, or make a wishlist of your own.</p><a class="btn pri" href="'+esc(location.pathname)+'">Start my wishwork</a></div>';return}
+if(!d){el.innerHTML=top+'<div class="shempty"><p class="mute">Opening the wishlist…</p></div>';return}
+S.set={...S.set,cur:CURS.includes(d.cur)?d.cur:'$'};
+const own=G.me&&G.me===d.owner,hide=own,items=(d.items||[]).slice(),cl=G.claims;
+const taken=it=>hide?[]:cl.filter(c=>c.id===it.id||c.id.startsWith(it.id+'~'));
+items.forEach(it=>{if(it.photo&&!G.ph[it.photo]&&!G.phWait.has(it.photo)){G.phWait.add(it.photo);CLOUD.fs.getDoc(CLOUD.fs.doc(CLOUD.db,'shares',SID,'photos',it.photo)).then(sn=>{const b=sn&&sn.exists()?fromData(sn.data().d):null;if(b){G.ph[it.photo]=URL.createObjectURL(b);renderSharePage()}}).catch(()=>{})}});
+const occ=occLine(d.occ,d.date),nm=d.name||'they';
+const cards=items.map(it=>{const t=taken(it),q=it.qty||1,left=Math.max(0,q-t.length),mine=t.find(c=>c.by===G.me);const full=left===0;
+const act=own?'<p class="dt">Friends see “I’ll get this” here.</p>':mine?`<button class="btn" type="button" data-unres="${esc(mine.id)}">You’re getting this · undo</button>`:full?'<button class="btn" type="button" disabled>Reserved</button>':`<button class="btn pri" type="button" data-res="${esc(it.id)}">I’ll get this</button>`;
+return`<article class="gi${full&&!mine?' taken':''}"><div class="gph">${G.ph[it.photo]?`<img src="${esc(G.ph[it.photo])}" alt="">`:'<span class="ge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l6.5 8.5-6.5 8.5-6.5-8.5z"/></svg></span>'}${it.want>=5?'<span class="mw">most wanted</span>':''}${full&&!own?`<span class="rs">${mine?'You’re getting this':'Reserved'}</span>`:''}</div><div class="gb">${it.brand?`<small>${esc(it.brand)}</small>`:''}<h3>${esc(it.name)}</h3>${it.price?`<span class="pr">${esc(money(it.price))}</span>`:''}${it.det?`<span class="dt">${esc(it.det)}</span>`:''}${q>1?`<span class="dt">wants ${q}${t.length&&!own?` · ${t.length} reserved`:''}</span>`:''}<div class="ga">${act}${it.url?`<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">View at store</a>`:''}</div></div></article>`}).join('');
+el.innerHTML=top+`<div class="shhero">${occ?`<span class="occ">${esc(occ)}</span>`:''}<h1 class="nm">${esc(gName())}</h1>${d.msg?`<p class="msg">${esc(d.msg)}</p>`:''}<p class="how">${own?'This is what friends and family see.':`Tap “I’ll get this” to reserve a gift so nobody buys the same thing twice. ${esc(nm)} won’t see who reserved what.`}</p></div>${own?`<p class="shbanner">You’re viewing your own list, so reservations are hidden from you.</p>`:''}${items.length?`<div class="shgrid">${cards}</div>`:'<div class="shempty"><p class="mute">Nothing on this list yet.</p></div>'}<p class="shfoot">Made with wishwork, the vision board you earn. <a href="${esc(location.pathname)}">Make your own wishlist</a></p>`};
+const gAuth=async()=>{if(G.me)return G.me;const cur=CLOUD.auth.currentUser;if(cur){G.me=cur.uid;return G.me}const r=await CLOUD.au.signInAnonymously(CLOUD.auth);G.me=r.user.uid;return G.me};
+const gReserve=id=>{const it=(G.doc.items||[]).find(x=>x.id===id);if(!it)return;ask('Reserve this gift?',`<p class="pace">${esc(it.name)}</p><label class="f">Your name<input class="in" id="gName" maxlength="40" placeholder="So ${esc(G.doc.name||'they')} can thank you later" value="${esc(lsGet('wishwork.giver')||'')}"></label><p class="hint">Others see that it’s reserved, not who reserved it.</p>`,[{label:'Cancel'},{label:'Reserve it',pri:1,fn:async()=>{const name=($('#gName')?$('#gName').value:'').trim().slice(0,40);lsSet('wishwork.giver',name);try{const me=await gAuth();const q=it.qty||1,used=new Set(G.claims.map(c=>c.id));let cid='';for(let k=0;k<q;k++){const c=k?it.id+'~'+k:it.id;if(!used.has(c)){cid=c;break}}if(!cid){toast('Someone just reserved this.');return}await CLOUD.fs.setDoc(CLOUD.fs.doc(CLOUD.db,'shares',SID,'claims',cid),{by:me,name,at:Date.now()});toast('Reserved. It’s yours to get.')}catch(e){toast(e&&e.code==='permission-denied'?'Someone just reserved this.':'Couldn’t reserve it. Check your connection and try again.')}}}])};
+const gUnreserve=cid=>ask('Undo your reservation?','<p class="pace">Others will be able to reserve it again.</p>',[{label:'Keep it'},{label:'Undo',pri:1,fn:async()=>{try{await CLOUD.fs.deleteDoc(CLOUD.fs.doc(CLOUD.db,'shares',SID,'claims',cid));toast('Reservation removed.')}catch(e){toast('Couldn’t undo it. Try again.')}}}]);
+const startSharePage=async()=>{document.body.classList.add('sharing');$('#vShare').hidden=false;renderSharePage();try{await fbLoad();const u=await authUser();if(u)G.me=u.uid;const fs=CLOUD.fs;
+fs.onSnapshot(fs.doc(CLOUD.db,'shares',SID),sn=>{G.doc=sn&&sn.exists()?sn.data():false;renderSharePage()},()=>{G.doc=false;renderSharePage()});
+fs.onSnapshot(fs.collection(CLOUD.db,'shares',SID,'claims'),sn=>{G.claims=sn.docs.map(d=>({id:d.id,...d.data()}));renderSharePage()},()=>{})}catch(e){G.doc=false;renderSharePage()}};
+const onSnap=snap=>{const ws=[];let st=null;snap.docs.forEach(d=>{const v=d.data();if(!v)return;if(d.id==='settings')st=v;else if(v.kind==='wish')ws.push(norm({...v,id:d.id}))});S.wishes=ws;if(st)S.set=normSet(st);S.ready=true;if(!snap.metadata.fromCache){const first=!S.sure;S.sure=true;clearTimeout(timer);S.note='';render();if(first){maybeWelcome();runAuto()}queueShare();syncClaims();return}render()};
 const loadIDB=async()=>{const ws=await IDB.all('wishes');S.wishes=(ws||[]).map(norm);const st=await IDB.get('meta','settings');if(st)S.set=normSet(st);for(const k of Object.keys(purl)){URL.revokeObjectURL(purl[k]);delete purl[k]}const ks=await IDB.keys('photos');for(const k of ks){const b=await IDB.get('photos',k);if(b)purl[k]=URL.createObjectURL(b)}};
 const useLocal=async()=>{S.mode='local';clearTimeout(timer);
 try{await IDB.open();
@@ -1243,6 +1361,7 @@ S.mode='db';renderFoot();
 col.onSnapshot(onSnap,()=>{clearTimeout(timer);S.ready=true;S.note='Your saved wishes can’t be reached right now.';render()});
 };
 const start=data=>{
+if(SID&&!window.claude&&FBC){startSharePage();return}
 data=data||{};UI.view=hashView()||(VIEWS.includes(data.view)?data.view:'today');if(data.board)UI.board=data.board;if(data.tab)UI.tab=data.tab;if(data.coll)UI.coll=data.coll;if(data.sort&&SORT[data.sort])UI.sort=data.sort;if(data.q)UI.q=data.q;
 syncAcct();$('#q').value=UI.q;$('#sort').value=UI.sort;$('#grp').value=GRPS[UI.grp]?UI.grp:'none';render();
 window.claude?.hot?.snapshot?.(()=>({view:UI.view,board:UI.board,tab:UI.tab,coll:UI.coll,sort:UI.sort,q:UI.q,detail:$('#dd').open?UI.detail:'',draft:$('#df').open?readForm():null}));
