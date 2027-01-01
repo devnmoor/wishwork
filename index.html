@@ -86,12 +86,12 @@ body #toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 <header class="top gut"><div class="wrap">
 <span class="brand"><span class="sr">wishwork</span><span aria-hidden="true">w<span class="idot">ı</span>sh<span class="bw">work</span></span></span>
 <nav class="nav" id="nav" aria-label="Sections">
-<button type="button" data-go="today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l6.5 8.5-6.5 8.5-6.5-8.5z"/></svg><span>today</span></button>
+
 <button type="button" data-go="board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="1.5"/><rect x="13" y="4" width="7" height="5" rx="1.5"/><rect x="13" y="11" width="7" height="9" rx="1.5"/><rect x="4" y="15" width="7" height="5" rx="1.5"/></svg><span>board</span></button>
 <button type="button" data-go="money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><path d="M4 7.5V17a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 1 4 7.5z"/><circle cx="16" cy="13.5" r="1.2"/></svg><span>money</span></button>
 <button type="button" data-go="brands"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-4h4v4"/></svg><span>brands</span></button>
 </nav>
-<div class="sbox"><input id="q" type="search" placeholder="search brands, products or your wishes" aria-label="Search brands, products or your wishes" aria-controls="sres" autocomplete="off" autocapitalize="none" enterkeyhint="search"><div class="sres" id="sres" hidden></div></div>
+<div class="sbox"><input id="q" type="search" placeholder="search or paste a link" aria-label="Search brands, products or your wishes, or paste a product link" aria-controls="sres" autocomplete="off" autocapitalize="none" enterkeyhint="search"><div class="sres" id="sres" hidden></div></div>
 <button class="btn ico" id="acctBtn" type="button" aria-label="Account" title="Account" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></button>
 <button class="btn ico" id="setBtn" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
 <button class="btn pri nw" id="newBtn" type="button" aria-label="New wish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>New wish</span></button>
@@ -263,22 +263,7 @@ button.prow:hover b{color:var(--gold)}
 @media(max-width:860px){.mgrid{grid-template-columns:minmax(0,1fr)}.mgrid>.mcol{display:contents}.mgrid .bkbal{order:1}#autoP{order:2}#kPlan{order:3}#kAddP{order:4}#kAboutP{order:5}#kLog{order:6}}
 </style>
 <main id="main">
-<section class="view" id="vToday" aria-label="Today">
-<div class="cover gut" id="cover" hidden><div class="wrap cgrid">
-<div><p class="clogo"><span class="sr">wishwork</span><span aria-hidden="true">w<span class="idot">ı</span>sh<span class="bw">work</span></span></p><p class="cline">A vision board you earn.</p><p class="csub">Pin what you want. Unlock it with work, a goal, or both.</p></div>
-<div class="cstage" aria-hidden="true">
-<div class="ccard c1"><span class="cbdg">Unlocked</span><div><b>Cashmere coat</b><span>Ready when you are</span></div></div>
-<div class="ccard c2"><div><b>Gold bangle</b><span>84 hours to go</span><i><em style="width:36%"></em></i></div></div>
-<div class="ccard c3"><div><b>Weekend in Paris</b><span>2 of 3 milestones</span><i><em style="width:67%"></em></i></div></div>
-</div></div></div>
-<div class="hero band gut"><div class="wrap" id="hero"><p>Opening your wishlist…</p></div></div>
-<div class="band gut" id="dropS" hidden><div class="wrap"><div class="bh"><h2 class="scr">Price drops</h2></div><div class="nlist" id="drops"></div></div></div>
-<div class="band gut" id="nxS" hidden><div class="wrap"><div class="bh"><h2 class="scr">Up next</h2><button class="link" type="button" data-go="board">see your whole board</button></div><div class="nlist" id="nx"></div></div></div>
-<div class="mo band gut" id="mo" hidden><div class="wrap">
-<div><h2 class="scr">Momentum</h2><p class="mofig" id="moT"></p><p id="moS"></p><div class="weeks" id="weeks"></div></div>
-<div><h2 class="scr">Lately</h2><ul class="feed" id="feed"></ul></div>
-</div></div>
-</section>
+
 
 <style>
 .qadd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;max-width:720px;margin:0 0 30px;padding:6px 6px 6px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--gold)}
@@ -334,17 +319,25 @@ button.prow:hover b{color:var(--gold)}
 .none{padding:40px 0;color:var(--mute);text-align:center}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cap{padding:10px}.bt h3{font-size:15px}.bt p{font-size:13px}.bt small{display:none}.card{border-radius:14px}}
 </style>
-<section class="view" id="vBoard" aria-label="Board" hidden>
+<section class="view" id="vBoard" aria-label="Board">
+<div class="cover gut" id="cover" hidden><div class="wrap cgrid">
+<div><p class="clogo"><span class="sr">wishwork</span><span aria-hidden="true">w<span class="idot">ı</span>sh<span class="bw">work</span></span></p><p class="cline">A vision board you earn.</p><p class="csub">Pin what you want. Unlock it with work, a goal, or both.</p></div>
+<div class="cstage" aria-hidden="true">
+<div class="ccard c1"><span class="cbdg">Unlocked</span><div><b>Cashmere coat</b><span>Ready when you are</span></div></div>
+<div class="ccard c2"><div><b>Gold bangle</b><span>84 hours to go</span><i><em style="width:36%"></em></i></div></div>
+<div class="ccard c3"><div><b>Weekend in Paris</b><span>2 of 3 milestones</span><i><em style="width:67%"></em></i></div></div>
+</div></div></div>
+<div class="hero band gut" id="heroS"><div class="wrap" id="hero"><p>Opening your wishlist…</p></div></div>
 <nav class="boards gut" id="boards" aria-label="Boards"></nav>
-<div class="band gut"><div class="wrap">
-<div class="bh"><div><h1 class="scr" id="bTitle">your board</h1><p class="mute" id="bSum"></p></div><div class="bctl"><button class="btn" type="button" id="shBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button><select id="grp" aria-label="Group wishes"><option value="coll">Group by collection</option><option value="brand">Group by brand</option><option value="mode">Group by how you’ll get it</option><option value="want">Group by how much you want it</option><option value="due">Group by target date</option><option value="none">No groups</option></select><select id="sort" aria-label="Sort wishes"><option value="close">Closest to unlocking</option><option value="want">Want it most</option><option value="due">Target date</option><option value="high">Price, high to low</option><option value="low">Price, low to high</option><option value="new">Newest</option></select></div></div>
-<form class="qadd" id="qa" novalidate><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><input id="qaUrl" type="url" inputmode="url" placeholder="Paste a product link to pin it" aria-label="Product link" autocomplete="off"><button class="btn pri" type="submit" id="qaGo">Pin it</button></form>
+<div class="band gut" id="bMain"><div class="wrap">
+<div class="bh"><div><h1 class="scr" id="bTitle">your board</h1><p class="mute" id="bSum"></p></div><div class="bctl"><button class="btn" type="button" id="shBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button><select id="arr" aria-label="Arrange wishes"><option value="coll">By collection</option><option value="brand">By brand</option><option value="close">Closest to unlocking</option><option value="want">Want it most</option><option value="new">Newest first</option></select></div></div>
+<div class="focus" id="focus" hidden></div>
+<div class="drops" id="dropS" hidden><div id="drops"></div></div>
 <div class="ctl">
-<div class="tabs" id="tabs" role="group" aria-label="Status"></div>
-<div class="tabs chips" id="chips" role="group" aria-label="Collections"></div>
 <div class="samp" id="samp" hidden>These are example wishes. <button class="link" id="clearSamples" type="button">Remove the examples</button></div>
 </div>
 <div id="list"></div>
+<div class="arch" id="arch"></div>
 </div></div>
 </section>
 
@@ -391,7 +384,11 @@ button.prow:hover b{color:var(--gold)}
 </div>
 <div class="mcol"><div id="kPlan"></div><div id="kLog"></div></div>
 </div>
-</div></div></section>
+</div></div><div class="mo band gut" id="mo" hidden><div class="wrap">
+<div><h2 class="scr">Momentum</h2><p class="mofig" id="moT"></p><p id="moS"></p><div class="weeks" id="weeks"></div></div>
+<div><h2 class="scr">Lately</h2><ul class="feed" id="feed"></ul></div>
+</div></div>
+</section>
 <section class="view" id="vBrands" aria-label="Brands" hidden><div class="band gut"><div class="wrap">
 <div class="vh"><h1 class="scr">Brands</h1><p class="mute">Find something you love, copy its link, then paste it anywhere in wishwork and it’s pinned.</p><div><button type="button" class="btn" id="anyBtn" data-any hidden>Add from any store, on any device</button></div></div>
 <input class="in" id="brQ" type="search" placeholder="search brands or products" aria-label="Search brands or products" autocomplete="off" autocapitalize="none">
@@ -547,12 +544,11 @@ textarea.in{min-height:76px;resize:vertical}
 <form id="sForm" novalidate>
 <div class="dh"><h2 class="scr" id="sT">Settings</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
 <div class="db">
-<div class="f"><label class="f" for="sCool">Cooling-off period, in days</label><input class="in" id="sCool" type="number" inputmode="numeric" min="0" max="90" step="1"><p class="hint">A new wish has to wait this long before you can treat yourself, so you only buy what you still want.</p></div>
 <div class="f" id="sAcct" hidden><span>Account</span><p class="hint" id="sAcctH"></p><div><button type="button" class="btn" id="sAcctB">Sign in</button></div></div>
 <div class="f" id="sAnyW" hidden><span>Add from anywhere</span><p class="hint">A wishwork button next to the cart on store sites, and Add to wishwork in your phone’s Share menu.</p><div><button type="button" class="btn" data-any>Set it up</button></div></div>
 <div class="f" id="sPricesW"><span>Price checks</span><label class="chk"><input type="checkbox" id="sPrices"> Check prices on wishes with a link, about once a day</label><p class="hint">wishwork updates the price when the store changes it and tells you when it drops.</p></div>
 <div class="f" id="bkS" hidden><span>Backup</span><p class="hint">Your board is saved on this device. Download a backup to keep it safe or to move it to another phone or computer.</p><div class="quick"><button type="button" class="btn" id="bkDown">Download a backup</button><button type="button" class="btn" id="bkUp">Restore from a backup</button><input type="file" id="bkFile" accept="application/json,.json" hidden aria-label="Choose a backup file"></div><p class="hint" id="bkH" aria-live="polite"></p></div>
-<div class="f"><span>Share your list</span><div><button type="button" class="btn" id="copyBtn">copy my list</button></div></div>
+<div class="f" id="sCopy" hidden><span>Share your list</span><div><button type="button" class="btn" id="copyBtn">copy my list</button></div></div>
 <label class="f">Currency<select class="in" id="sCur"><option>$</option><option>€</option><option>£</option><option>¥</option><option>₹</option><option>₩</option><option>C$</option><option>A$</option></select></label>
 </div>
 <div class="df"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri" type="submit">Save</button></div>
@@ -606,7 +602,7 @@ const CURS=['$','€','£','¥','₹','₩','C$','A$'];
 const WANT=['','Pretty, not essential','Would love it','Really want it','Dream piece','Obsessed'];
 const DAY=864e5;
 const S={assets:null,wishes:[],set:{rate:20,cool:7,cur:'$',focus:'',bank:{bal:0,monthly:0,style:'mix',log:[],auto:{on:false,amt:0,freq:'2week',next:'',anc:0},fund:true},boards:[{id:'main',name:'my board'}],prices:true,shares:{}},mode:'loading',ready:false,sure:false,note:''};
-const UI={grp:(()=>{try{return localStorage.getItem('wishwork.grp')||'coll'}catch(e){return'coll'}})(),view:'today',tab:'active',coll:'all',sort:'close',q:'',detail:'',board:(()=>{try{return localStorage.getItem('wishwork.board')||'all'}catch(e){return'all'}})()};
+const UI={grp:(()=>{try{return localStorage.getItem('wishwork.grp')||'coll'}catch(e){return'coll'}})(),view:'board',tab:'active',coll:'all',sort:'close',q:'',detail:'',board:(()=>{try{return localStorage.getItem('wishwork.board')||'all'}catch(e){return'all'}})()};
 const F={board:'',lp:0,id:'',mode:'earn',want:3,gType:'steps',photo:'',orig:'',fresh:[],saved:false,busy:false};
 const FROMEXT=(()=>{try{return new URLSearchParams(location.search).get('from')==='ext'}catch(e){return false}})();
 const SHARED=(()=>{try{const q=new URLSearchParams(location.search);const v=q.get('url')||q.get('text')||q.get('title')||'';if(v&&(q.has('url')||q.has('text'))){history.replaceState(null,'',location.pathname+location.hash);return v}}catch(e){}return''})();
@@ -644,7 +640,7 @@ const info=w=>{
 const hasM=w.mode!=='achieve',hasG=w.mode!=='earn',e=r2(w.log.reduce((a,x)=>a+x.amt,0)),p=w.price,left=Math.max(0,r2(p-e));
 const mPct=p>0?Math.min(1,Math.max(0,e/p)):0,g=gInfo(w),mDone=!hasM||(p>0&&e>=p),gDone=!hasG||g.complete;
 const pct=hasM&&hasG?(mPct+g.pct)/2:hasM?mPct:g.pct,active=w.status==='saving',unlocked=active&&mDone&&gDone;
-const coolLeft=Math.max(0,Math.ceil(S.set.cool-(Date.now()-w.created)/DAY)),dueIn=w.due?Math.round((parseDay(w.due)-today0())/DAY):null;
+const coolLeft=0,dueIn=w.due?Math.round((parseDay(w.due)-today0())/DAY):null;
 return{hasM,hasG,e,p,left,mPct,g,mDone,gDone,pct,active,unlocked,coolLeft,dueIn};
 };
 const pace=(w,i)=>{
@@ -687,47 +683,41 @@ const inBoard=w=>UI.board==='all'||bOf(w)===UI.board;
 const BW=()=>S.wishes.filter(inBoard);
 const cover=()=>{let run=S.set.bank.bal;const m={};S.wishes.filter(w=>w.status==='saving'&&w.mode==='achieve'&&w.price>0).sort((a,b)=>(b.want-a.want)||(a.created-b.created)).forEach(w=>{if(run>=w.price){m[w.id]=0;run-=w.price}else{m[w.id]=r2(w.price-Math.max(0,run));run=Math.max(0,run-w.price)}});return m};
 const bankOn=()=>{const k=S.set.bank;return k.bal!==0||k.monthly>0||k.log.length>0||k.auto.on};
-const pick=()=>{const act=S.wishes.filter(w=>w.status==='saving');if(!act.length)return null;return act.find(w=>w.id===S.set.focus)||act.slice().sort((a,b)=>{const x=info(a),y=info(b);return(x.unlocked-y.unlocked)||(b.want-a.want)||(y.pct-x.pct)||(a.created-b.created)})[0]};
+const pick=xs=>{const act=(xs||S.wishes).filter(w=>w.status==='saving');if(!act.length)return null;return act.find(w=>w.id===S.set.focus)||act.slice().sort((a,b)=>{const x=info(a),y=info(b);return(x.unlocked-y.unlocked)||(b.want-a.want)||(y.pct-x.pct)||(a.created-b.created)})[0]};
 
 const todayLine=()=>{const all=work(),t=ymd(new Date()),ws=all.filter(x=>ymd(new Date(x.t))===t),amt=ws.reduce((a,x)=>a+x.amt,0),st=streak(all);
 if(ws.length)return`Today: ${amt>0?'+'+money(amt)+' earned':plural(ws.length,'check-in')}. ${st>1?`That’s ${st} days in a row. Keep it going.`:'Come back tomorrow to start a streak.'}`;
 return st?`Nothing logged today. Log something to keep your ${st}-day streak alive.`:'Nothing logged today yet.'};
 const renderHero=()=>{
-const h=$('#hero');$('#cover').hidden=!(S.ready&&!S.wishes.length);
+const h=$('#hero'),empty=S.ready&&!S.wishes.length;$('#cover').hidden=!empty;$('#heroS').hidden=S.ready&&!empty;$('#bMain').hidden=!S.ready||empty;$('#boards').hidden=!S.ready||empty;
 if(!S.ready){h.innerHTML=`<div class="hgrid"><div class="hph"><div class="ph empty"><div class="mono"></div></div></div><div><h1 class="nm">Opening your board</h1><p class="meta">${esc(S.note||'One moment.')}</p></div></div>`;return}
-const w=pick();
+if(!empty){renderFocus();return}
+const w=null;
 if(!w){h.innerHTML=`<div class="hgrid"><div class="hph"><button class="ph empty" type="button" data-new aria-label="Add your first dream piece"><div class="mono"><div class="addph">${PLUS}<span>Add your first dream piece</span></div></div></button></div><div><div class="kick">${S.wishes.length?'Nothing to work toward right now':'Your vision board is empty'}</div><h1 class="nm">${S.wishes.length?'Pin your next dream piece':'Build your vision board'}</h1><p class="meta">Paste a link to any piece you want, anywhere in wishwork, and it’s pinned with its photo, name and price. Then unlock it by saving up, hitting a goal, or both.</p><div class="quick" style="margin-top:22px"><button class="qb" type="button" data-new>Add a dream piece</button>${S.sure&&!S.wishes.length?'<button class="qb ol" type="button" id="sampleBtn">Show me examples</button>':''}</div><ul class="ways"><li><b>Save up for it</b><span>Don’t have the money yet? Payday autopilot saves for you, and extra work like a no-spend weekend gets you there faster.</span></li><li><b>Earn it with a goal</b><span>Can already afford it? Unlock it by hitting a goal first, like all A’s this semester or a habit you keep for 30 days.</span></li><li><b>Both</b><span>For the big ones: save the money and hit the goal before it unlocks.</span></li></ul></div></div>`;return}
+};
+const renderFocus=()=>{const fc=$('#focus'),w=UI.tab==='active'&&!UI.q.trim()?pick(BW()):null;fc.hidden=!w;if(!w){fc.innerHTML='';return}
 const i=info(w),qs=[];
 if(i.active&&!i.unlocked){
 if(i.hasG&&!i.gDone){const g=w.goal;if(g.type==='count'){const done=g.daily&&checkedToday(g);qs.push(`<button class="qb" type="button" data-check="${esc(w.id)}"${done?' disabled':''}>${done?'Checked in today':'Check in'}</button>`)}else{const nx=g.steps.find(s=>!s.done);if(nx)qs.push(`<button class="qb" type="button" data-step="${esc(w.id)}|${esc(nx.id)}">Done: ${esc(nx.label)}</button>`)}}
 if(i.hasM&&!i.mDone)w.tasks.slice(0,3).forEach(t=>qs.push(`<button class="qb" type="button" data-do="${esc(w.id)}|${esc(t.id)}">${esc(t.label)} +${esc(money(t.value))}</button>`));
 }
-const doWork=qs.length>0;
 qs.push(`<button class="qb ol" type="button" data-open="${esc(w.id)}">Open</button>`);
 let big,unit;
-if(i.unlocked){big='Unlocked';unit=''}
+if(i.unlocked){big='Unlocked';unit='ready when you are'}
 else if(i.hasM&&!i.mDone){if(S.set.rate){big=hrs(i.left);unit='hours of work to go'}else{big=money(i.left);unit='to go'}}
 else{const n=i.g.total-i.g.done;big=String(n);unit=(w.goal.type==='count'?w.goal.unit:(n===1?'milestone':'milestones'))+' to go'}
 const bars=[];
 if(i.hasM)bars.push(`<div class="blabel"><span>${esc(money(i.e))} of ${esc(money(i.p))} earned</span><span>${Math.floor(i.mPct*100)}%</span></div><div class="bar"><i style="width:${i.mPct*100}%"></i></div>`);
 if(i.hasG)bars.push(`<div class="blabel"><span>${esc(w.goal.title||'The achievement')}</span><span>${i.g.done} of ${i.g.total}</span></div><div class="bar"><i style="width:${i.g.pct*100}%"></i></div>`);
-const all=work(),st=streak(all),kb=S.set.bank,au=kb.auto;
-const act=S.wishes.filter(x=>x.status==='saving').map(x=>[x,info(x)]);
-const unl=act.filter(([,y])=>y.unlocked).length+S.wishes.filter(x=>x.status==='bought'||x.status==='gifted').length,tot=S.wishes.filter(x=>x.status!=='released').length;
-const sub=[w.brand,i.p?money(i.p):''].filter(Boolean).join(' · ');
-h.innerHTML=`<div class="hgrid"><div class="hph">${ph(w,i,'',true)}</div><div><div class="kick">${w.id===S.set.focus?'Your focus':'Working toward'} · ${esc(w.coll)}</div><h1 class="nm">${esc(w.name)}</h1>${sub?`<div class="brandline">${esc(sub)}</div>`:''}<div class="huge"><b>${esc(big)}</b>${unit?`<span>${esc(unit)}</span>`:''}</div>${bars.join('')}<p class="meta">${esc(pace(w,i))}</p>${i.active?`<div class="today">${esc(todayLine())}</div>`:''}${doWork?'<div class="ql">Put in the work</div>':'<div class="ql"></div>'}<div class="quick">${qs.join('')}</div></div></div><div class="hstats"><div><b>${st}</b>day streak</div><div><b>${esc(money(kb.bal))}</b><button class="link" type="button" data-go="money">in your bank</button></div>${au.on&&au.amt>0&&au.next?`<div><b>${esc(fmtDate(au.next))}</b>next payday · +${esc(money(au.amt))}</div>`:'<div><button class="link" type="button" data-go="money">turn on payday autopilot</button></div>'}<div><b>${unl} of ${tot}</b>unlocked</div></div>`;
+const kb=S.set.bank,au=kb.auto,sub=[w.brand,i.p?money(i.p):''].filter(Boolean).join(' · ');
+fc.innerHTML=`<div class="fc"><div class="fph">${ph(w,i,'',true)}</div><div class="fmain"><div class="kick">${w.id===S.set.focus?'Your focus':'Working toward'} · ${esc(w.coll)}</div><h2 class="nm fname"><button type="button" data-open="${esc(w.id)}">${esc(w.name)}</button></h2>${sub?`<div class="brandline">${esc(sub)}</div>`:''}<div class="fbars">${bars.join('')}</div><p class="meta">${esc(pace(w,i))}</p></div><div class="fside"><div class="huge"><b>${esc(big)}</b>${unit?`<span>${esc(unit)}</span>`:''}</div><div class="quick">${qs.join('')}</div></div><div class="ffoot">${i.active?`<span class="today">${esc(todayLine())}</span>`:''}<span><b>${esc(money(kb.bal))}</b> <button class="link" type="button" data-go="money">in your bank</button></span>${au.on&&au.amt>0&&au.next?`<span>next payday <b>${esc(fmtDate(au.next))}</b> · +${esc(money(au.amt))}</span>`:'<button class="link" type="button" data-go="money">turn on payday autopilot</button>'}</div></div>`;
 };
+const renderArch=()=>{const el=$('#arch');if(!S.ready||!S.wishes.length){el.innerHTML='';return}if(UI.tab==='done'){el.innerHTML='<button class="link" type="button" data-tab="active">back to your wishes</button>';return}const xs=BW(),got=xs.filter(w=>w.status==='bought'||w.status==='gifted').length,lg=xs.filter(w=>w.status==='released').length;el.innerHTML=got+lg?`<button class="link" type="button" data-tab="done">${esc([got?`treated myself (${got})`:'',lg?`let go (${lg})`:''].filter(Boolean).join(' · '))}</button>`:''};
 const TABS=[['active','Wishlist'],['un','Unlocked'],['got','Treated myself'],['let','Let go']];
-const inTab=(w,i,t)=>t==='active'?i.active:t==='un'?i.unlocked:t==='got'?(w.status==='bought'||w.status==='gifted'):w.status==='released';
+const inTab=(w,i,t)=>t==='active'?i.active:!i.active;
+const ARR={coll:['coll','close'],brand:['brand','close'],close:['none','close'],want:['none','want'],new:['none','new']};
+const setArr=a=>{if(!ARR[a])a='coll';UI.arr=a;[UI.grp,UI.sort]=ARR[a];const el=$('#arr');if(el)el.value=a};
 const SORT={close:(a,b)=>(b.i.unlocked-a.i.unlocked)||b.i.pct-a.i.pct,want:(a,b)=>(b.w.want-a.w.want)||b.i.pct-a.i.pct,due:(a,b)=>(a.i.dueIn??1e9)-(b.i.dueIn??1e9),high:(a,b)=>b.i.p-a.i.p,low:(a,b)=>a.i.p-b.i.p,new:(a,b)=>b.w.created-a.w.created};
-const renderTabs=()=>{
-const all=BW().map(w=>({w,i:info(w)}));
-$('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab" type="button" data-tab="${k}" aria-pressed="${UI.tab===k}">${l}<small>${all.filter(x=>inTab(x.w,x.i,k)).length}</small></button>`).join('');
-const cs=[...new Set(all.filter(x=>inTab(x.w,x.i,UI.tab)).map(x=>x.w.coll))].sort((a,b)=>a.localeCompare(b));
-if(UI.coll!=='all'&&!cs.includes(UI.coll))UI.coll='all';
-$('#chips').innerHTML=cs.length>1?[['all','all collections'],...cs.map(c=>[c,c])].map(([k,l])=>`<button class="tab" type="button" data-coll="${esc(k)}" aria-pressed="${UI.coll===k}">${esc(l)}</button>`).join(''):'';
-$('#chips').hidden=cs.length<2;
-};
 const cardLine=(w,i)=>{if(!i.active)return w.doneAt?sd(w.doneAt):'';if(i.unlocked)return i.coolLeft?`Yours in ${plural(i.coolLeft,'day')}`:'Ready when you are';if(i.hasG&&!i.gDone&&i.g.total===0)return'set your goal';if(i.hasM&&!i.mDone){if(i.p<=0)return'add a price';const et=ETA[w.id];if(et&&et.n)return`ready around ${fmtDate(et.date)}`;return S.set.rate?`${hrs(i.left)} hours to go`:`${money(i.left)} to go`}const n=i.g.total-i.g.done;return`${n} ${w.goal.type==='count'?w.goal.unit:(n===1?'milestone':'milestones')} to go`};
 const heat=n=>`<span class="heat" title="${esc(WANT[n])}" aria-label="Want: ${n} of 5">${[1,2,3,4,5].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</span>`;
 const card=({w,i})=>{
@@ -741,7 +731,7 @@ if(i.active){const rv=reservedFor(w);if(rv)b.push(`<span class="bdg rsv">${w.qty
 const line=cardLine(w,i);
 const bars=[];if(i.hasM)bars.push(i.mPct);if(i.hasG)bars.push(i.g.pct);
 const sub=[w.brand,i.p?money(i.p):''].filter(Boolean).join(' · ');
-return`<button class="card${w.photo?' hp':''}" type="button" data-open="${esc(w.id)}" style="${fin(w.color)}">${ph(w,i,'')}<div class="cap"><div class="tp"><span class="bdgs">${b.join('')}</span>${heat(w.want)}</div><div class="bt">${sub?`<small>${esc(sub)}</small>`:''}<h3 class="nm">${esc(w.name)}</h3><p>${esc(line)}</p>${i.active&&!i.unlocked?`<div class="cb2">${bars.map(p=>`<span><i style="width:${(p*100).toFixed(1)}%"></i></span>`).join('')}</div>`:''}</div></div></button>`;
+return`<button class="card${w.photo?' hp':''}" type="button" data-open="${esc(w.id)}" style="${fin(w.color)}">${ph(w,i,'')}<div class="cap"><div class="tp"><span class="bdgs">${b.join('')}</span></div><div class="bt">${sub?`<small>${esc(sub)}</small>`:''}<h3 class="nm">${esc(w.name)}</h3><p>${esc(line)}</p>${i.active&&!i.unlocked?`<div class="cb2">${bars.map(p=>`<span><i style="width:${(p*100).toFixed(1)}%"></i></span>`).join('')}</div>`:''}</div></div></button>`;
 };
 const renderList=()=>{
 const L=$('#list');
@@ -752,8 +742,8 @@ if(UI.coll!=='all')items=items.filter(x=>x.w.coll===UI.coll);
 if(q)items=items.filter(x=>[x.w.name,x.w.brand,x.w.coll,x.w.note,x.w.goal.title].join(' ').toLowerCase().includes(q));
 items.sort(SORT[UI.sort]||SORT.close);
 const add=UI.tab==='active'&&!q?'<button class="card add" type="button" data-new><i>+</i><span>Add a dream piece</span></button>':'';
-if(!items.length&&!add){L.innerHTML=`<p class="none">${q?'No wishes match that search.':{un:'Nothing unlocked yet. Keep going.',got:'Nothing here yet. Your first treat is on its way.',let:'Nothing let go.'}[UI.tab]||'Nothing here yet.'}</p>`;return}
-const g=GRPS[UI.grp];if(!g||!items.length){L.innerHTML=`<div class="grid">${items.map(card).join('')}${add}</div>`;return}
+if(!items.length&&!add){L.innerHTML=`<p class="none">${q?'No wishes match that search.':UI.tab==='done'?'Nothing here yet. Your first treat is on its way.':'Nothing here yet.'}</p>`;return}
+const g=UI.tab==='done'?GRPS.status:GRPS[UI.grp];if(!g||!items.length){L.innerHTML=`<div class="grid">${items.map(card).join('')}${add}</div>`;return}
 const m=new Map();items.forEach(x=>{const k=g.k(x.w,x.i);if(!m.has(k))m.set(k,[]);m.get(k).push(x)});
 const last=k=>k==='other'||k==='no brand';const keys=[...m.keys()].sort(g.o?(a,b)=>g.o.indexOf(a)-g.o.indexOf(b):(a,b)=>(last(a)-last(b))||a.localeCompare(b));
 L.innerHTML=keys.map(k=>{let xs=m.get(k);if(g.sub){const sm=new Map();xs.forEach(x=>{const s0=g.sub(x.w);if(!sm.has(s0))sm.set(s0,[]);sm.get(s0).push(x)});xs=[...sm.values()].flat()}
@@ -762,11 +752,11 @@ const meta=[plural(xs.length,'wish').replace(/wishs$/,'wishes'),subs.length?(sub
 return`<section class="grp" style="--n:${Math.min(xs.length,6)}"><div class="grph"><h2 class="scr">${esc(g.l(k))}</h2><span>${esc(meta)}</span></div><div class="grid">${xs.map(card).join('')}</div></section>`}).join('')+(add?`<div class="grid">${add}</div>`:'');
 };
 const DUE=['past target','within a month','within 3 months','later','no target date'];
-const GRPS={coll:{k:w=>w.coll||'other',l:k=>k,sub:w=>w.brand},brand:{k:w=>w.brand||'no brand',l:k=>k,sub:w=>w.coll},mode:{k:w=>w.mode,l:k=>({earn:'save up for it',achieve:'earn it with a goal',both:'save up + goal'})[k],o:['earn','both','achieve']},want:{k:w=>String(w.want),l:k=>WANT[+k].toLowerCase(),o:['5','4','3','2','1']},due:{k:(w,i)=>i.dueIn===null?'no target date':i.dueIn<0?'past target':i.dueIn<=31?'within a month':i.dueIn<=92?'within 3 months':'later',l:k=>k,o:DUE}};
+const GRPS={status:{k:w=>w.status,l:k=>({bought:'treated myself',gifted:'gifted to you',released:'let go'})[k],o:['bought','gifted','released']},coll:{k:w=>w.coll||'other',l:k=>k,sub:w=>w.brand},brand:{k:w=>w.brand||'no brand',l:k=>k,sub:w=>w.coll},mode:{k:w=>w.mode,l:k=>({earn:'save up for it',achieve:'earn it with a goal',both:'save up + goal'})[k],o:['earn','both','achieve']},want:{k:w=>String(w.want),l:k=>WANT[+k].toLowerCase(),o:['5','4','3','2','1']},due:{k:(w,i)=>i.dueIn===null?'no target date':i.dueIn<0?'past target':i.dueIn<=31?'within a month':i.dueIn<=92?'within 3 months':'later',l:k=>k,o:DUE}};
 const nrow=({w,i})=>`<button class="nrow" type="button" data-open="${esc(w.id)}"><span class="th${w.photo?' has':''}">${w.photo?`<img src="${esc(photoSrc(w.photo))}" alt="" loading="lazy">`:''}</span><span class="nt"><b>${esc(w.name)}</b><span>${esc(cardLine(w,i))}</span><span class="bar"><i style="width:${(i.pct*100).toFixed(1)}%"></i></span></span><i class="pc">${i.unlocked?'unlocked':Math.floor(i.pct*100)+'%'}</i></button>`;
-const renderDrops=()=>{const el=$('#dropS'),xs=S.wishes.filter(w=>w.status==='saving'&&w.chk.was>w.price&&w.price>0&&Date.now()-w.chk.at<14*DAY).sort((a,b)=>(b.chk.was-b.price)/b.chk.was-(a.chk.was-a.price)/a.chk.was);el.hidden=!S.ready||!xs.length;if(el.hidden)return;$('#drops').innerHTML=xs.map(w=>{const i=info(w),pct=Math.round((1-w.price/w.chk.was)*100);return`<button class="nrow" type="button" data-open="${esc(w.id)}"><span class="th${w.photo?' has':''}">${w.photo?`<img src="${esc(photoSrc(w.photo))}" alt="" loading="lazy">`:''}</span><span class="nt"><b>${esc(w.name)}</b><span>${esc(`now ${money(w.price)}, down from ${money(w.chk.was)}`)}</span></span><i class="pc">−${pct}%</i></button>`}).join('')};
+const renderDrops=()=>{const el=$('#dropS'),xs=UI.tab==='active'&&S.ready?BW().filter(w=>w.status==='saving'&&w.chk.was>w.price&&w.price>0&&Date.now()-w.chk.at<14*DAY).sort((a,b)=>(b.chk.was-b.price)/b.chk.was-(a.chk.was-a.price)/a.chk.was):[];el.hidden=!xs.length;if(el.hidden)return;$('#drops').innerHTML=xs.map(w=>{const pct=Math.round((1-w.price/w.chk.was)*100);return`<button class="drow" type="button" data-open="${esc(w.id)}"><span class="dk">price drop</span><span class="dt">${esc(`${w.name} is now ${money(w.price)}, down from ${money(w.chk.was)}`)}</span><i>−${pct}%</i></button>`}).join('')};
 const renderNext=()=>{const el=$('#nxS'),f=pick(),xs=S.wishes.filter(w=>w.status==='saving'&&(!f||w.id!==f.id)).map(w=>({w,i:info(w)})).sort(SORT.close).slice(0,6);el.hidden=!S.ready||!xs.length;if(!el.hidden)$('#nx').innerHTML=xs.map(nrow).join('')};
-const renderBSum=()=>{const sb=$('#shBtn');sb.hidden=!FBC||!!window.claude;if(!sb.hidden){const sh=S.set.shares[shareBoard()];sb.querySelector('span').textContent=sh?'Shared':'Share';sb.classList.toggle('on',!!sh)}const b=S.set.boards.find(x=>x.id===UI.board);$('#bTitle').textContent=UI.board==='all'?'all your wishes':(b?b.name:'your board');const xs=BW(),act=xs.filter(x=>x.status==='saving').map(info),toGo=act.reduce((a,y)=>a+(y.hasM?y.left:0),0),unl=act.filter(y=>y.unlocked).length+xs.filter(x=>x.status==='bought'||x.status==='gifted').length;$('#bSum').textContent=S.ready&&xs.length?[`${act.length} in progress`,toGo>0?money(toGo)+' still to save':'',`${unl} unlocked`].filter(Boolean).join(' · '):''};
+const renderBSum=()=>{const sb=$('#shBtn');sb.hidden=!FBC||!!window.claude;if(!sb.hidden){const sh=S.set.shares[shareBoard()];sb.querySelector('span').textContent=sh?'Shared':'Share';sb.classList.toggle('on',!!sh)}const b=S.set.boards.find(x=>x.id===UI.board);$('#bTitle').textContent=UI.tab==='done'?'treated myself and let go':UI.board==='all'?'all your wishes':(b?b.name:'your board');const xs=BW(),act=xs.filter(x=>x.status==='saving').map(info),toGo=act.reduce((a,y)=>a+(y.hasM?y.left:0),0),unl=act.filter(y=>y.unlocked).length+xs.filter(x=>x.status==='bought'||x.status==='gifted').length;$('#bSum').textContent=S.ready&&xs.length?[`${act.length} in progress`,toGo>0?money(toGo)+' still to save':'',`${unl} unlocked`].filter(Boolean).join(' · '):'';const dn=UI.tab==='done';$('.bctl').hidden=dn;if(dn){const xs=BW(),got=xs.filter(w=>w.status==='bought'||w.status==='gifted').length,lg=xs.filter(w=>w.status==='released').length;$('#bSum').textContent=[got?plural(got,'treat'):'',lg?lg+' let go':''].filter(Boolean).join(' · ')}};
 const wkStart=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
 const renderMo=()=>{
 const mo=$('#mo');mo.hidden=!S.ready||!S.wishes.length;if(mo.hidden)return;
@@ -780,7 +770,7 @@ $('#feed').innerHTML=ws.slice(0,8).map(x=>`<li><span>${esc(x.label)}</span><span
 };
 const renderFoot=()=>{const el=$('#store'),n=S.note?S.note+' ':'';if(S.mode==='cloud'&&CLOUD.user){el.innerHTML=esc(n+`Saved to your account (${CLOUD.user.email||CLOUD.user.displayName||'Google'}). Sign in on any phone or computer to see your board.`);return}if(S.mode==='local'&&FBC){el.innerHTML=esc(n+'Saved on this device only. ')+'<button class="link" type="button" id="fIn">Sign in with Google</button> '+esc('to keep your board on every device.');return}el.textContent=n+(S.mode==='db'?'Saved to your Claude account and private to you. If you share this page, other people get their own empty wishlist.':S.mode==='local'?(S.idb?'Saved privately on this device. Use Settings to download a backup or move your board to another device.':'Saved in this browser only.'):'Connecting…')};
 let lastDl='';
-const render=()=>{loadPhotos();ETA=etas();showView();renderBoards();renderHero();renderDrops();renderNext();renderBSum();renderTabs();renderList();renderMo();renderFoot();if(UI.view==='money')renderBank();$('#samp').hidden=!S.wishes.some(w=>w.sample);if($('#dd').open)renderDetail();const dl=[...new Set([...S.wishes.map(w=>w.coll),...COLLS])].map(c=>`<option value="${esc(c)}">`).join('');if(dl!==lastDl){$('#collList').innerHTML=dl;lastDl=dl}};
+const render=()=>{loadPhotos();ETA=etas();showView();renderBoards();renderBSum();renderHero();renderDrops();renderList();renderArch();renderMo();renderFoot();if(UI.view==='money')renderBank();$('#samp').hidden=!S.wishes.some(w=>w.sample);if($('#dd').open)renderDetail();const dl=[...new Set([...S.wishes.map(w=>w.coll),...COLLS])].map(c=>`<option value="${esc(c)}">`).join('');if(dl!==lastDl){$('#collList').innerHTML=dl;lastDl=dl}};
 
 const openDetail=id=>{UI.detail=id;renderDetail();const d=$('#dd');if(!d.open)d.showModal()};
 const spark=h=>{const ps=h.map(x=>x.p),mn=Math.min(...ps),mx=Math.max(...ps),W=240,H=44,rg=mx-mn||1;const pts=h.map((x,k)=>((k/(h.length-1))*W).toFixed(1)+','+(H-5-((x.p-mn)/rg)*(H-10)).toFixed(1)).join(' ');return`<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`};
@@ -952,7 +942,7 @@ if(!p.brand)p.brand=base.brand;
 let photo='';if(p.img&&S.assets&&(S.mode==='local'||S.mode==='cloud')){try{const r=await timed('https://wsrv.nl/?url='+encodeURIComponent(p.img)+'&w=1400&h=1400&fit=inside&output=jpg&q=86',{},25000);if(r.ok){const bl=await r.blob();if(/^image\//.test(bl.type)&&bl.size>1500)photo=(await S.assets.upload(bl)).id}}catch(e){}}
 return{name:String(p.name||'').toLowerCase(),brand:String(p.brand||'').toLowerCase(),price:p.price,photo,coll:guessColl(p.name+' '+url),url,host:base.host}};
 let linkBusy=false;
-const setBusy=on=>{linkBusy=on;const g=$('#qaGo');g.disabled=on;g.textContent=on?'Reading…':'Pin it';const f=$('#fFill');f.disabled=on;f.textContent=on?'Reading…':($('#fForm').classList.contains('s1')?'Next':'Fill in')};
+const setBusy=on=>{linkBusy=on;const f=$('#fFill');f.disabled=on;f.textContent=on?'Reading…':($('#fForm').classList.contains('s1')?'Next':'Fill in')};
 const listOf=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 const linkNote=p=>{const miss=[!p.name&&'name',!p.price&&'price',!p.photo&&(S.mode!=='db'?'photo':'')].filter(Boolean);return miss.length?`Filled in what ${p.host||'that store'} shares. Add the ${listOf(miss)} yourself.`:`Filled in from ${p.host}. Check the details, then save.`};
 let PB=null;
@@ -974,8 +964,6 @@ const p=await fetchProduct(url);setBusy(false);if(!$('#df').open){if(p.photo&&S.
 if(p.price)F.lp=p.price;$('#fUrl').value=p.url;if(!$('#fName').value.trim())$('#fName').value=p.name||'';if(!$('#fBrand').value.trim())$('#fBrand').value=p.brand||'';if(!num($('#fPrice').value)&&p.price)$('#fPrice').value=p.price;if(!$('#fColl').value.trim())$('#fColl').value=p.coll||'';
 if(p.photo){if(!F.photo){F.photo=p.photo;F.fresh.push(p.photo);syncPhoto()}else S.assets.delete(p.photo).catch(()=>{})}
 $('#fLinkH').textContent=linkNote(p);if($('#fForm').classList.contains('s1')){step1(false);syncForm();$('#fName').focus()}};
-$('#qa').addEventListener('submit',e=>{e.preventDefault();const v=$('#qaUrl').value;if(!v.trim()){$('#qaUrl').focus();return}$('#qaUrl').value='';addFromLink(v)});
-$('#qaUrl').addEventListener('paste',e=>{const t=(e.clipboardData||{}).getData?e.clipboardData.getData('text'):'';if(findUrl(t)){e.preventDefault();$('#qaUrl').value='';addFromLink(t)}});
 $('#fUrl').addEventListener('paste',e=>{const t=(e.clipboardData||{}).getData?e.clipboardData.getData('text'):'';if(findUrl(t)&&!$('#fName').value.trim()){e.preventDefault();$('#fUrl').value=findUrl(t);fillFromForm()}});
 document.addEventListener('paste',e=>{const a=document.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;if($$('dialog[open]').length)return;const t=(e.clipboardData||{}).getData?e.clipboardData.getData('text'):'';if(findUrl(t)){e.preventDefault();addFromLink(t)}});
 const BRANDS=`cartier|jewelry,watches|cartier.com
@@ -1155,11 +1143,11 @@ const w=get(w0.id);if(!w)continue;const now=Date.now(),np=q&&q.price>0?q.price:0
 if(np){if(!w.price){nw={...nw,price:np,chk:{t:now,p:np,was:0,at:0}};notes.push(`${w.name} is ${money(np)}.`)}else if(!w.chk.p)nw={...nw,chk:{...nw.chk,p:np}};else if(np!==w.chk.p&&np>=w.chk.p*.2&&np<=w.chk.p*5){if(w.price===w.chk.p){nw={...nw,price:np,chk:{t:now,p:np,was:w.chk.p,at:now}};notes.push(np<w.chk.p?`Price drop: ${w.name} is now ${money(np)}, down from ${money(w.chk.p)}.`:`${w.name} went up to ${money(np)}.`)}else nw={...nw,chk:{...nw.chk,p:np}}}}
 if(np)nw={...nw,chk:{...nw.chk,h:pushHist(w.chk.h,now,np)}};const x=S.wishes.findIndex(z=>z.id===w.id);if(x>-1){S.wishes[x]=nw;put(nw.id,ser(nw))}}
 if(due.length)render();if(notes.length)toast(notes.join(' '));else if(force)toast(due.length?'Price checked. No change.':'There’s no link to check.')}finally{pcBusy=false}};
-const VIEWS=['today','board','money','brands'];
-const hashView=()=>{const h=(location.hash||'').slice(1);return VIEWS.includes(h)?h:''};
+const VIEWS=['board','money','brands'];
+const hashView=()=>{const h=(location.hash||'').slice(1);return h==='today'?'board':VIEWS.includes(h)?h:''};
 const showView=()=>{VIEWS.forEach(v=>{const el=$('#v'+v[0].toUpperCase()+v.slice(1));if(el)el.hidden=v!==UI.view});$$('#nav [data-go]').forEach(b=>{if(b.dataset.go===UI.view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})};
 const go=v=>{if(!VIEWS.includes(v))return;const same=v===UI.view;UI.view=v;if(!same){try{history.pushState(null,'','#'+v)}catch(e){}}showView();if(v==='brands')renderBrands();if(v==='money')renderBank();$('#sres').hidden=true;window.scrollTo(0,0)};
-window.addEventListener('popstate',()=>{UI.view=hashView()||'today';showView();render()});
+window.addEventListener('popstate',()=>{UI.view=hashView()||'board';showView();render()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){runAuto();priceCheck()}});
 setInterval(()=>{runAuto()},36e5);
 const openAny=()=>{const base=location.origin+location.pathname;$('#anyB').innerHTML=`<p class="pace">Save a piece the moment you find it, from any store, on any device.</p>
@@ -1167,8 +1155,8 @@ const openAny=()=>{const base=location.origin+location.pathname;$('#anyB').inner
 <section class="anyc"><h3>On iPhone or iPad</h3><p>Add “Add to wishwork” to Safari’s Share menu with the free Shortcuts app:</p><ol><li>Open Shortcuts, tap +, and name the shortcut Add to wishwork.</li><li>Tap the ⓘ button, turn on Show in Share Sheet, then tap Done.</li><li>Add the action URL Encode. It uses the Shortcut Input.</li><li>Add the action Text, type <code>${esc(base)}?url=</code> and insert the URL Encoded Text variable right after it.</li><li>Add the action Open URLs.</li></ol><p class="hint">Now on any store page, tap Share, then Add to wishwork. Sign in to wishwork so everything you save shows up on all your devices.</p></section>
 <section class="anyc"><h3>On Android</h3><ol><li>Open wishwork in Chrome, tap the menu, then Install app or Add to Home screen.</li><li>On any store page or shopping app, tap Share and choose wishwork.</li></ol></section>
 <section class="anyc"><h3>Anywhere</h3><p>Copy a product link and paste it anywhere in wishwork. It’s pinned right away.</p></section>`;$('#dany').showModal()};
-const openSettings=()=>{$('#sAnyW').hidden=!!window.claude;const on=!!FBC&&!window.claude;$('#sAcct').hidden=!on;if(on){$('#sAcctH').textContent=CLOUD.user?`Signed in as ${CLOUD.user.email||CLOUD.user.displayName}. Your board syncs to every device where you sign in.`:'Sign in with Google to keep your board on every phone and computer.';$('#sAcctB').textContent=CLOUD.user?'Manage account':'Sign in with Google'}$('#sPricesW').hidden=!!window.claude;$('#sPrices').checked=S.set.prices;$('#bkS').hidden=!(S.mode==='local'&&S.idb);$('#bkH').textContent='';$('#sCool').value=S.set.cool;$('#sCur').value=S.set.cur;$('#ds').showModal()};
-$('#sForm').addEventListener('submit',e=>{e.preventDefault();S.set=normSet({...S.set,cool:$('#sCool').value,cur:$('#sCur').value,prices:$('#sPrices').checked});putSet();$('#ds').close();toast('Settings saved.');priceCheck()});
+const openSettings=()=>{$('#sAnyW').hidden=!!window.claude;const on=!!FBC&&!window.claude;$('#sAcct').hidden=!on;if(on){$('#sAcctH').textContent=CLOUD.user?`Signed in as ${CLOUD.user.email||CLOUD.user.displayName}. Your board syncs to every device where you sign in.`:'Sign in with Google to keep your board on every phone and computer.';$('#sAcctB').textContent=CLOUD.user?'Manage account':'Sign in with Google'}$('#sPricesW').hidden=!!window.claude;$('#sPrices').checked=S.set.prices;$('#bkS').hidden=!(S.mode==='local'&&S.idb);$('#bkH').textContent='';$('#sCopy').hidden=!window.claude;$('#sCur').value=S.set.cur;$('#ds').showModal()};
+$('#sForm').addEventListener('submit',e=>{e.preventDefault();S.set=normSet({...S.set,cur:$('#sCur').value,prices:$('#sPrices').checked});putSet();$('#ds').close();toast('Settings saved.');priceCheck()});
 
 const examples=()=>{const now=Date.now(),ago=n=>now-n*DAY,fut=n=>{const x=today0();x.setDate(x.getDate()+n);return ymd(x)},T=(label,value)=>({id:uid(),label,value}),L=(n,amt,label,k='q')=>({id:uid(),t:ago(n),amt,label,k}),St=(label,n)=>({id:uid(),label,done:n==null?0:ago(n)});
 return[
@@ -1207,7 +1195,7 @@ if(ds.check){check(ds.check);return}
 if(ds.uncheck){uncheck(ds.uncheck);return}
 if(ds.step){const[a,b]=ds.step.split('|');step(a,b);return}
 if(ds.rm){const[a,b]=ds.rm.split('|');rmLog(a,b);return}
-if(ds.tab){UI.tab=ds.tab;UI.coll='all';render();return}
+if(ds.tab){UI.tab=ds.tab;UI.coll='all';render();window.scrollTo(0,0);return}
 if(ds.brcat){brCat=ds.brcat;renderBrands();return}
 if(ds.board!==undefined){UI.board=ds.board;UI.coll='all';saveBoard();render();return}
 if('bank' in ds){go('money');return}
@@ -1271,8 +1259,7 @@ $('#sres').addEventListener('keydown',e=>{const it=[...$$('#sres .sri')],k=it.in
 $('#q').addEventListener('paste',e=>{const t=(e.clipboardData||{}).getData?e.clipboardData.getData('text'):'';if(/^\s*https?:\/\//i.test(t)){e.preventDefault();hideSearch();addFromLink(t)}});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.sbox'))hideSearch()});
 $('#sres').addEventListener('click',e=>{const t=e.target.closest('#srPin,#srDir,a.sri,[data-open]');if(!t)return;if(t.id==='srPin'){const q=$('#q').value.trim();$('#q').value='';UI.q='';renderList();hideSearch();addFromLink(q)}else if(t.id==='srDir'){hideSearch();$('#brQ').value=$('#q').value.trim();openBrands()}else hideSearch()});
-$('#sort').addEventListener('change',e=>{UI.sort=e.target.value;renderList()});
-$('#grp').addEventListener('change',e=>{UI.grp=e.target.value;try{localStorage.setItem('wishwork.grp',UI.grp)}catch(x){}renderList()});
+$('#arr').addEventListener('change',e=>{setArr(e.target.value);try{localStorage.setItem('wishwork.arr',UI.arr)}catch(x){}renderHero();renderList()});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='fNb'){e.preventDefault();$('#fNbAdd').click()}else if(e.target.id==='pbNew'){e.preventDefault();$('#pbAdd').click()}});
 
 const FBV='13.5.1',FBC={apiKey:'AIzaSyB6wu9fbiJ7-08hENA4P6TKXqCokQHnB20',authDomain:'wishwork-ba9cd.firebaseapp.com',projectId:'wishwork-ba9cd',messagingSenderId:'569635611696',appId:'1:569635611696:web:23f96beeeb36dde28ef9f5'};
@@ -1394,8 +1381,8 @@ col.onSnapshot(onSnap,()=>{clearTimeout(timer);S.ready=true;S.note='Your saved w
 };
 const start=data=>{
 if(SID&&!window.claude&&FBC){startSharePage();return}
-data=data||{};UI.view=hashView()||(VIEWS.includes(data.view)?data.view:'today');if(data.board)UI.board=data.board;if(data.tab)UI.tab=data.tab;if(data.coll)UI.coll=data.coll;if(data.sort&&SORT[data.sort])UI.sort=data.sort;if(data.q)UI.q=data.q;
-syncAcct();$('#anyBtn').hidden=!!window.claude;$('#q').value=UI.q;$('#sort').value=UI.sort;$('#grp').value=GRPS[UI.grp]?UI.grp:'none';render();
+data=data||{};UI.view=hashView()||(VIEWS.includes(data.view)?data.view:'board');if(data.board)UI.board=data.board;if(data.tab)UI.tab=data.tab;if(data.coll)UI.coll=data.coll;if(data.sort&&SORT[data.sort])UI.sort=data.sort;if(data.q)UI.q=data.q;
+syncAcct();$('#anyBtn').hidden=!!window.claude;$('#q').value=UI.q;setArr((()=>{try{return localStorage.getItem('wishwork.arr')}catch(e){return''}})()||(['coll','brand'].includes(UI.grp)?UI.grp:'coll'));render();
 window.claude?.hot?.snapshot?.(()=>({view:UI.view,board:UI.board,tab:UI.tab,coll:UI.coll,sort:UI.sort,q:UI.q,detail:$('#dd').open?UI.detail:'',draft:$('#df').open?readForm():null}));
 if(data.draft)openForm(data.draft);else if(data.detail)openDetail(data.detail);
 connect();
@@ -1497,6 +1484,59 @@ dialog.drag{transition:none}
 .nav{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
 }
 @media(max-width:560px){.card .addph span{display:none}.card .addph svg{width:34px;height:34px}.card:not(.hp) .ph .mono{inset:30px 0 auto 0;height:38%}}
+
+/* board as home: focus card */
+.focus{margin:4px 0 20px}
+.fc{display:grid;grid-template-columns:128px minmax(0,1.05fr) minmax(0,1fr);gap:18px 30px;align-items:center;padding:18px 22px 16px 18px;border-radius:22px;background:var(--soft)}
+.fph .ph{width:128px;aspect-ratio:4/5;border-radius:14px;max-height:none;box-shadow:var(--sh1)}
+.fph .ph.nop{box-shadow:none;background:color-mix(in srgb,var(--card) 60%,transparent)}
+.fph .addph{font-size:12px;gap:4px}.fph .addph svg{width:30px;height:30px}
+.fmain{min-width:0}
+.fname{font-size:clamp(22px,2.4vw,30px);margin:2px 0 0}
+.fname button{border:0;background:none;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-align:start;cursor:pointer}
+@media(hover:hover){.fname button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
+.fmain .brandline{margin-top:2px;font-size:15px}
+.fbars{display:grid;gap:2px;margin-top:10px;max-width:560px}
+.fbars .blabel{margin-top:6px}
+.fc .bar i{background:var(--gold)}
+.fmain .meta{margin:10px 0 0;font-size:15px;color:var(--mute);max-width:60ch}
+.fside{display:grid;gap:12px;justify-items:start;align-self:center;min-width:0}
+.fside>*{min-width:0;max-width:100%}
+.fside .huge{margin:0}
+.fside .huge b{font-size:clamp(44px,5vw,66px)}
+.fside .huge span{font-size:16px}
+.fside .quick{display:flex;flex-wrap:wrap;gap:8px}
+.ffoot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding-top:12px;border-top:1px solid var(--hair);font-size:14px;color:var(--mute)}
+.ffoot b{color:var(--ink);font-weight:800}
+.ffoot .today{margin:0;font-size:14px;color:var(--ink)}
+.ffoot .link{font-size:14px;min-height:0;padding:0}
+/* price drops */
+.drops{margin:-6px 0 20px}
+#drops{display:flex;flex-wrap:wrap;gap:8px}
+.drow{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:44px;padding:6px 8px 6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;text-align:start;cursor:pointer;transition:border-color .2s}
+.drow .dk{font-weight:800;color:var(--gold);flex:none}
+.drow .dt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drow i{font-style:normal;font-weight:800;font-size:13px;padding:3px 9px;border-radius:99px;background:#d4b77e;color:#1a1312;flex:none}
+@media(hover:hover){.drow:hover{border-color:var(--gold)}}
+/* archive link */
+.arch{margin-top:clamp(26px,4vw,40px);padding-top:16px;border-top:1px solid var(--line)}
+.arch:empty{display:none}
+.arch .link{font-size:15px}
+#arr{min-height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;padding:0 16px;font-size:16px;max-width:100%;color:var(--ink)}
+@media(max-width:900px){.fc{grid-template-columns:96px minmax(0,1fr)}.fph .ph{width:96px}.fside{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 18px;width:100%}.fside .huge b{font-size:48px}}
+@media(max-width:560px){
+.fc{grid-template-columns:76px minmax(0,1fr);padding:14px;gap:12px 14px;border-radius:18px}
+.fph .ph{width:76px;border-radius:12px}.fph .addph span{display:none}
+.fname{font-size:21px}.fmain .meta{display:none}
+.fside{grid-template-columns:minmax(0,1fr)}
+.fside .huge b{font-size:44px}
+.fside .quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px}
+.fside .quick::-webkit-scrollbar{display:none}
+.fside .quick .qb{flex:none}
+.ffoot{gap:6px 16px}
+.drow .dt{white-space:normal}
+}
+@media(max-width:760px){.nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.view:not([hidden]),dialog[open],dialog[open]::backdrop{animation:none}.card,.nrow,.brt{transition:none}}
 </style>
 </body>

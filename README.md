@@ -8,12 +8,13 @@ A vision board you earn. Paste a link to anything you want, decide what it takes
 
 ## How it works
 
-wishwork has four tabs:
+wishwork has three tabs:
 
-- **Today:** the wish you're working toward, what to do today, what's up next, and your momentum.
-- **Board:** every wish as a photo card, grouped into boards and filtered by status or collection.
-- **Money:** your bank, payday autopilot, and when each wish will be ready.
+- **Board (home):** the wish you're working toward sits at the top with the hours of work left and one-tap buttons to log work or check in, then any price drops, then every wish as a photo card, shelved by collection.
+- **Money:** your bank, payday autopilot, when each wish will be ready, and your progress: weekly momentum and recent activity.
 - **Brands:** search brands and products, then paste a link to pin what you find.
+
+The search box at the top also takes links: paste one and it's pinned.
 
 Every wish asks one question: how will you get it?
 
@@ -29,7 +30,7 @@ When a wish reaches 100%, it unlocks.
 - **Payday autopilot.** In Money, set how much goes to wishes each payday, how often you're paid, and your next payday. On each payday, wishwork adds that amount to your bank.
 - **Auto-fund wishes.** Money in your bank moves into your save-up wishes on its own: your focus wish first, then the ones you want most. Money your goal wishes need stays in the bank. Each wish shows the date it will be ready.
 - **Price checks.** About once a day, wishwork rechecks the store page for wishes with a link. If the price changes, the wish updates and you get a note when it drops. If you typed your own price, wishwork keeps it and shows the store's price next to it. You can turn this off in Settings.
-- **Price history.** Each wish keeps the prices it has seen, with the lowest and highest and a small trend line in the wish's details. Price drops from the last two weeks are listed on Today.
+- **Price history.** Each wish keeps the prices it has seen, with the lowest and highest and a small trend line in the wish's details. Price drops from the last two weeks show at the top of the board.
 
 The bank doesn't connect to a real bank account. You set it up once, and the numbers stay on your device.
 
@@ -37,7 +38,7 @@ The bank doesn't connect to a real bank account. You set it up once, and the num
 
 Every new wish goes on a board you choose, such as after graduation (rent, a work bag, a coat you'll wear every day), a dream trip, or a new apartment. You can make a new board right from the wish form. Switch boards at the top of the Board tab, or choose "all boards" to see everything. Rename or delete a board with "edit"; deleting a board moves its wishes to "my board".
 
-Each board organizes itself. By default it groups wishes by collection, keeps each brand's pieces together, and lists the brands and the amount left in each group. You can group by brand, how you'll get it, how much you want it, or target date instead, and sort within each group.
+Each board organizes itself. By default it shelves wishes by collection, keeps each brand's pieces together, lists the brands and the amount left on each shelf, and puts unlocked pieces first. One "arrange" menu switches to shelves by brand, or to a single grid sorted by closest to unlocking, how much you want it, or newest. Pieces you've treated yourself to or let go of move out of the way, to a link at the bottom of the board.
 
 ## Share a board and let friends reserve gifts
 
@@ -67,7 +68,7 @@ It works in Chrome, Edge, Brave, Arc and other Chromium browsers. It only reads 
 
 Tap Add a dream piece or New wish and wishwork asks for a link first. Once it reads the page, the rest of the form appears filled in, and you pick the board. No link? Choose "Add it yourself".
 
-You can also paste a product link into the "Paste a product link" bar, into the search box, or anywhere on the page, and it's pinned right away. If it isn't clear which board it belongs on, wishwork asks. On Android, you can also share a link straight to the installed app.
+You can also paste a product link into the search box or anywhere on the page, and it's pinned right away. If it isn't clear which board it belongs on, wishwork asks. On Android, you can also share a link straight to the installed app.
 
 Some stores (such as Amazon) block automated readers. For those, wishwork pins the wish with a name and brand from the link itself, and asks you to add the price and photo.
 
@@ -78,15 +79,14 @@ All wish text is saved in lowercase.
 - Share a board with a link, with gift reservations, surprise mode and occasions
 - Browser extension with a wishwork button next to the cart, plus iPhone and Android sharing
 - Size, color or style, and quantity for each wish
-- Price history with the lowest price seen, and price drops on Today
-- Four tabs: Today, Board, Money and Brands, with a tab bar at the bottom on phones
+- Price history with the lowest price seen, and price drops at the top of the board
+- Three tabs: Board, Money and Brands, with a tab bar at the bottom on phones
 - One-paste wishes with photo, name, brand and price filled in
 - Payday autopilot and automatic funding of save-up wishes, with a ready-around date on each one
 - Daily price checks with price-drop notes
 - Separate boards for different plans, such as after graduation or a trip
 - Directory of more than 100 luxury brands and stores, with product search
 - Price shown as hours of work at your hourly rate
-- Cooling-off period before you can treat yourself to a newly added wish
 - Let a wish go, and move what you earned to another one
 - Daily streak, weekly momentum chart and recent activity
 - Undo for logged work, check-ins, deletions and pins
