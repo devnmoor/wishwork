@@ -62,7 +62,7 @@ All wish text is saved in lowercase.
 - Daily streak, weekly momentum chart and recent activity
 - Undo for logged work, check-ins, deletions and pins
 - Sign in with Google to keep your board in sync on every device
-- Light and dark mode, works on phones and computers
+- Works on phones and computers, always in the light wishwork colors
 
 ## Install it as an app
 
