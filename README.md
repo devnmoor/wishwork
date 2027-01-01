@@ -29,6 +29,7 @@ When a wish reaches 100%, it unlocks.
 - **Payday autopilot.** In Money, set how much goes to wishes each payday, how often you're paid, and your next payday. On each payday, wishwork adds that amount to your bank.
 - **Auto-fund wishes.** Money in your bank moves into your save-up wishes on its own: your focus wish first, then the ones you want most. Money your goal wishes need stays in the bank. Each wish shows the date it will be ready.
 - **Price checks.** About once a day, wishwork rechecks the store page for wishes with a link. If the price changes, the wish updates and you get a note when it drops. If you typed your own price, wishwork keeps it and shows the store's price next to it. You can turn this off in Settings.
+- **Price history.** Each wish keeps the prices it has seen, with the lowest and highest and a small trend line in the wish's details. Price drops from the last two weeks are listed on Today.
 
 The bank doesn't connect to a real bank account. You set it up once, and the numbers stay on your device.
 
@@ -37,6 +38,30 @@ The bank doesn't connect to a real bank account. You set it up once, and the num
 Every new wish goes on a board you choose, such as after graduation (rent, a work bag, a coat you'll wear every day), a dream trip, or a new apartment. You can make a new board right from the wish form. Switch boards at the top of the Board tab, or choose "all boards" to see everything. Rename or delete a board with "edit"; deleting a board moves its wishes to "my board".
 
 Each board organizes itself. By default it groups wishes by collection, keeps each brand's pieces together, and lists the brands and the amount left in each group. You can group by brand, how you'll get it, how much you want it, or target date instead, and sort within each group.
+
+## Share a board and let friends reserve gifts
+
+Tap Share on any board to make a link (you need to be signed in). Give the list a title, pick an occasion and date if there is one, and add a note. Anyone with the link sees the board without signing in, and can reserve a piece so two people don't buy the same thing. For wishes with a quantity, each unit can be reserved separately.
+
+Surprise mode is on by default: you don't see who reserved what, so gifts stay a surprise. Turn on "Show me which gifts are reserved" if you'd rather know. The shared page updates whenever the board changes. Tap Stop sharing to turn the link off and delete the shared copy.
+
+## Add from any store
+
+- **Computer:** install the wishwork browser extension and a wishwork button appears next to the cart icon on product pages of more than 120 stores. Click it and the piece is pinned to your board. The extension also adds "Add to wishwork" to the right-click menu and the toolbar, so it works on any site.
+- **iPhone:** add the "Add to wishwork" Shortcut to the Share menu, then tap Share on any product page.
+- **Android:** install wishwork as an app, then share any product link straight to it.
+
+Setup steps for all three are in the app under Brands, then "Add from any store, on any device".
+
+### Install the extension
+
+The extension isn't in the Chrome Web Store yet, so it installs in developer mode:
+
+1. Download [wishwork-extension.zip](https://devnmoor.github.io/wishwork/wishwork-extension.zip) and unzip it.
+2. Open `chrome://extensions` (or `edge://extensions`) and turn on Developer mode.
+3. Click Load unpacked and choose the `wishwork-extension` folder.
+
+It works in Chrome, Edge, Brave, Arc and other Chromium browsers. It only reads the page you're on to decide whether to show the button, and it sends nothing anywhere except the page's link to wishwork when you click.
 
 ## Add a wish from a link
 
@@ -50,6 +75,10 @@ All wish text is saved in lowercase.
 
 ## Features
 
+- Share a board with a link, with gift reservations, surprise mode and occasions
+- Browser extension with a wishwork button next to the cart, plus iPhone and Android sharing
+- Size, color or style, and quantity for each wish
+- Price history with the lowest price seen, and price drops on Today
 - Four tabs: Today, Board, Money and Brands, with a tab bar at the bottom on phones
 - One-paste wishes with photo, name, brand and price filled in
 - Payday autopilot and automatic funding of save-up wishes, with a ready-around date on each one
@@ -62,7 +91,7 @@ All wish text is saved in lowercase.
 - Daily streak, weekly momentum chart and recent activity
 - Undo for logged work, check-ins, deletions and pins
 - Sign in with Google to keep your board in sync on every device
-- Works on phones and computers, always in the light wishwork colors
+- Works on phones and computers, with bottom sheets you can swipe away on phones, always in the light wishwork colors
 
 ## Install it as an app
 
@@ -101,3 +130,5 @@ Then open http://localhost:8000.
 | `manifest.webmanifest` | App name, colors and icons for installing |
 | `icons/` | App icons and favicon |
 | `og.png` | Preview image for shared links |
+| `extension/` | Source of the browser extension |
+| `wishwork-extension.zip` | The extension, ready to load unpacked |
