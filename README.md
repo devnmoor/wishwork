@@ -93,6 +93,8 @@ All wish text is saved in lowercase.
 - Price history with the lowest price seen, and price drops at the top of the board
 - Planner layout: a sidebar with sections, boards and your bank, a totals row, and a side column for coming up, price drops and this week; a tab bar at the bottom on phones
 - One-paste wishes with photo, name, brand and price filled in
+- Edit any wish at any time: the pencil on each piece, Edit at the top of a piece's page, Edit on the focus card, or press E; your earned money stays
+- Sign in with Google or with email and password, with password reset
 - Payday autopilot and automatic funding of save-up wishes, with a ready-around date on each one
 - Daily price checks with price-drop notes
 - Separate boards for different plans, such as after graduation or a trip
@@ -116,9 +118,9 @@ wishwork is a progressive web app, so it installs from the browser and works off
 
 You can use wishwork without an account. Your board is then saved privately in your browser on that device, using IndexedDB.
 
-To keep your board on every device, tap the account button and choose Continue with Google. The first time you sign in, everything on that device (wishes, boards, money and photos) moves into your account. Sign in on any other phone or computer and the same board is there, and changes show up everywhere within a moment. If you lose connection, your board still opens and saves, then catches up once you're back online. Signing out removes the board from that device; it stays safe in your account.
+To keep your board on every device, tap the account button and choose Continue with Google, or create an account with your email and a password (at least 8 characters). Forgot your password? Tap Forgot your password and a reset link is emailed to you. The first time you sign in, everything on that device (wishes, boards, money and photos) moves into your account. Sign in on any other phone or computer and the same board is there, and changes show up everywhere within a moment. If you lose connection, your board still opens and saves, then catches up once you're back online. Signing out removes the board from that device; it stays safe in your account.
 
-Accounts run on Google Firebase: Firebase Authentication for Google sign-in and Cloud Firestore for storage, on the free Spark plan. Security rules let each signed-in person read and write only their own data. Photos are compressed and stored with your wishes.
+Accounts run on Google Firebase: Firebase Authentication for Google and email sign-in and Cloud Firestore for storage, on the free Spark plan. Security rules let each signed-in person read and write only their own data. Photos are compressed and stored with your wishes.
 
 When you paste a product link, and when wishwork checks prices, the link is sent to [Jina Reader](https://jina.ai/reader/) to read the page, and the product photo is fetched through [wsrv.nl](https://wsrv.nl/). Without an account, you can move your board between devices with Settings, Download a backup, then Restore from a backup on the other device.
 
