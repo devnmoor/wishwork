@@ -1955,7 +1955,9 @@ body.dnd .sbi[data-board]:not([data-board=all]):not([aria-pressed=true]){outline
 .greet{flex:0 1 auto;margin-right:auto}
 .sbox{flex:0 1 330px;margin-left:12px}
 }
-@media(min-width:761px) and (max-width:1000px){.app{grid-template-columns:200px minmax(0,1fr)}.sbox{flex-basis:220px}#newBtn span{display:none}#newBtn{width:44px;padding:0}}
+#newBtn{white-space:nowrap;flex:none}
+@media(min-width:761px) and (max-width:1240px){.sbox{flex-basis:250px}#newBtn span{display:none}#newBtn{width:44px;padding:0}}
+@media(min-width:761px) and (max-width:1000px){.app{grid-template-columns:200px minmax(0,1fr)}.sbox{flex-basis:170px;min-width:120px}.greet .gh{font-size:21px}.top .wrap{gap:8px}}
 /* board: totals, focus, pieces, side rail */
 #bMain{padding-top:10px}
 .pgrid{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:24px;align-items:start}
