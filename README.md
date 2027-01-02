@@ -8,10 +8,11 @@ A vision board you earn. Paste a link to anything you want, decide what it takes
 
 ## How it works
 
-wishwork has three tabs:
+wishwork uses a planner layout. On a computer, a sidebar holds the four sections, your boards (drag a piece onto one to move it) and your bank. The top of every page greets you and has search and New wish. On phones, the sections sit in a tab bar at the bottom with the add button in the middle.
 
-- **Board (home):** the wish you're working toward sits at the top with the hours of work left and one-tap buttons to log work or check in, then any price drops, then every wish as a photo card, shelved by collection.
-- **Money:** your bank, payday autopilot, when each wish will be ready, and your progress: weekly momentum and recent activity.
+- **Board (home):** totals for your wishlist value, what you've saved, your next payday and your streak, then the wish you're working toward with the hours of work left and one-tap buttons to log work or check in. A side column shows what's coming up (paydays, board dates, reminders), price drops and stock changes, and this week's earnings. Your wishes are compact tiles, shelved by collection; switch to large photo cards anytime.
+- **Money:** your bank, payday autopilot, and when each wish will be ready.
+- **Insights:** what your wishlist adds up to, a treat budget, your year in review, weekly momentum and recent activity.
 - **Brands:** search brands and products, then paste a link to pin what you find.
 
 The search box at the top also takes links: paste one and it's pinned.
@@ -90,7 +91,7 @@ All wish text is saved in lowercase.
 - Browser extension with a wishwork button next to the cart, plus iPhone and Android sharing
 - Size, color or style, and quantity for each wish
 - Price history with the lowest price seen, and price drops at the top of the board
-- Three tabs: Board, Money and Brands, with a tab bar at the bottom on phones
+- Planner layout: a sidebar with sections, boards and your bank, a totals row, and a side column for coming up, price drops and this week; a tab bar at the bottom on phones
 - One-paste wishes with photo, name, brand and price filled in
 - Payday autopilot and automatic funding of save-up wishes, with a ready-around date on each one
 - Daily price checks with price-drop notes

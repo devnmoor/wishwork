@@ -6,8 +6,8 @@
 <title>wishwork</title>
 <meta name="claude:search" content="wishwork is a luxury wishlist and vision board where every wish is earned. Pin pieces you want with a photo, price, brand and collection, then unlock each one by saving through earning tasks, by hitting a goal such as grades or a habit, or both. Paste a product link to fill in its name, brand, price and photo, then track hours of work left, cooling-off days, streaks and weekly momentum, in porcelain, blush and champagne with a rounded typeface. Similar to Listful, a savings goal tracker or a reward chart.">
 <meta name="description" content="A vision board you earn. Paste a link to pin what you want, set up payday once, and wishwork saves for it, watches prices and shows when it will be ready.">
-<meta name="theme-color" content="#fbf8f3">
-<script>try{var t=localStorage.getItem('wishwork.theme');if(t)document.documentElement.dataset.theme=t;var z=localStorage.getItem('wishwork.text');if(z)document.documentElement.dataset.text=z}catch(e){}</script>
+<meta name="theme-color" content="#f4f5f1">
+<script>try{var t=localStorage.getItem('wishwork.theme');document.documentElement.dataset.theme=t||'sage';var z=localStorage.getItem('wishwork.text');if(z)document.documentElement.dataset.text=z}catch(e){}</script>
 <meta name="color-scheme" content="light only">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -84,16 +84,24 @@ body #toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:420px){.nw span{display:none}.nw{width:44px;padding:0}}
 </style>
-<header class="top gut"><div class="wrap">
-<span class="brand"><span class="sr">wishwork</span><span aria-hidden="true">w<span class="idot">ı</span>sh<span class="bw">work</span></span></span>
+<div class="app">
+<aside class="side" id="side"><span class="brand sbrand"><span class="sr">wishwork</span><span aria-hidden="true">w<span class="idot">ı</span>sh<span class="bw">work</span></span></span>
 <nav class="nav" id="nav" aria-label="Sections">
 
 <button type="button" data-go="board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="1.5"/><rect x="13" y="4" width="7" height="5" rx="1.5"/><rect x="13" y="11" width="7" height="9" rx="1.5"/><rect x="4" y="15" width="7" height="5" rx="1.5"/></svg><span>board</span></button>
 <button type="button" data-go="money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><path d="M4 7.5V17a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 1 4 7.5z"/><circle cx="16" cy="13.5" r="1.2"/></svg><span>money</span></button>
+<button type="button" data-go="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-6"/></svg><span>insights</span></button>
 <button type="button" data-go="brands"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-4h4v4"/></svg><span>brands</span></button>
 <button type="button" class="navadd" data-new aria-label="New wish"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
-<button type="button" class="navset" id="navSet" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>settings</span></button>
+
 </nav>
+<div class="sbb"><p class="sbl">boards</p><div id="sbBoards"></div></div>
+<div id="sbBank"></div>
+</aside>
+<div class="appmain">
+<header class="top gut"><div class="wrap">
+<span class="brand"><span class="sr">wishwork</span><span aria-hidden="true">w<span class="idot">ı</span>sh<span class="bw">work</span></span></span>
+<div class="greet" id="greet"></div>
 <div class="sbox"><input id="q" type="search" placeholder="search or paste a link" aria-label="Search brands, products or your wishes, or paste a product link" aria-controls="sres" autocomplete="off" autocapitalize="none" enterkeyhint="search"><div class="sres" id="sres" hidden></div></div>
 <button class="btn ico" id="acctBtn" type="button" aria-label="Account" title="Account" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></button>
 <button class="btn ico" id="setBtn" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
@@ -332,17 +340,25 @@ button.prow:hover b{color:var(--gold)}
 </div></div></div>
 <div class="hero band gut" id="heroS"><div class="wrap" id="hero"><p>Opening your wishlist…</p></div></div>
 <nav class="boards gut" id="boards" aria-label="Boards"></nav>
-<div class="band gut" id="bMain"><div class="wrap">
-<div class="bcov" id="bCover" hidden></div>
-<div class="bh"><div><h1 class="scr" id="bTitle">your board</h1><p class="bdesc" id="bDesc" hidden></p><p class="mute" id="bSum"></p><p class="tip" id="bTip" hidden></p></div><div class="bctl"><button class="btn" type="button" id="fltBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filter</span><i class="fcount" id="fltN" hidden></i></button><button class="btn" type="button" id="shBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button><select id="arr" aria-label="Arrange wishes"><optgroup label="Shelves"><option value="coll">By collection</option><option value="brand">By brand</option></optgroup><optgroup label="One board"><option value="mine">My order</option><option value="close">Closest to unlocking</option><option value="want">Want it most</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="high">Price, high to low</option><option value="low">Price, low to high</option><option value="az">A to Z</option></optgroup></select><button class="btn ico" type="button" id="vwBtn" aria-label="Show as a list" title="Show as a list"></button></div></div>
+<div class="band gut" id="bMain"><div class="wrap pgrid">
+<div class="pmain">
+<div class="kpis kpi2" id="kpiRow"></div>
 <div class="focus" id="focus" hidden></div>
-<div class="drops" id="dropS" hidden><div id="drops"></div></div>
-<div class="rems" id="remS" hidden></div>
+<div class="bcov" id="bCover" hidden></div><div class="bh"><div><h1 class="scr" id="bTitle">your board</h1><p class="bdesc" id="bDesc" hidden></p><p class="mute" id="bSum"></p><p class="tip" id="bTip" hidden></p></div><div class="bctl"><button class="btn" type="button" id="bEdit2" hidden>Edit board</button><button class="btn" type="button" id="fltBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filter</span><i class="fcount" id="fltN" hidden></i></button><button class="btn" type="button" id="shBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button><select id="arr" aria-label="Arrange wishes"><optgroup label="Shelves"><option value="coll">By collection</option><option value="brand">By brand</option></optgroup><optgroup label="One board"><option value="mine">My order</option><option value="close">Closest to unlocking</option><option value="want">Want it most</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="high">Price, high to low</option><option value="low">Price, low to high</option><option value="az">A to Z</option></optgroup></select><button class="btn ico" type="button" id="vwBtn" aria-label="Show as a list" title="Show as a list"></button></div></div>
+
+
+
 <div class="ctl">
 <div class="samp" id="samp" hidden>These are example wishes. <button class="link" id="clearSamples" type="button">Remove the examples</button></div>
 </div>
 <div id="list"></div>
 <div class="arch" id="arch"></div>
+</div>
+<aside class="prail" id="prail" aria-label="Coming up and price drops">
+<div class="rems" id="remS" hidden></div>
+<div class="drops" id="dropS" hidden><span class="rl">price drops and stock</span><div id="drops"></div></div>
+<div class="wkc" id="weekC" hidden></div>
+</aside>
 </div></div>
 </section>
 
@@ -389,12 +405,15 @@ button.prow:hover b{color:var(--gold)}
 </div>
 <div class="mcol"><div id="kPlan"></div><div id="kLog"></div></div>
 </div>
-</div></div><div class="band gut ins" id="insS"><div class="wrap"><div class="vh"><h2 class="scr">Insights</h2><p class="mute">What your wishlist adds up to, what you’ve treated yourself to, and how your year went.</p></div><div class="kpis" id="insK"></div><div class="igrid"><section class="panel"><div class="row"><h3 class="scr">By collection</h3></div><div id="insC"></div></section><section class="panel"><div class="row"><h3 class="scr">Treat budget</h3></div><p class="hint">How much you want to spend on treats this year. Pieces you treat yourself to count against it.</p><label class="f">This year<input class="in" id="tBud" type="number" inputmode="decimal" min="0" step="1" placeholder="Optional"></label><p id="insB" class="pace"></p></section><section class="panel"><div class="row"><h3 class="scr" id="insYT">Your year</h3></div><div id="insY"></div></section></div></div></div>
+</div></div></section>
+<section class="view" id="vInsights" aria-label="Insights" hidden>
+<div class="band gut ins" id="insS"><div class="wrap"><div class="vh"><h1 class="scr">Insights</h1><p class="mute">What your wishlist adds up to, what you’ve treated yourself to, and how your year went.</p></div><div class="kpis" id="insK"></div><div class="igrid"><section class="panel"><div class="row"><h3 class="scr">By collection</h3></div><div id="insC"></div></section><section class="panel"><div class="row"><h3 class="scr">Treat budget</h3></div><p class="hint">How much you want to spend on treats this year. Pieces you treat yourself to count against it.</p><label class="f">This year<input class="in" id="tBud" type="number" inputmode="decimal" min="0" step="1" placeholder="Optional"></label><p id="insB" class="pace"></p></section><section class="panel"><div class="row"><h3 class="scr" id="insYT">Your year</h3></div><div id="insY"></div></section></div></div></div>
 <div class="mo band gut" id="mo" hidden><div class="wrap">
 <div><h2 class="scr">Momentum</h2><p class="mofig" id="moT"></p><p id="moS"></p><div class="weeks" id="weeks"></div></div>
 <div><h2 class="scr">Lately</h2><ul class="feed" id="feed"></ul></div>
 </div></div>
 </section>
+
 <section class="view" id="vBrands" aria-label="Brands" hidden><div class="band gut"><div class="wrap">
 <div class="vh"><h1 class="scr">Brands</h1><p class="mute">Find something you love, copy its link, then paste it anywhere in wishwork and it’s pinned.</p><div><button type="button" class="btn" id="anyBtn" data-any hidden>Add from any store, on any device</button></div></div>
 <input class="in" id="brQ" type="search" placeholder="search brands or products" aria-label="Search brands or products" autocomplete="off" autocapitalize="none">
@@ -405,6 +424,7 @@ button.prow:hover b{color:var(--gold)}
 </main>
 <section id="vShare" class="gut" hidden aria-live="polite"></section>
 <footer class="gut" style="padding-block:24px"><div class="wrap foot" id="store">Connecting…</div></footer>
+</div></div>
 
 <style>
 dialog{border:0;border-radius:18px;padding:0;background:var(--card);color:var(--ink);width:min(600px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;box-shadow:0 30px 80px -30px rgba(40,25,20,.55)}
@@ -615,8 +635,8 @@ const COLLS=['bags','fashion','clothing','shoes','accessories','jewelry','watche
 const CURS=['$','€','£','¥','₹','₩','C$','A$'];
 const WANT=['','Pretty, not essential','Would love it','Really want it','Dream piece','Obsessed'];
 const DAY=864e5;
-const S={assets:null,wishes:[],set:{theme:(()=>{try{return localStorage.getItem('wishwork.theme')||'champagne'}catch(e){return'champagne'}})(),text:'md',home:{focus:true,drops:true,rem:true},name:'',tBudget:0,trash:[],rate:20,cool:7,cur:'$',focus:'',bank:{bal:0,monthly:0,style:'mix',log:[],auto:{on:false,amt:0,freq:'2week',next:'',anc:0},fund:true},boards:[{id:'main',name:'my board'}],prices:true,shares:{}},mode:'loading',ready:false,sure:false,note:''};
-const UI={grp:(()=>{try{return localStorage.getItem('wishwork.grp')||'coll'}catch(e){return'coll'}})(),view:'board',f:{colls:[],tags:[],min:'',max:''},showArch:false,vw:(()=>{try{return localStorage.getItem('wishwork.vw')==='list'?'list':'grid'}catch(e){return'grid'}})(),tab:'active',coll:'all',sort:'close',q:'',detail:'',board:(()=>{try{return localStorage.getItem('wishwork.board')||'all'}catch(e){return'all'}})()};
+const S={assets:null,wishes:[],set:{tv:0,theme:(()=>{try{return localStorage.getItem('wishwork.theme')||'sage'}catch(e){return'sage'}})(),text:'md',home:{focus:true,drops:true,rem:true},name:'',tBudget:0,trash:[],rate:20,cool:7,cur:'$',focus:'',bank:{bal:0,monthly:0,style:'mix',log:[],auto:{on:false,amt:0,freq:'2week',next:'',anc:0},fund:true},boards:[{id:'main',name:'my board'}],prices:true,shares:{}},mode:'loading',ready:false,sure:false,note:''};
+const UI={grp:(()=>{try{return localStorage.getItem('wishwork.grp')||'coll'}catch(e){return'coll'}})(),view:'board',f:{colls:[],tags:[],min:'',max:''},showArch:false,vw:(()=>{try{return localStorage.getItem('wishwork.vw')==='grid'?'grid':'list'}catch(e){return'list'}})(),tab:'active',coll:'all',sort:'close',q:'',detail:'',board:(()=>{try{return localStorage.getItem('wishwork.board')||'all'}catch(e){return'all'}})()};
 const F={board:'',lp:0,id:'',mode:'earn',want:3,gType:'steps',photo:'',orig:'',fresh:[],saved:false,busy:false};
 const FROMEXT=(()=>{try{return new URLSearchParams(location.search).get('from')==='ext'}catch(e){return false}})();
 const SHARED=(()=>{try{const q=new URLSearchParams(location.search);const v=q.get('url')||q.get('text')||q.get('title')||'';if(v&&(q.has('url')||q.has('text'))){history.replaceState(null,'',location.pathname+location.hash);return v}}catch(e){}return''})();
@@ -648,8 +668,8 @@ const normAuto=a=>{a=a&&typeof a==='object'?a:{};return{on:!!a.on,amt:Math.max(0
 const normBank=b=>{b=b&&typeof b==='object'?b:{};return{auto:normAuto(b.auto),fund:b.fund!==false,bal:Math.round(num(b.bal)*100)/100,monthly:Math.max(0,Math.round(num(b.monthly)*100)/100),style:['save','afford','mix'].includes(b.style)?b.style:'mix',log:Array.isArray(b.log)?b.log.slice(-300).map(e=>({id:String(e.id||uid()),t:num(e.t)||Date.now(),amt:Math.round(num(e.amt)*100)/100,label:String(e.label||'').toLowerCase().slice(0,60)})):[]}};
 const normBoards=a=>{const out=[],seen=new Set();for(const b of Array.isArray(a)?a:[]){if(!b||!b.id||seen.has(String(b.id)))continue;seen.add(String(b.id));out.push({id:String(b.id).slice(0,40),name:String(b.name||'board').toLowerCase().slice(0,40),desc:String(b.desc||'').toLowerCase().slice(0,200),budget:Math.max(0,r2(num(b.budget))),date:/^\d{4}-\d{2}-\d{2}$/.test(b.date||'')?b.date:'',cover:/^[A-Za-z0-9_-]{8,80}$/.test(b.cover||'')?b.cover:'',arch:!!b.arch})}if(!seen.has('main'))out.unshift({id:'main',name:'my board'});return out.slice(0,30)};
 const normShares=o=>{const out={};if(o&&typeof o==='object')for(const k of Object.keys(o).slice(0,30)){const v=o[k];if(!v||!v.id)continue;out[String(k).slice(0,40)]={id:String(v.id).replace(/[^a-zA-Z0-9]/g,'').slice(0,24),title:String(v.title||'').slice(0,60),occ:String(v.occ||'').toLowerCase().slice(0,40),date:/^\d{4}-\d{2}-\d{2}$/.test(v.date||'')?v.date:'',msg:String(v.msg||'').slice(0,300),show:!!v.show,up:Array.isArray(v.up)?v.up.map(String).slice(-400):[]}}return out};
-const THEMES=[['champagne','champagne','#fbf8f3','#f3ebe2','#9b7742','#2d2320'],['blush','blush','#fdfbf8','#f5ebe7','#8f6f3d','#3a2b2b'],['rose','rosé','#fcf8f7','#f7e8e6','#a8645f','#3a2327'],['sage','sage','#f8f8f4','#ebefe6','#7f7445','#263029'],['noir','noir','#131010','#221c1a','#d6b97f','#f3ebe4']];
-const normSet=v=>({theme:THEMES.some(t=>t[0]===v.theme)?v.theme:'champagne',text:v.text==='lg'?'lg':'md',home:{focus:!(v.home&&v.home.focus===false),drops:!(v.home&&v.home.drops===false),rem:!(v.home&&v.home.rem===false)},name:String(v.name||'').slice(0,30),tBudget:Math.max(0,r2(num(v.tBudget))),trash:Array.isArray(v.trash)?v.trash.filter(x=>x&&typeof x==='object'&&x.id&&Date.now()-num(x.at)<30*DAY).slice(0,40):[],bank:normBank(v.bank),boards:normBoards(v.boards),rate:Math.max(0,num(v.rate)),cool:Math.min(90,Math.max(0,Math.round(num(v.cool)))),cur:CURS.includes(v.cur)?v.cur:'$',focus:String(v.focus||''),welcomed:!!v.welcomed,prices:v.prices!==false,shares:normShares(v.shares)});
+const THEMES=[['champagne','champagne','#fbf8f3','#f3ebe2','#9b7742','#2d2320'],['blush','blush','#fdfbf8','#f5ebe7','#8f6f3d','#3a2b2b'],['rose','rosé','#fcf8f7','#f7e8e6','#a8645f','#3a2327'],['sage','sage','#f4f5f1','#edf0e9','#4f6a54','#23302a'],['noir','noir','#131010','#221c1a','#d6b97f','#f3ebe4']];
+const normSet=v=>({tv:Math.max(0,Math.round(num(v.tv))),theme:THEMES.some(t=>t[0]===v.theme)?v.theme:'sage',text:v.text==='lg'?'lg':'md',home:{focus:!(v.home&&v.home.focus===false),drops:!(v.home&&v.home.drops===false),rem:!(v.home&&v.home.rem===false)},name:String(v.name||'').slice(0,30),tBudget:Math.max(0,r2(num(v.tBudget))),trash:Array.isArray(v.trash)?v.trash.filter(x=>x&&typeof x==='object'&&x.id&&Date.now()-num(x.at)<30*DAY).slice(0,40):[],bank:normBank(v.bank),boards:normBoards(v.boards),rate:Math.max(0,num(v.rate)),cool:Math.min(90,Math.max(0,Math.round(num(v.cool)))),cur:CURS.includes(v.cur)?v.cur:'$',focus:String(v.focus||''),welcomed:!!v.welcomed,prices:v.prices!==false,shares:normShares(v.shares)});
 
 const gInfo=w=>{const g=w.goal;if(g.type==='count'){const d=g.checks.length,t=g.target;return{done:Math.min(d,t),total:t,pct:Math.min(1,d/t),complete:d>=t}}const t=g.steps.length,d=g.steps.filter(s=>s.done).length;return{done:d,total:t,pct:t?d/t:0,complete:t>0&&d>=t}};
 const info=w=>{
@@ -727,7 +747,7 @@ const bars=[];
 if(i.hasM)bars.push(`<div class="blabel"><span>${esc(money(i.e))} of ${esc(money(i.p))} earned</span><span>${Math.floor(i.mPct*100)}%</span></div><div class="bar"><i style="width:${i.mPct*100}%"></i></div>`);
 if(i.hasG)bars.push(`<div class="blabel"><span>${esc(w.goal.title||'The achievement')}</span><span>${i.g.done} of ${i.g.total}</span></div><div class="bar"><i style="width:${i.g.pct*100}%"></i></div>`);
 const kb=S.set.bank,au=kb.auto,sub=[w.brand,i.p?money(i.p):''].filter(Boolean).join(' · ');
-fc.innerHTML=`<div class="fc"><div class="fph" data-id="${esc(w.id)}">${ph(w,i,'',true)}</div><div class="fmain"><div class="kick">${w.id===S.set.focus?'Your focus':'Working toward'} · ${esc(w.coll)}</div><h2 class="nm fname"><button type="button" data-open="${esc(w.id)}">${esc(w.name)}</button></h2>${sub?`<div class="brandline">${esc(sub)}</div>`:''}<div class="fbars">${bars.join('')}</div><p class="meta">${esc(pace(w,i))}</p></div><div class="fside"><div class="huge"><b>${esc(big)}</b>${unit?`<span>${esc(unit)}</span>`:''}</div><div class="quick">${qs.join('')}</div></div><div class="ffoot">${i.active?`<span class="today">${esc(todayLine())}</span>`:''}<span><b>${esc(money(kb.bal))}</b> <button class="link" type="button" data-go="money">in your bank</button></span>${au.on&&au.amt>0&&au.next?`<span>next payday <b>${esc(fmtDate(au.next))}</b> · +${esc(money(au.amt))}</span>`:'<button class="link" type="button" data-go="money">turn on payday autopilot</button>'}</div></div>`;
+fc.innerHTML=`<div class="fc"><div class="fph" data-id="${esc(w.id)}">${ph(w,i,'',true)}</div><div class="fmain"><div class="kick">${w.id===S.set.focus?'Your focus':'Working toward'} · ${esc(w.coll)}</div><h2 class="nm fname"><button type="button" data-open="${esc(w.id)}">${esc(w.name)}</button></h2>${sub?`<div class="brandline">${esc(sub)}</div>`:''}<div class="fbars">${bars.join('')}</div><p class="meta">${esc(pace(w,i))}</p></div><div class="fside"><div class="huge"><b>${esc(big)}</b>${unit?`<span>${esc(unit)}</span>`:''}</div><div class="quick">${qs.join('')}</div></div>${i.active?`<div class="ffoot"><span class="today">${esc(todayLine())}</span></div>`:''}</div>`;
 };
 const renderArch=()=>{const el=$('#arch');if(!S.ready||!S.wishes.length){el.innerHTML='';return}if(UI.tab!=='active'){el.innerHTML='<button class="link" type="button" data-tab="active">back to your wishes</button>';return}const xs=BW(),got=xs.filter(w=>w.status==='bought'||w.status==='gifted').length,lg=xs.filter(w=>w.status==='released').length;el.innerHTML=got+lg?`<button class="link" type="button" data-tab="done">${esc([got?`treated myself (${got})`:'',lg?`let go (${lg})`:''].filter(Boolean).join(' · '))}</button>`:''};
 const TABS=[['active','Wishlist'],['un','Unlocked'],['got','Treated myself'],['let','Let go']];
@@ -782,7 +802,7 @@ const rows=[...xs.filter(w=>w.chk.was>w.price&&w.price>0&&now-w.chk.at<14*DAY).s
 ...xs.filter(w=>w.chk.bad).map(w=>`<button class="drow" type="button" data-open="${esc(w.id)}"><span class="dk">check the link</span><span class="dt">${esc(w.name)}’s page looks broken</span></button>`)];
 el.hidden=!rows.length;if(!el.hidden)$('#drops').innerHTML=rows.join('')};
 const renderNext=()=>{const el=$('#nxS'),f=pick(),xs=S.wishes.filter(w=>w.status==='saving'&&(!f||w.id!==f.id)).map(w=>({w,i:info(w)})).sort(SORT.close).slice(0,6);el.hidden=!S.ready||!xs.length;if(!el.hidden)$('#nx').innerHTML=xs.map(nrow).join('')};
-const renderBSum=()=>{const sb=$('#shBtn');sb.hidden=!FBC||!!window.claude;if(!sb.hidden){const sh=S.set.shares[shareBoard()];sb.querySelector('span').textContent=sh?'Shared':'Share';sb.classList.toggle('on',!!sh)}const b=S.set.boards.find(x=>x.id===UI.board);const VT={done:'treated myself and let go',got:'treated myself',let:'let go',fav:'favorites',un:'unlocked'};$('#bTitle').textContent=VT[UI.tab]||(UI.board==='all'?'all your wishes':(b?b.name:'your board'));const xs=BW(),act=xs.filter(x=>x.status==='saving').map(info),toGo=act.reduce((a,y)=>a+(y.hasM?y.left:0),0),unl=act.filter(y=>y.unlocked).length+xs.filter(x=>x.status==='bought'||x.status==='gifted').length;$('#bSum').textContent=S.ready&&xs.length?[`${act.length} in progress`,toGo>0?money(toGo)+' still to save':'',`${unl} unlocked`].filter(Boolean).join(' · '):'';const dn=UI.tab==='done';$('.bctl').hidden=dn;const fc=fCount(),fn=$('#fltN');fn.hidden=!fc;fn.textContent=fc;$('#fltBtn').classList.toggle('on',!!fc);const bd=$('#bDesc');bd.hidden=!(b&&b.desc)||UI.tab!=='active';bd.textContent=b?b.desc:'';const cvEl=$('#bCover'),cv=b&&b.cover&&UI.tab==='active'?b.cover:'';cvEl.hidden=!cv;if(cv&&cvEl.dataset.p!==cv+photoSrc(cv)){cvEl.dataset.p=cv+photoSrc(cv);cvEl.innerHTML=`<img src="${esc(photoSrc(cv))}" alt="" draggable="false">`}if(b&&b.budget&&UI.tab==='active'){const plan=xs.filter(x=>x.status==='saving').reduce((t,x)=>t+info(x).p,0),left=r2(b.budget-plan);$('#bSum').textContent+=` · budget ${money(b.budget)}, ${left>=0?money(left)+' left':money(-left)+' over'}`;$('#bSum').classList.toggle('over',left<0)}else $('#bSum').classList.remove('over');if(fc&&!dn){const shown=applyF(xs.map(w=>({w,i:info(w)})).filter(x=>inTab(x.w,x.i,UI.tab))).length;$('#bSum').textContent=shown===1?'1 piece matches your filters':`${shown} pieces match your filters`}const vb=$('#vwBtn');vb.innerHTML=UI.vw==='list'?IC.grid:IC.list;vb.setAttribute('aria-label',UI.vw==='list'?'Show as a grid':'Show as a list');vb.title=vb.getAttribute('aria-label');const tp=$('#bTip'),nAct=xs.filter(x=>x.status==='saving').length;tp.hidden=dn||!S.ready||nAct<2||lsGet('wishwork.tip')==='1';if(!tp.hidden)tp.innerHTML=(matchMedia('(pointer: coarse)').matches?'Press and hold a piece to move it. Let go in place to remove it, make it bigger or add it to favorites.':'Drag pieces to arrange your board, or onto a board above to move them. Hover a piece to remove it, make it bigger or add it to favorites.')+' <button class="link" type="button" id="tipX">Got it</button>';if(dn){const xs=BW(),got=xs.filter(w=>w.status==='bought'||w.status==='gifted').length,lg=xs.filter(w=>w.status==='released').length;$('#bSum').textContent=[got?plural(got,'treat'):'',lg?lg+' let go':''].filter(Boolean).join(' · ')}};
+const renderBSum=()=>{const sb=$('#shBtn');sb.hidden=!FBC||!!window.claude;if(!sb.hidden){const sh=S.set.shares[shareBoard()];sb.querySelector('span').textContent=sh?'Shared':'Share';sb.classList.toggle('on',!!sh)}const b=S.set.boards.find(x=>x.id===UI.board);const VT={done:'treated myself and let go',got:'treated myself',let:'let go',fav:'favorites',un:'unlocked'};$('#bTitle').textContent=VT[UI.tab]||(UI.board==='all'?'all your wishes':(b?b.name:'your board'));const xs=BW(),act=xs.filter(x=>x.status==='saving').map(info),toGo=act.reduce((a,y)=>a+(y.hasM?y.left:0),0),unl=act.filter(y=>y.unlocked).length+xs.filter(x=>x.status==='bought'||x.status==='gifted').length;$('#bSum').textContent=S.ready&&xs.length?[`${act.length} in progress`,toGo>0?money(toGo)+' still to save':'',`${unl} unlocked`].filter(Boolean).join(' · '):'';const dn=UI.tab==='done';$('.bctl').hidden=dn;$('#bEdit2').hidden=UI.board==='all';const fc=fCount(),fn=$('#fltN');fn.hidden=!fc;fn.textContent=fc;$('#fltBtn').classList.toggle('on',!!fc);const bd=$('#bDesc');bd.hidden=!(b&&b.desc)||UI.tab!=='active';bd.textContent=b?b.desc:'';const cvEl=$('#bCover'),cv=b&&b.cover&&UI.tab==='active'?b.cover:'';cvEl.hidden=!cv;if(cv&&cvEl.dataset.p!==cv+photoSrc(cv)){cvEl.dataset.p=cv+photoSrc(cv);cvEl.innerHTML=`<img src="${esc(photoSrc(cv))}" alt="" draggable="false">`}if(b&&b.budget&&UI.tab==='active'){const plan=xs.filter(x=>x.status==='saving').reduce((t,x)=>t+info(x).p,0),left=r2(b.budget-plan);$('#bSum').textContent+=` · budget ${money(b.budget)}, ${left>=0?money(left)+' left':money(-left)+' over'}`;$('#bSum').classList.toggle('over',left<0)}else $('#bSum').classList.remove('over');if(fc&&!dn){const shown=applyF(xs.map(w=>({w,i:info(w)})).filter(x=>inTab(x.w,x.i,UI.tab))).length;$('#bSum').textContent=shown===1?'1 piece matches your filters':`${shown} pieces match your filters`}const vb=$('#vwBtn');vb.innerHTML=UI.vw==='list'?IC.grid:IC.list;vb.setAttribute('aria-label',UI.vw==='list'?'Show as a grid':'Show as a list');vb.title=vb.getAttribute('aria-label');const tp=$('#bTip'),nAct=xs.filter(x=>x.status==='saving').length;tp.hidden=dn||!S.ready||nAct<2||lsGet('wishwork.tip')==='1';if(!tp.hidden)tp.innerHTML=(matchMedia('(pointer: coarse)').matches?'Press and hold a piece to move it. Let go in place to remove it, make it bigger or add it to favorites.':'Drag pieces to arrange your board, or onto a board on the left to move them. Hover a piece to remove it, make it bigger or add it to favorites.')+' <button class="link" type="button" id="tipX">Got it</button>';if(dn){const xs=BW(),got=xs.filter(w=>w.status==='bought'||w.status==='gifted').length,lg=xs.filter(w=>w.status==='released').length;$('#bSum').textContent=[got?plural(got,'treat'):'',lg?lg+' let go':''].filter(Boolean).join(' · ')}};
 const wkStart=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
 const renderMo=()=>{
 const mo=$('#mo');mo.hidden=!S.ready||!S.wishes.length;if(mo.hidden)return;
@@ -796,7 +816,7 @@ $('#feed').innerHTML=ws.slice(0,8).map(x=>`<li><span>${esc(x.label)}</span><span
 };
 const renderFoot=()=>{const el=$('#store'),n=S.note?S.note+' ':'';if(S.mode==='cloud'&&CLOUD.user){el.innerHTML=esc(n+`Saved to your account (${CLOUD.user.email||CLOUD.user.displayName||'Google'}). Sign in on any phone or computer to see your board.`);return}if(S.mode==='local'&&FBC){el.innerHTML=esc(n+'Saved on this device only. ')+'<button class="link" type="button" id="fIn">Sign in with Google</button> '+esc('to keep your board on every device.');return}el.textContent=n+(S.mode==='db'?'Saved to your Claude account and private to you. If you share this page, other people get their own empty wishlist.':S.mode==='local'?(S.idb?'Saved privately on this device. Use Settings to download a backup or move your board to another device.':'Saved in this browser only.'):'Connecting…')};
 let lastDl='';
-const render=()=>{if(DRAG.on){DRAG.pending=true;return}applyTheme();loadPhotos();ETA=etas();showView();renderBoards();renderBSum();renderHero();renderDrops();renderRem();renderList();renderArch();renderMo();renderFoot();if(UI.view==='money'){renderBank();renderIns()}$('#samp').hidden=!S.wishes.some(w=>w.sample);if($('#dd').open)renderDetail();const dl=[...new Set([...S.wishes.map(w=>w.coll),...COLLS])].map(c=>`<option value="${esc(c)}">`).join('');if(dl!==lastDl){$('#collList').innerHTML=dl;lastDl=dl}};
+const render=()=>{if(DRAG.on){DRAG.pending=true;return}applyTheme();loadPhotos();ETA=etas();showView();renderBoards();renderBSum();renderHero();renderDrops();renderRem();renderList();renderArch();renderShell();renderMo();renderFoot();if(UI.view==='money')renderBank();if(UI.view==='insights')renderIns();$('#samp').hidden=!S.wishes.some(w=>w.sample);if($('#dd').open)renderDetail();const dl=[...new Set([...S.wishes.map(w=>w.coll),...COLLS])].map(c=>`<option value="${esc(c)}">`).join('');if(dl!==lastDl){$('#collList').innerHTML=dl;lastDl=dl}};
 
 const openDetail=id=>{UI.detail=id;renderDetail();const d=$('#dd');if(!d.open)d.showModal()};
 const spark=h=>{const ps=h.map(x=>x.p),mn=Math.min(...ps),mx=Math.max(...ps),W=240,H=44,rg=mx-mn||1;const pts=h.map((x,k)=>((k/(h.length-1))*W).toFixed(1)+','+(H-5-((x.p-mn)/rg)*(H-10)).toFixed(1)).join(' ');return`<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`};
@@ -1123,7 +1143,8 @@ $('#brQ').addEventListener('input',renderBrands);
 $('#brQ').addEventListener('paste',e=>{const t=(e.clipboardData||{}).getData?e.clipboardData.getData('text'):'';if(/^\s*https?:\/\//i.test(t)){e.preventDefault();addFromLink(t)}});
 $('#brandList').innerHTML=BRANDS.map(b=>`<option value="${esc(b.n)}">`).join('');
 const saveBoard=()=>{try{localStorage.setItem('wishwork.board',UI.board)}catch(e){}};
-const renderBoards=()=>{const el=$('#boards');if(!S.ready){el.innerHTML='';return}if(UI.board!=='all'&&!S.set.boards.some(b=>b.id===UI.board))UI.board='all';const cnt=id=>S.wishes.filter(w=>w.status!=='released'&&(id==='all'?!archB(bOf(w)):bOf(w)===id)).length;const ab=S.set.boards.filter(b=>b.arch),vis=S.set.boards.filter(b=>!b.arch||UI.showArch||b.id===UI.board);
+const renderBoards=()=>{const el=$('#boards');if(!S.ready){el.innerHTML='';const sb0=$('#sbBoards');if(sb0)sb0.innerHTML='';return}if(UI.board!=='all'&&!S.set.boards.some(b=>b.id===UI.board))UI.board='all';const cnt=id=>S.wishes.filter(w=>w.status!=='released'&&(id==='all'?!archB(bOf(w)):bOf(w)===id)).length;const ab=S.set.boards.filter(b=>b.arch),vis=S.set.boards.filter(b=>!b.arch||UI.showArch||b.id===UI.board);
+const sbx=$('#sbBoards');if(sbx)sbx.innerHTML=[{id:'all',name:'all boards'},...vis].map(b=>`<button class="sbi${b.arch?' arch':''}" type="button" data-board="${esc(b.id)}" aria-pressed="${UI.board===b.id}"><span>${esc(b.name)}</span><small>${cnt(b.id)}</small></button>`).join('')+'<button class="sbi add" type="button" id="sbNew">+ new board</button>'+(UI.board!=='all'?'<button class="sbi sub" type="button" id="sbEdit">edit this board</button>':'')+(ab.length?`<button class="sbi sub" type="button" id="sbArch">${UI.showArch?'hide archived':`archived (${ab.length})`}</button>`:'');
 el.innerHTML=`<div class="wrap brow"><span class="bl">boards</span><div class="tabs">${[{id:'all',name:'all boards'},...vis].map(b=>`<button class="tab${b.arch?' arch':''}" type="button" data-board="${esc(b.id)}" aria-pressed="${UI.board===b.id}">${esc(b.name)}<small>${cnt(b.id)}</small></button>`).join('')}<button class="tab add" type="button" id="bNew">+ new board</button>${ab.length?`<button class="tab ghostb" type="button" id="bArch" aria-pressed="${!!UI.showArch}">${UI.showArch?'hide archived':`archived (${ab.length})`}</button>`:''}</div>${UI.board!=='all'?'<button class="link" type="button" id="bEdit">edit</button>':''}</div>`};
 const BSUGG=['after graduation','first job','dream trip','new apartment','birthday','christmas','holidays','self care','bucket list','gift ideas'];
 const newBoard=()=>{ask('New board',`<label class="f">Board name<input class="in lc" id="nbName" maxlength="40" autocapitalize="none" placeholder="after graduation"></label><div class="sugg">${BSUGG.map(x=>`<button type="button" data-nb="${esc(x)}">${esc(x)}</button>`).join('')}</div><p class="hint">Group wishes by what they’re for, like your first job, a trip, or moving out.</p>`,[{label:'Cancel'},{label:'Create board',pri:1,fn:()=>{const n=$('#nbName').value.trim().toLowerCase();if(!n){$('#nbName').focus();return false}const id='b'+uid();S.set={...S.set,boards:[...S.set.boards,{id,name:n.slice(0,40)}]};UI.board=id;saveBoard();putSet();toast(`${n} board created.`)}}]);setTimeout(()=>$('#nbName')&&$('#nbName').focus(),30)};
@@ -1181,10 +1202,10 @@ if(np){if(!w.price){nw={...nw,price:np,chk:{t:now,p:np,was:0,at:0}};notes.push(`
 if(np)nw={...nw,chk:{...nw.chk,h:pushHist(w.chk.h,now,np)}};
 if(q){const c={...nw.chk};if(q.gone){if(!w.chk.bad)notes.push(`The link for ${w.name} looks broken.`);c.bad=now}else{c.bad=0;if(q.av){if(w.chk.av==='out'&&q.av==='in'){c.back=now;notes.push(`${w.name} is back in stock.`)}else if(w.chk.av!=='out'&&q.av==='out')notes.push(`${w.name} is sold out at the store right now.`);c.av=q.av}}nw={...nw,chk:c};if(q.rt)nw={...nw,rt:q.rt}}const x=S.wishes.findIndex(z=>z.id===w.id);if(x>-1){S.wishes[x]=nw;put(nw.id,ser(nw))}}
 if(due.length)render();if(notes.length)toast(notes.join(' '));else if(force)toast(due.length?'Price checked. No change.':'There’s no link to check.')}finally{pcBusy=false}};
-const VIEWS=['board','money','brands'];
+const VIEWS=['board','money','insights','brands'];
 const hashView=()=>{const h=(location.hash||'').slice(1);return h==='today'?'board':VIEWS.includes(h)?h:''};
 const showView=()=>{VIEWS.forEach(v=>{const el=$('#v'+v[0].toUpperCase()+v.slice(1));if(el)el.hidden=v!==UI.view});$$('#nav [data-go]').forEach(b=>{if(b.dataset.go===UI.view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})};
-const go=v=>{if(!VIEWS.includes(v))return;const same=v===UI.view;UI.view=v;if(!same){try{history.pushState(null,'','#'+v)}catch(e){}}showView();if(v==='brands')renderBrands();if(v==='money'){renderBank();renderIns()}$('#sres').hidden=true;window.scrollTo(0,0)};
+const go=v=>{if(!VIEWS.includes(v))return;const same=v===UI.view;UI.view=v;if(!same){try{history.pushState(null,'','#'+v)}catch(e){}}showView();if(v==='brands')renderBrands();if(v==='money')renderBank();if(v==='insights')renderIns();$('#sres').hidden=true;window.scrollTo(0,0)};
 window.addEventListener('popstate',()=>{UI.view=hashView()||'board';showView();render()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){runAuto();priceCheck()}});
 setInterval(()=>{runAuto()},36e5);
@@ -1279,6 +1300,9 @@ else if(t.id==='bEdit')editBoard();
 else if(t.id==='sampleBtn')loadExamples();
 else if(t.id==='csvBtn')exportCsv();
 else if(t.id==='aDel')delAccount();
+else if(t.id==='sbNew')newBoard();
+else if(t.id==='sbEdit'||t.id==='bEdit2')editBoard();
+else if(t.id==='sbArch'){UI.showArch=!UI.showArch;renderBoards()}
 else if(t.id==='bArch'){UI.showArch=!UI.showArch;renderBoards()}
 else if(t.id==='fltBtn')openFilter();
 else if(t.id==='fltClear'){UI.tab='active';UI.f={colls:[],tags:[],min:'',max:''};syncFilter();render()}
@@ -1459,6 +1483,7 @@ S.set.boards.forEach(b=>{if(b.arch||!b.date)return;const n=daysTo(b.date);if(n!=
 Object.entries(S.set.shares).forEach(([bid,sh])=>{if(!sh.date)return;const n=daysTo(sh.date);if(n!==null&&n>=0&&n<=30)out.push({n,h:`<div class="rrow"><span class="rk">${esc(whenIn(n))}</span><span class="rt0">${esc(sh.occ||sh.title||'your shared list')} · ${esc(fmtDate(sh.date))}</span></div>`})});
 BW().filter(w=>w.status==='saving').forEach(w=>{const i=info(w);if(w.due&&!i.unlocked){const n=daysTo(w.due);if(n!==null&&n>=0&&n<=14)out.push({n,h:`<button class="rrow" type="button" data-open="${esc(w.id)}"><span class="rk">target ${esc(whenIn(n))}</span><span class="rt0">${esc(w.name)}</span></button>`})}
 if(w.rem&&daysTo(w.rem)<=0)out.push({n:-1,h:`<div class="rrow"><span class="rk">reminder</span><button class="link rt0" type="button" data-open="${esc(w.id)}">${esc(w.name)}</button><button class="rx" type="button" data-remx="${esc(w.id)}" aria-label="Done with this reminder">done</button></div>`})});
+{const au=S.set.bank.auto,n=au.on&&au.amt>0&&au.next?daysTo(au.next):null;if(n!==null&&n>=0&&n<=14)out.push({n:n+.5,h:`<button class="rrow" type="button" data-go="money"><span class="rk">${esc(n<2?whenIn(n):fmtDate(au.next))}</span><span class="rt0">payday, +${esc(money(au.amt))}</span></button>`})}
 const st=BW().filter(w=>w.status==='saving'&&!w.sample&&now-lastTouch(w)>60*DAY).sort((a,b)=>lastTouch(a)-lastTouch(b))[0];
 if(st)out.push({n:99,h:`<div class="rrow"><span class="rk">check in</span><span class="rt0">Still want ${esc(st.name)}?</span><button class="rx" type="button" data-keep="${esc(st.id)}">keep it</button><button class="rx" type="button" data-letw="${esc(st.id)}">let it go</button></div>`});
 return out.sort((a,b)=>a.n-b.n).slice(0,5)};
@@ -1481,8 +1506,15 @@ try{for(const b of Object.keys(S.set.shares))await stopShare(b).catch(()=>{});fo
 try{await CLOUD.au.deleteUser(u)}catch(e){if(e&&e.code==='auth/requires-recent-login'){await CLOUD.au.reauthenticateWithPopup(u,new CLOUD.au.GoogleAuthProvider());await CLOUD.au.deleteUser(u)}else throw e}
 try{await CLOUD.fs.terminate(CLOUD.db);await CLOUD.fs.clearIndexedDbPersistence(CLOUD.db)}catch(e){}lsDel('wishwork.cloud');lsSet('wishwork.welcomed','1');location.reload()}
 catch(e){toast('Your wishes are deleted, but the sign-in couldn’t be removed. Sign in again and try once more.')}};
-const applyTheme=()=>{const h=document.documentElement,t=S.set.theme||'champagne',z=S.set.text||'md';if(h.dataset.theme!==t){h.dataset.theme=t;lsSet('wishwork.theme',t);const th=THEMES.find(x=>x[0]===t),m=document.querySelector('meta[name="theme-color"]');if(th&&m)m.content=th[2]}if(h.dataset.text!==z){h.dataset.text=z;lsSet('wishwork.text',z)}};
+const applyTheme=()=>{if(S.sure&&(S.set.tv||0)<2){S.set={...S.set,theme:'sage',tv:2};put('settings',{kind:'settings',...S.set})}const h=document.documentElement,t=S.set.theme||'sage',z=S.set.text||'md';if(h.dataset.theme!==t){h.dataset.theme=t;lsSet('wishwork.theme',t);const th=THEMES.find(x=>x[0]===t),m=document.querySelector('meta[name="theme-color"]');if(th&&m)m.content=th[2]}if(h.dataset.text!==z){h.dataset.text=z;lsSet('wishwork.text',z)}};
 const syncLook=()=>{const el=$('#sTheme');if(!el)return;el.innerHTML=THEMES.map(([k,l,bg,soft,gold,ink])=>`<button type="button" class="thm" data-theme-pick="${k}" aria-pressed="${S.set.theme===k}" aria-label="${l} theme"><span class="sw" style="background:${bg}"><i style="background:${soft}"></i><i style="background:${gold}"></i><i style="background:${ink}"></i></span><b>${l}</b></button>`).join('');$$('#sText button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.textsz===(S.set.text||'md'))))};
+const renderShell=()=>{const h=new Date().getHours(),part=h<5?'evening':h<12?'morning':h<18?'afternoon':'evening',nm=String(firstName()||'').toLowerCase(),g=$('#greet');if(g)g.innerHTML=`<p class="gd">${esc(new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toLowerCase())}</p><p class="gh">good ${part}${nm?', '+esc(nm):''}</p>`;
+const k=S.set.bank,au=k.auto,sb=$('#sbBank');if(sb)sb.innerHTML=S.ready?`<button class="sbank" type="button" data-go="money"><span>in your bank</span><b>${esc(money(k.bal))}</b><small>${au.on&&au.amt>0?`autopilot · +${esc(money(au.amt))} ${esc(FREQL[au.freq]||'')}`:'payday autopilot is off'}</small></button>`:'';
+const kr=$('#kpiRow'),on=S.ready&&S.wishes.length&&UI.tab==='active'&&!fCount();kr.hidden=!on;if(on){const act=BW().filter(w=>w.status==='saving').map(w=>({w,i:info(w)})),value=act.reduce((t,x)=>t+x.i.p,0),saved=act.reduce((t,x)=>t+(x.i.hasM?Math.min(x.i.e,x.i.p||x.i.e):0),0),st=streak(work());
+kr.innerHTML=[['k-val','insights','wishlist value',money(value),plural(act.length,'piece')+' in progress'],['k-saved','insights','saved so far',money(saved),value?Math.round(saved/value*100)+'% of it':'nothing yet'],['k-bank','money','in your bank',money(k.bal),au.on?'autopilot on':'autopilot off'],['k-pay','money','next payday',au.on&&au.next?fmtDate(au.next):'not set',au.on&&au.amt?'+'+money(au.amt):'turn on autopilot'],['k-streak','insights','streak',plural(st,'day'),st?'keep it going':'log something today']].map(([c,v,l,b,sm])=>`<button class="kpi ${c}" type="button" data-go="${v}"><span>${esc(l)}</span><b>${esc(b)}</b><small>${esc(sm)}</small></button>`).join('')}
+const wc=$('#weekC');const won=S.ready&&S.wishes.length&&UI.tab==='active';wc.hidden=!won;if(won){const ms=work().filter(x=>x.amt>0),now=wkStart(new Date()),wk=[...Array(8)].map((_,i)=>{const a=new Date(now);a.setDate(a.getDate()-7*(7-i));const e=new Date(a);e.setDate(e.getDate()+7);return ms.filter(x=>x.t>=a.getTime()&&x.t<e.getTime()).reduce((t,x)=>t+x.amt,0)}),mx=Math.max(1,...wk);
+wc.innerHTML=`<span class="rl">this week</span><p class="wkt">${wk[7]>0?esc(money(wk[7]))+' earned':'nothing earned yet'}</p><div class="wkb" aria-hidden="true">${wk.map((v,i)=>`<i class="${i===7?'now':''}" style="height:${Math.max(4,v/mx*100)}%"></i>`).join('')}</div><button class="link" type="button" data-go="insights">see your insights</button>`}
+const pg=$('.pgrid');if(pg)pg.classList.toggle('norail',$$('#prail>*').every(e=>e.hidden))};
 const tipDone=()=>lsSet('wishwork.tip','1');
 const sharePiece=async id=>{const w=get(id);if(!w)return;const text=[w.name,w.brand?'by '+w.brand:'',w.price?money(w.price):''].filter(Boolean).join(' · ');const data={title:w.name,text,...(w.url?{url:w.url}:{})};try{if(navigator.share){await navigator.share(data);return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(text+(w.url?'\n'+w.url:''));toast('Copied. Paste it anywhere to share.')}catch(e){ask('Share this piece',`<textarea class="in" rows="3" readonly aria-label="Piece to share">${esc(text+(w.url?'\n'+w.url:''))}</textarea>`,[{label:'Done',pri:1}])}};
 const trashList=()=>(S.set.trash||[]).filter(x=>!S.wishes.some(w=>w.id===x.id));
@@ -1517,16 +1549,16 @@ const startAt=(cw,x,y,touch)=>{st={cw,id:cw.dataset.id,x0:x,y0:y,x,y,touch,start
 const flip=fn=>{const els=$$('#list .cw'),r0=new Map(els.map(e=>[e,e.getBoundingClientRect()]));fn();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;els.forEach(e=>{if(e===st.cw||!e.animate)return;const a=r0.get(e),b=e.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;if(dx||dy)e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:190,easing:'cubic-bezier(.2,.8,.2,1)'})})};
 const lift=()=>{if(!st||st.started)return;const c=st.cw.querySelector('.card'),r=c.getBoundingClientRect(),g=c.cloneNode(true);g.classList.add('ghost');g.removeAttribute('data-open');g.setAttribute('aria-hidden','true');Object.assign(g.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.append(g);st.ghost=g;st.started=true;DRAG.on=true;document.body.classList.add('dnd');st.cw.classList.add('ph-drag');$$('#list .cw.show').forEach(e=>e.classList.remove('show'));place()};
 const over=()=>{const{x,y,cw}=st;const el=document.elementFromPoint(x,y);
-$$('#boards .drop-on').forEach(e=>e.classList.remove('drop-on'));st.board=null;
-const chip=el&&el.closest('#boards [data-board]');if(chip){const b=chip.dataset.board,w=get(st.id);if(b!=='all'&&w&&b!==bOf(w)){chip.classList.add('drop-on');st.board=b}return}
+$$('.drop-on').forEach(e=>e.classList.remove('drop-on'));st.board=null;
+const chip=el&&el.closest('#boards [data-board],#sbBoards [data-board]');if(chip){const b=chip.dataset.board,w=get(st.id);if(b!=='all'&&w&&b!==bOf(w)){chip.classList.add('drop-on');st.board=b}return}
 const sc=el&&el.closest('#list .grp .grid');st.sc=sc&&sc.scrollWidth>sc.clientWidth+2?sc:null;
 const tw=el&&el.closest('#list .cw');
-if(tw&&tw!==cw){const r=tw.getBoundingClientRect(),before=UI.vw==='list'?y<r.top+r.height/2:x<r.left+r.width/2;if(before?tw.previousElementSibling!==cw:tw.nextElementSibling!==cw)flip(()=>before?tw.before(cw):tw.after(cw));return}
+if(tw&&tw!==cw){const r=tw.getBoundingClientRect(),one=r.width>tw.parentElement.clientWidth*.7,before=one?y<r.top+r.height/2:x<r.left+r.width/2;if(before?tw.previousElementSibling!==cw:tw.nextElementSibling!==cw)flip(()=>before?tw.before(cw):tw.after(cw));return}
 const sec=el&&el.closest('#list .grp');if(sec&&!tw&&LISTG==='coll'){const g=sec.querySelector('.grid');if(g&&g!==cw.parentElement)flip(()=>g.append(cw))}};
 const place=()=>{if(st&&st.ghost)st.ghost.style.transform=`translate(${st.x-st.x0}px,${st.y-st.y0}px) rotate(1.2deg) scale(1.03)`};
 const tick=()=>{if(!st||!st.started)return;const{x,y}=st,top=innerWidth>760?96:48,bot=innerWidth<=760?96:48;let dy=0;if(y<top)dy=-Math.ceil((top-y)/4);else if(y>innerHeight-bot)dy=Math.ceil((y-innerHeight+bot)/4);if(dy)scrollBy(0,dy);let dx=0;if(st.sc){const r=st.sc.getBoundingClientRect();if(x<r.left+40)dx=-10;else if(x>r.right-40)dx=10;if(dx)st.sc.scrollLeft+=dx}if(dy||dx)over();raf=requestAnimationFrame(tick)};
 const end=cancel=>{cancelAnimationFrame(raf);const s=st;st=null;if(!s)return;clearTimeout(s.timer);if(!s.started)return;
-s.ghost.remove();document.body.classList.remove('dnd');s.cw.classList.remove('ph-drag');$$('#boards .drop-on').forEach(e=>e.classList.remove('drop-on'));DRAG.on=false;DRAG.just=true;setTimeout(()=>{DRAG.just=false},80);const pend=DRAG.pending;DRAG.pending=false;
+s.ghost.remove();document.body.classList.remove('dnd');s.cw.classList.remove('ph-drag');$$('.drop-on').forEach(e=>e.classList.remove('drop-on'));DRAG.on=false;DRAG.just=true;setTimeout(()=>{DRAG.just=false},80);const pend=DRAG.pending;DRAG.pending=false;
 if(cancel){render();return}
 if(s.moved)tipDone();
 if(s.board){moveToBoard(s.id,s.board);return}
@@ -1878,5 +1910,165 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
 @media(prefers-reduced-motion:reduce){.view:not([hidden]),dialog[open],dialog[open]::backdrop{animation:none}.card,.nrow,.brt{transition:none}}
 </style>
+<style id="pl">
+/* planner template */
+html[data-theme=sage]{--bg:#f4f5f1;--card:#fff;--ink:#23302a;--mute:#5d6962;--line:#e2e6de;--soft:#edf0e9;--soft2:#f7f8f4;--gold:#4f6a54;--hair:rgba(79,106,84,.3);--btn:#23302a;--onbtn:#f4f5f1;--track:#e4e9e1;--mbar:#8fa38f;--lg:#86692f}
+.brand .bw{color:var(--lg,var(--gold))}.idot::before{background:var(--lg,var(--gold))}
+.btn,.qb,#arr,#q,.rx{border-radius:12px}
+.sbrand,.sbb,#sbBank{display:none}
+.greet{min-width:0}
+.greet .gd{margin:0;font-size:14px;font-weight:700;color:var(--mute)}
+.greet .gh{margin:1px 0 0;font-family:var(--head);font-size:clamp(23px,2.3vw,30px);font-weight:900;letter-spacing:-.025em;line-height:1.12;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.greet:empty{display:none}
+body.sharing .side{display:none}body.sharing .app{display:block}
+/* sidebar */
+@media(min-width:761px){
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:24px;padding:26px 14px 18px;background:var(--soft);border-right:1px solid var(--line);scrollbar-width:thin}
+.sbrand{display:block;font-size:28px;margin:0;padding:0 10px}
+.side .nav{flex-direction:column;align-items:stretch;gap:2px;background:none;border:0;border-radius:0;padding:0;margin:0;order:0;flex-basis:auto}
+.side .nav button{justify-content:flex-start;gap:11px;min-height:42px;padding:0 12px;border-radius:12px;color:var(--mute);font-size:15px}
+.side .nav button:hover{color:var(--ink);background:color-mix(in srgb,var(--card) 55%,transparent)}
+.side .nav button[aria-current=page]{background:var(--card);color:var(--ink);font-weight:800;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 16px -12px rgba(30,40,34,.4)}
+.sbb{display:grid;gap:1px}
+.sbl{margin:0 0 6px 12px;font-size:12px;font-weight:800;color:var(--mute)}
+.sbi{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--mute);text-align:start;cursor:pointer;text-transform:lowercase;transition:background .15s,color .15s,transform .15s}
+.sbi span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbi small{font-size:13px;font-weight:700;color:var(--mute)}
+.sbi:hover{color:var(--ink)}
+.sbi[aria-pressed=true]{color:var(--ink);font-weight:800;background:color-mix(in srgb,var(--card) 75%,transparent)}
+.sbi.add{color:var(--gold);font-weight:800}
+.sbi.sub{font-weight:600;font-size:13px}
+.sbi.arch span{font-style:italic}
+.sbi.drop-on{background:var(--gold)!important;color:#fff!important;transform:scale(1.03)}.sbi.drop-on small{color:#fff}
+body.dnd .sbi[data-board]:not([data-board=all]):not([aria-pressed=true]){outline:1px dashed var(--gold);outline-offset:-1px}
+#sbBank{display:block;margin-top:auto}
+.sbank{display:grid;gap:1px;width:100%;padding:14px 15px;border:0;border-radius:16px;background:var(--btn);color:var(--onbtn);text-align:start;font:inherit;cursor:pointer}
+.sbank span,.sbank small{font-size:12px;font-weight:700;opacity:.78}
+.sbank b{font-family:var(--head);font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.2}
+#boards{display:none!important}
+.top .brand{display:none}
+.appmain .gut{padding-left:clamp(20px,2.8vw,40px);padding-right:clamp(20px,2.8vw,40px)}
+.appmain .wrap{max-width:1380px}
+.top{border-bottom:0;padding-block:22px 10px;background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.top .wrap{flex-wrap:nowrap;gap:10px}
+.greet{flex:0 1 auto;margin-right:auto}
+.sbox{flex:0 1 330px;margin-left:12px}
+}
+@media(min-width:761px) and (max-width:1000px){.app{grid-template-columns:200px minmax(0,1fr)}.sbox{flex-basis:220px}#newBtn span{display:none}#newBtn{width:44px;padding:0}}
+/* board: totals, focus, pieces, side rail */
+#bMain{padding-top:10px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:24px;align-items:start}
+.pgrid.norail{grid-template-columns:minmax(0,1fr)}
+.pgrid.norail .prail{display:none}
+.pmain{min-width:0}
+.prail{display:grid;gap:14px;position:sticky;top:96px;min-width:0}
+.prail>[hidden]{display:none!important}
+.prail>*{margin:0;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.prail .rl{display:block;margin:0 0 6px;font-family:var(--head);font-size:15px;font-weight:900;color:var(--ink);text-transform:lowercase}
+.prail .rems{display:block}
+.prail .rrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;width:100%;min-height:0;padding:9px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;font-size:14px;line-height:1.35}
+.prail button.rrow{padding-right:0}
+@media(hover:hover){.prail button.rrow:hover .rt0{text-decoration:underline;text-underline-offset:3px}}
+.prail .rk{color:var(--gold)}
+.prail .rrow .rx{padding:5px 10px}
+.prail #drops{display:grid;gap:0}
+.prail .drow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;min-height:0;padding:9px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
+.prail .drow .dk{grid-column:1;font-size:13px}
+.prail .drow .dt{grid-column:1;white-space:normal;font-size:14px;line-height:1.35}
+.prail .drow i{grid-column:2;grid-row:1/3;align-self:center;background:var(--soft);color:var(--gold)}
+@media(hover:hover){.prail .drow:hover .dt{text-decoration:underline;text-underline-offset:3px}}
+.wkt{margin:0 0 12px;font-size:14px;color:var(--mute)}
+.wkb{display:flex;align-items:flex-end;gap:7px;height:84px}
+.wkb i{flex:1;border-radius:4px;background:color-mix(in srgb,var(--gold) 24%,var(--card))}
+.wkb i.now{background:var(--gold)}
+.wkc .link{margin-top:12px;font-size:14px;min-height:0;padding:0;color:var(--gold);font-weight:800}
+.kpis.kpi2{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.kpi2[hidden]{display:none}
+.kpi2 .kpi{padding:12px 14px;border-radius:14px;text-align:start;font:inherit;color:var(--ink);cursor:pointer;transition:border-color .2s,transform .2s var(--ease)}
+@media(hover:hover){.kpi2 .kpi:hover{border-color:var(--hair);transform:translateY(-1px)}}
+.kpi2 .kpi span{font-size:12px}
+.kpi2 .kpi b{font-size:clamp(19px,1.8vw,23px);font-weight:900}
+.kpi2 .kpi small{font-size:12px}
+.kpi2 .k-bank{display:none}
+.focus{margin:0 0 20px}
+.fc{grid-template-columns:96px minmax(0,1.1fr) minmax(0,1fr);gap:14px 24px;padding:14px 18px 12px 14px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.fph .ph{width:96px;border-radius:12px}
+.fc .kick{color:var(--gold);font-weight:800}
+.fc{grid-template-columns:96px minmax(0,1fr) auto;grid-template-areas:"ph main big" "ph q q" "f f f";align-items:start}
+.fc .fph{grid-area:ph}.fc .fmain{grid-area:main}.fc .fside{display:contents}
+.fc .fside .huge{grid-area:big;display:grid;justify-items:end;text-align:end;gap:0;margin:0}
+.fc .fside .quick{grid-area:q;align-self:end}
+.fc .ffoot{grid-area:f}
+.fmain .meta{font-size:14px;margin-top:8px}
+@media(max-width:560px){.fc{grid-template-columns:60px minmax(0,1fr);grid-template-areas:"ph main" "big big" "q q" "f f";gap:12px 14px}.fph .ph{width:60px}.fc .fside .huge{display:flex;align-items:baseline;justify-content:flex-start;gap:8px;text-align:start}.fc .fside .huge b{font-size:34px}.fc .fside .huge span{font-size:14px}.fc .fbars{margin-top:6px}}
+.fname{font-size:clamp(20px,2vw,25px)}
+.fside .huge b{font-size:clamp(36px,3.6vw,48px)}
+.fside .huge span{color:var(--gold);font-weight:800;font-size:14px}
+.fside .quick .qb{min-height:40px;padding:0 14px;font-size:14px}
+.ffoot{padding-top:10px}
+#bTitle{font-size:clamp(19px,1.8vw,22px);font-weight:900;letter-spacing:-.02em}
+.bh{align-items:center;margin-bottom:12px}
+.bh #bSum{font-size:14px;margin-top:2px}
+.bctl .btn,#arr{min-height:40px;font-size:14px}
+#vwBtn{width:40px;height:40px}
+.bcov{height:clamp(110px,14vw,170px);border-radius:18px;margin-bottom:18px}
+.band.gut:not(#bMain){padding-block:clamp(22px,3vw,40px)}
+@media(max-width:1199px){
+.pgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.pmain{display:contents}
+.pmain>*{order:4}
+#kpiRow{order:1}#focus{order:2}
+.prail{order:3;position:static;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));align-items:start;margin:0 0 22px}
+}
+#vMoney h1.scr,#vBrands h1.scr,#vInsights h1.scr{font-size:clamp(26px,2.6vw,32px);letter-spacing:-.025em}
+#vInsights .mo{background:transparent;border-top:1px solid var(--line)}
+@media(max-width:1199px){.prail{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}}
+#list.lv:has(.grp)>.grid{margin-top:22px!important}
+#list.lv:has(.grp)>.grid .card{width:100%}
+/* pieces as tiles */
+@media(min-width:761px){
+#list.lv .grid{display:grid!important;flex-direction:initial;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+#list.lv>.grid{margin-top:0!important}
+#list.lv .cw>.card,#list.lv .card.add{min-height:0;grid-template-columns:58px minmax(0,1fr);gap:14px;padding:10px 12px 10px 10px;border-radius:14px}
+#list.lv .card.add{min-height:90px;border-width:1.5px;color:var(--gold);font-weight:800}
+#list.lv .card .ph{width:58px;height:68px}
+#list.lv .card .bt h3{font-size:15px;line-height:1.25;-webkit-line-clamp:2}
+#list.lv .card .bt p{font-size:13px}
+#list.lv .card .bt small{font-size:12px}
+#list.lv .card .cb2{max-width:none}
+#list.lv .cctl{top:8px;right:8px;transform:none;opacity:0;pointer-events:none}
+#list.lv .cw:hover .cctl,#list.lv .cw:focus-within .cctl,#list.lv .cw.show .cctl{opacity:1;pointer-events:auto}
+#list.lv .cc{width:30px;height:30px;background:var(--card);box-shadow:0 2px 8px -3px rgba(0,0,0,.28)}
+@media(hover:hover){#list.lv .cw:hover{transform:translateY(-2px)}#list.lv .cw:hover>.card{box-shadow:var(--sh1)}}
+}
+#list.lv .grp .grph{min-height:0}
+#list.lv .grp+.grp{margin-top:26px}
+/* phones */
+@media(max-width:760px){
+.top .wrap{flex-wrap:wrap;row-gap:10px}
+.greet{order:8;flex-basis:100%;margin-top:2px}
+.top #setBtn{display:inline-flex}
+.nav [data-go=insights]{order:4}.nav [data-go=brands]{order:5}
+.kpis.kpi2{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.kpi2 .kpi{display:none;padding:10px 12px}
+.kpi2 .kpi.k-bank,.kpi2 .kpi.k-pay{display:grid}
+.kpi2 .kpi small{display:none}
+.kpi2 .kpi b{font-size:19px}
+.wkc{display:none!important}
+.prail{gap:10px;margin-bottom:18px}
+.prail>*{padding:12px 14px;border-radius:16px}
+.prail .rl{font-size:14px;margin-bottom:2px}
+.prail .rrow,.prail .drow{padding:7px 0;font-size:13px}
+.fc{background:var(--btn);color:var(--onbtn);border-color:transparent;--ink:var(--onbtn);--mute:color-mix(in srgb,var(--onbtn) 74%,transparent);--line:color-mix(in srgb,var(--onbtn) 16%,transparent);--hair:color-mix(in srgb,var(--onbtn) 26%,transparent);--gold:color-mix(in srgb,var(--onbtn) 82%,var(--btn));--track:color-mix(in srgb,var(--onbtn) 18%,transparent);--card:color-mix(in srgb,var(--onbtn) 9%,var(--btn))}
+.fc .bar i{background:var(--onbtn)}
+.fc .quick .qb:first-child{background:var(--onbtn);color:var(--btn)}
+.fc .quick .qb{border-radius:10px}
+.fside .huge b{font-size:38px}
+#list.lv .grid{gap:8px}
+#list.lv .cw>.card{padding:8px 10px 8px 8px;border-radius:14px}
+}
+</style>
+
 </body>
 </html>
